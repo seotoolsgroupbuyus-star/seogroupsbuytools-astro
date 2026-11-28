@@ -31,6 +31,21 @@ for(const item of records){
  const schemas=[...html.matchAll(/<script\s+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
  const assets=[...html.matchAll(/<(?:img|script|link)\b[^>]*?\b(?:src|href)=["']([^"']+)["']/gi)].map(m=>m[1]);
  const images=[...html.matchAll(/<img\b[^>]*>/gi)].map(m=>m[0]);
+ // Intent-focused articles are CMS data. Confirm the published main body uses
+ // their edited section headings and copy rather than the old imported article.
+ if (item.content.startsWith('content/pages/')) {
+  const sourcePage=JSON.parse(fs.readFileSync(item.content,'utf8'));
+  if (Array.isArray(sourcePage.articleSections) && sourcePage.articleSections.length) {
+   const main=extract(html,/<main\\b[^>]*>([\\s\\S]*?)<\\/main>/i);
+   const normalized=value=>String(value).replace(/&amp;/g,'&').replace(/<[^>]*>/g,' ').replace(/\\s+/g,' ').trim();
+   const readable=normalized(main);
+   for (const section of sourcePage.articleSections) {
+    if (!readable.includes(section.heading)) failures.push('Intent article missing section: '+route+' -> '+section.heading);
+    for (const paragraph of section.paragraphs||[])
+     if (!readable.includes(paragraph)) failures.push('Intent article missing paragraph: '+route+' -> '+paragraph.slice(0,55));
+   }
+  }
+ }
  if(!title)failures.push('Missing title: '+route);
  if(!description)failures.push('Missing meta description: '+route);
  if(!canonical)failures.push('Missing canonical: '+route);
