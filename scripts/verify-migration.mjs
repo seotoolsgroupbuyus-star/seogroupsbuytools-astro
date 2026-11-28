@@ -36,8 +36,8 @@ for(const item of records){
  if (item.content.startsWith('content/pages/')) {
   const sourcePage=JSON.parse(fs.readFileSync(item.content,'utf8'));
   if (Array.isArray(sourcePage.articleSections) && sourcePage.articleSections.length) {
-   const main=extract(html,/<main\\b[^>]*>([\\s\\S]*?)<\\/main>/i);
-   const normalized=value=>String(value).replace(/&amp;/g,'&').replace(/<[^>]*>/g,' ').replace(/\\s+/g,' ').trim();
+   const main=extract(html,/<main\b[^>]*>([\s\S]*?)<\/main>/i);
+   const normalized=value=>String(value).replace(/&amp;/g,'&').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
    const readable=normalized(main);
    for (const section of sourcePage.articleSections) {
     if (!readable.includes(section.heading)) failures.push('Intent article missing section: '+route+' -> '+section.heading);
