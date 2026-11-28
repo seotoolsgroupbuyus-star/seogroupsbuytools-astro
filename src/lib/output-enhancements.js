@@ -601,7 +601,23 @@ export function enhanceOutput(html, page, settingsInput = {}) {
   const price = String(hero.price || '').trim().match(/^\$([\d,]+(?:\.\d{1,2})?)$/);
   if (price) product.offers = { '@type': 'Offer', url: site + page.route, priceCurrency: 'USD', price: price[1].replaceAll(',', '') };
 
+  // Match the visible product breadcrumb with crawlable structured data.
+  // Category routes and names come from the existing catalog, not inferred URLs.
+  const currentItem = catalog.find(item => item.route === page.route);
+  const breadcrumbItems = [{ name: 'Home', item: site + '/' }];
+  if (currentItem?.categoryHub && currentItem.categoryHub !== '/') {
+    breadcrumbItems.push({ name: currentItem.categoryLabel, item: site + currentItem.categoryHub });
+  }
+  breadcrumbItems.push({ name: String(hero.name || page.title).trim(), item: site + page.route });
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: breadcrumbItems.map((entry, index) => ({
+      '@type': 'ListItem', position: index + 1, name: entry.name, item: entry.item,
+    })),
+  };
   const scripts = ['<script type="application/ld+json">' + JSON.stringify(product).replace(/</g, '\\u003c') + '</script>'];
+  scripts.push('<script type="application/ld+json">' + JSON.stringify(breadcrumbSchema).replace(/</g, '\\u003c') + '</script>');
   const faqSchema = buildProductFaqSchema(page);
   if (faqSchema) {
     scripts.push('<script type="application/ld+json">' + JSON.stringify(faqSchema).replace(/</g, '\\u003c') + '</script>');
