@@ -276,6 +276,21 @@ content:
     view: { primary: title, fields: [title, route] }
     operations: { rename: false, delete: false }
     fields:
+      - name: articleSections
+        label: Current article sections
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{heading}"
+        fields:
+          - { name: heading, label: Section heading, type: string }
+          - name: paragraphs
+            label: Paragraphs
+            type: string
+            list: true
+          - { name: relatedLink, label: Related page URL, type: string }
+          - { name: relatedLabel, label: Related link text, type: string }
       - name: extraSections
         label: Add New Sections and Cards
         type: object
