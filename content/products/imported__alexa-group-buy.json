@@ -25,5 +25,12 @@
     "slug": "alexa-group-buy",
     "sourcePrice": "4.99",
     "sourceImage": "https://seogbtools.com/wp-content/uploads/2026/11/alexa-cover.webp"
-  }
+  },
+  "contentGroups": [],
+  "outsideGroups": [],
+  "buttons": [],
+  "cardLinks": [],
+  "mediaImages": [],
+  "priceValues": [],
+  "labelTexts": []
 }
