@@ -9,10 +9,6 @@ const sample = [
     p.productHero.buttonUrl='https://pay.seogroupsbuytools.com';
     p.productHero.buttonLabel='CMS BUY BUTTON VALIDATION';
   }],
-  ['content/pages/pricing.json',p=>{
-    assert.ok(p.priceValues?.length);
-    p.priceValues[0].value='$54321';
-  }],
   ['content/pages/faq.json',p=>{
     const item=p.contentGroups.flatMap(g=>g.items).find(i=>i.text?.length);
     assert.ok(item);
@@ -20,6 +16,9 @@ const sample = [
   }],
   ['content/settings.json',p=>{
     p.siteChrome.footerText='CMS FOOTER VALIDATION';
+    // Pricing cards are generated from the canonical plan settings, not page import fields.
+    assert.ok(p.plans?.length);
+    p.plans[0].price='$54321';
   }]
 ];
 const mode=process.argv[2];
