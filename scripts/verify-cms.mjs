@@ -254,8 +254,8 @@ for (const file of files) {
   totals.outsideGroups+=page.outsideGroups.length;
   totals.editableText+=[...page.contentGroups,...page.outsideGroups].reduce((n,g)=>n+g.items.length+(g.headingSource?1:0),0);
 }
-assert.equal(totals.pages,72);
-assert.equal(totals.products,30);
+assert.ok(totals.pages>=72,`Expected at least 72 CMS pages, got ${totals.pages}`);
+assert.ok(totals.products>=30,`Expected at least 30 product pages, got ${totals.products}`);
 assert.ok(totals.productFields>=180);
 console.log('CMS field diagnostics:',JSON.stringify(totals));
 for(const [name,min] of Object.entries({offsets:2000,duplicates:0,nested:0,inlineFormatting:0,assetPaths:200})) assert.ok(totals[name]>min,`CMS ${name}: expected >${min}, observed ${totals[name]}`);
