@@ -19,6 +19,9 @@ const perDay = variant => {
   const days = ({ day: 1, month: 30, year: 365 })[variant.unit] * variant.period;
   return `About ${money(variant.amount / days)}/day during the first term`;
 };
+const perItem = variant => variant.itemCount
+  ? money(variant.amount / variant.itemCount) + ' per tool for the first term'
+  : '';
 const support = settings => settings.siteChrome.footerLinks.find(item => item.url.startsWith('https://wa.me/'))?.url || '/contact/';
 const detail = (title, body) => `<details><summary>${escape(title)}</summary>${body}</details>`;
 
@@ -97,11 +100,11 @@ export const trustPages = {
 function variantBox(title, variants, settings) {
   const first = variants[0];
   if (!first) return `<aside class="buy"><h2>Access options</h2><p>Ask support for the current price and availability.</p>${link(support(settings), 'Ask about access', 'button primary')}</aside>`;
-  const option = (variant, index) => `<option value="${index}" data-price="${money(variant.amount)}" data-renewal="${renewal(variant)}" data-day="${perDay(variant)}" data-url="${escape(checkout(settings, variant))}">${variant.plan ? escape(variant.plan) + ' · ' : ''}${period(variant)} · ${money(variant.amount)}</option>`;
+  const option = (variant, index) => `<option value="${index}" data-price="${money(variant.amount)}" data-renewal="${renewal(variant)}" data-day="${perDay(variant)}" data-item="${perItem(variant)}" data-url="${escape(checkout(settings, variant))}">${variant.plan ? escape(variant.plan) + ' · ' : ''}${period(variant)} · ${money(variant.amount)}</option>`;
   return `<aside class="buy" data-buy><h2>${escape(title)}</h2>
     <p class="price" data-price-output aria-live="polite">${money(first.amount)}</p><p>Due today in USD</p>
     ${variants.length > 1 ? `<label>Billing term<select data-variant disabled>${variants.map(option).join('')}</select></label>` : `<p>Billing term · ${period(first)}</p>`}
-    <p>Renews at <strong data-renewal-output>${renewal(first)}</strong></p><p data-day-output>${perDay(first)}</p>
+    <p>Renews at <strong data-renewal-output>${renewal(first)}</strong></p><p data-day-output>${perDay(first)}</p><p data-item-output ${perItem(first) ? '' : 'hidden'}>${perItem(first)}</p>
     ${link(checkout(settings, first), 'Continue to checkout', 'button primary checkout')}
     ${variants.length > 1 ? `<noscript>${variants.map(variant => `<p>${link(checkout(settings, variant), `${period(variant)} · ${money(variant.amount)} · renews at ${renewal(variant)}`)}</p>`).join('')}</noscript>` : ''}
     <p>${link('/refund-policy/', 'Read the refund policy')}</p></aside>`;
@@ -147,7 +150,7 @@ function pricing(settings) {
     const first = plan.variants[0];
     return `<tr><th scope="row"><a href="#plan-${first.id}">${escape(plan.name)}</a></th><td>${money(first.amount)} for ${period(first)}</td><td>${renewal(first)}</td><td>${escape(plan.description)}</td></tr>`;
   }).join('')}</tbody></table></div><p>Prices in USD. Billing periods in the portal control your renewal dates. Per-day estimates use 30 days per month and 365 per year. Per-tool bundle costs depend on the full inclusion list.</p>`)
-    + section('Choose a billing term', `<div class="plans">${offers.plans.map(plan => `<div id="plan-${plan.variants[0].id}">${variantBox(plan.name, plan.variants, settings)}</div>`).join('')}</div>`)
+    + section('Choose a billing term', `<div class="plans">${offers.plans.map(plan => `<div id="plan-${plan.variants[0].id}">${variantBox(plan.name, plan.variants.map(variant => ({ ...variant, itemCount: plan.verifiedItemCount })), settings)}</div>`).join('')}</div>`)
     + section('Billing, renewals and refunds', `<p>Review your selected term and total in the payment portal before submitting payment. ${link('/refund-policy/', 'See refund eligibility and processing')}</p>`);
 }
 
@@ -157,7 +160,7 @@ export function renderStorefront(page, settings, products) {
     const [, folder] = product.route.split('/');
     const slug = product.route.split('/').filter(Boolean).at(-1);
     const category = ({ 'seo-tools': 'SEO', 'design-tools': 'Design', 'ai-writing-tools': 'AI writing', 'spy-tools': 'Ad research', 'ecommerce-tools': 'Ecommerce' })[folder] || 'Other tools';
-    return { slug, category, route: product.route, name: product.productHero.name.replace(/\s+Group Buy$/i, ''), image: product.productHero.image?.startsWith('/assets/') ? product.productHero.image : '', variants: offers.tools[slug] || [] };
+    return { slug, category, route: product.route, name: product.productHero.name.replace(/\s+Group Buy$/i, ''), image: product.productHero.image?.startsWith('/assets/') ? product.productHero.image : '', variants: (offers.tools[slug] || []).map(variant => ({ ...variant, itemCount: offers.standaloneItemCount })) };
   }).sort((a, b) => a.name.localeCompare(b.name));
   const tool = tools.find(item => item.route === route);
   let title, intro, body, bar = '';
@@ -168,7 +171,7 @@ export function renderStorefront(page, settings, products) {
     const bundle = offers.plans.find(plan => plan.tools.includes(tool.slug));
     const variants = bundle ? [
       ...tool.variants.map(variant => ({ ...variant, plan: tool.name })),
-      ...bundle.variants.map(variant => ({ ...variant, plan: bundle.name })),
+      ...bundle.variants.map(variant => ({ ...variant, plan: bundle.name, itemCount: bundle.verifiedItemCount })),
     ] : tool.variants;
     const related = tools.filter(item => item.category === tool.category && item.route !== route).slice(0, 4);
     body = `<div class="product-layout"><div>${logo(tool.image, tool.name)}<h1>${escape(title)}</h1><p class="lead">${escape(intro)}</p>

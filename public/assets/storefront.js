@@ -57,6 +57,9 @@ document.querySelectorAll('[data-variant]').forEach(select => {
     buy.querySelector('[data-price-output]').textContent = option.price;
     buy.querySelector('[data-renewal-output]').textContent = option.renewal;
     buy.querySelector('[data-day-output]').textContent = option.day;
+    const item = buy.querySelector('[data-item-output]');
+    item.textContent = option.item;
+    item.hidden = !option.item;
     buy.querySelector('.checkout').href = option.url;
     if (mobile) {
       mobile.querySelector('[data-mobile-price]').textContent = option.price;

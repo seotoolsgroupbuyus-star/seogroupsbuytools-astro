@@ -76,6 +76,8 @@ const checks = [
     assert.match(semrush, /data-variant/);
     assert.match(semrush, /class="mobile-buy"/);
     assert.match(semrush, /104-182/);
+    assert.match(semrush, /data-item="\$15\.00 per tool for the first term"/);
+    assert.match(semrush, /data-item="" data-url="[^"]+14-14"/);
     assert.match(semrush, /14-14/);
     assert.match(pages.get('/spy-tools/pipiads/'), /Ask about access/);
     assert.doesNotMatch(pages.get('/spy-tools/pipiads/'), /Continue to checkout/);

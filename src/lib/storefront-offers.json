@@ -1,6 +1,7 @@
 {
   "checked": "2026-11-29",
   "signupPath": "/users/signup",
+  "standaloneItemCount": 1,
   "plans": [
     {
       "name": "Lite Pack",
