@@ -2327,5 +2327,52 @@
       "sourceOffset": 14633
     }
   ],
-  "labelTexts": []
+  "labelTexts": [],
+  "articleSections": [
+    {
+      "heading": "What Is an SEO Group Buy Combo Plan?",
+      "paragraphs": [
+        "A combo plan gives you access to a selection of tools through one package. It can be useful when you work on keyword research and content planning in the same month.",
+        "Not every feature of an individual subscription is included in shared access. Check the current tool list and access rules before ordering."
+      ],
+      "relatedLink": "",
+      "relatedLabel": ""
+    },
+    {
+      "heading": "Compare Basic Pro and Agency Plans",
+      "paragraphs": [
+        "Our current pricing setup lists Basic at $5 per month. Pro is listed at $15 per month. Agency is listed at $49 per month. These are different packages for different needs.",
+        "Basic focuses on core SEO tools. Pro offers a broader selection that includes SEO and design tools. Agency is intended for people who need a larger catalog and additional access options. Tool availability may change."
+      ],
+      "relatedLink": "/pricing/",
+      "relatedLabel": "See full plan details"
+    },
+    {
+      "heading": "Which Tools Should Your Bundle Include?",
+      "paragraphs": [
+        "Choose a bundle around the tasks you actually perform. Someone focused on keyword research has different needs from a designer who creates social graphics every day.",
+        "If you work on SEO then look at Ahrefs and SEMrush. If you also prepare graphics then Canva Pro may be useful. Confirm that the chosen plan includes your required tools before you pay."
+      ],
+      "relatedLink": "/tools/",
+      "relatedLabel": "Browse all available tools"
+    },
+    {
+      "heading": "What Should You Check Before Buying?",
+      "paragraphs": [
+        "Read the plan details and usage limits. Confirm how each tool is accessed. Check whether the exports and features you need are available through shared access.",
+        "Look at the refund policy and contact support when a plan detail is unclear. The cheapest package is not useful if your main tool is not included."
+      ],
+      "relatedLink": "/usage-limits/",
+      "relatedLabel": "Read usage limits"
+    },
+    {
+      "heading": "Is a Combo Plan Worth It?",
+      "paragraphs": [
+        "A single tool may be enough if you repeat one type of work. A combo plan makes more sense when you regularly move between keyword research and competitor analysis or content creation.",
+        "Think about how often you use each tool. Choose the smallest package that covers your normal workflow rather than paying for features you rarely need."
+      ],
+      "relatedLink": "/refund-policy/",
+      "relatedLabel": "Read the refund policy"
+    }
+  ]
 }
