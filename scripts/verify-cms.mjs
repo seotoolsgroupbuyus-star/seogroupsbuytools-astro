@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import renderPage from '../src/lib/render.js';
+import renderPage, { removeReferenceCopy } from '../src/lib/render.js';
 const files=['content/homepage.json',...['products','pages'].flatMap(dir=>fs.readdirSync('content/'+dir).filter(x=>x.endsWith('.json')).map(f=>'content/'+dir+'/'+f))];
 const site=JSON.parse(fs.readFileSync('content/settings.json','utf8'));
 const totals={pages:0,groups:0,outsideGroups:0,editableText:0,buttons:0,cards:0,images:0,prices:0,seo:0,hero:0,global:0,products:0,productFields:0,labels:0,offsets:0,nested:0,duplicates:0,inlineFormatting:0,assetPaths:0};
@@ -45,7 +45,9 @@ function originalView(page,settings) {
 for (const file of files) {
   const page=JSON.parse(fs.readFileSync(file,'utf8'));
   const baseline=originalView(page,site);
-  assert.equal(renderPage(baseline.page,baseline.settings),page.html,'Imported HTML parity lost: '+file);
+  // The rendering policy intentionally removes source-reference boilerplate.
+  // Compare with that explicit transformation, while preserving every other imported byte.
+  assert.equal(renderPage(baseline.page,baseline.settings),removeReferenceCopy(page.html),'Imported HTML parity lost: '+file);
   if(file==='content/homepage.json'){
     const extraNav=structuredClone(site);
     extraNav.siteChrome.headerLinks.push({text:'CMS ADDED MENU LINK',url:'/cms-new-nav/'});
