@@ -1,0 +1,31 @@
+{
+  "topic": "Campaign Copy",
+  "title": "Copy.ai Group Buy: Campaign Copy | Plan and Access Guide",
+  "description": "Copy.ai group buy buyer guide: turn a product brief into landing-page variants. Check workflow runs, credits and who can see saved inputs before you pay.",
+  "workflows": [
+    "Turn a product brief into landing-page variants",
+    "Draft outreach openings from approved account notes",
+    "Build a reusable brief-to-email process"
+  ],
+  "bestFit": "Repeatable campaign work with human editing",
+  "skip": "One-off writing where a blank document is enough",
+  "buyingCheck": "Check workflow runs, credits and who can see saved inputs",
+  "faqs": [
+    {
+      "question": "Can I reuse a campaign brief?",
+      "answer": "Save a clean, non-confidential copy of the brief outside the tool before relying on a shared workspace."
+    },
+    {
+      "question": "What happens during a batch run?",
+      "answer": "Ask whether each workflow run consumes a shared allowance and whether partial results can be recovered."
+    },
+    {
+      "question": "Should I paste prospect records?",
+      "answer": "Use redacted examples and confirm retention before uploading recipient details."
+    },
+    {
+      "question": "Which Copy.ai feature should I verify first?",
+      "answer": "Have support identify the workflow or copy editor in the offered listing before you pay."
+    }
+  ]
+}

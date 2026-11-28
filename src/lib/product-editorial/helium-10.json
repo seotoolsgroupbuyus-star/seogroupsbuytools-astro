@@ -1,0 +1,31 @@
+{
+  "topic": "FBA Research",
+  "title": "Helium 10 Group Buy: FBA Research and Buying Guide",
+  "description": "Helium 10 group buy: fba research. Draft a keyword map for an Amazon listing. Verify marketplace, modules, extension access and query caps before checkout.",
+  "workflows": [
+    "Screen product demand before ordering samples",
+    "Reverse-research a competing ASIN for keywords",
+    "Draft a keyword map for an Amazon listing"
+  ],
+  "bestFit": "Amazon sellers researching a specific marketplace",
+  "skip": "Buyers who require account-linked seller operations or guaranteed quotas",
+  "buyingCheck": "Verify marketplace, modules, extension access and query caps",
+  "faqs": [
+    {
+      "question": "Can I research competitor ASINs without Seller Central?",
+      "answer": "Confirm which research module is enabled and whether it works without connecting a seller account."
+    },
+    {
+      "question": "Is my target marketplace covered?",
+      "answer": "Ask support to verify the marketplace for each module you plan to use."
+    },
+    {
+      "question": "Can I download keyword research?",
+      "answer": "Verify export permission, file format and any row cap before depending on a spreadsheet handoff."
+    },
+    {
+      "question": "Should I connect a seller account?",
+      "answer": "Confirm who controls the workspace before sharing account access or operational data."
+    }
+  ]
+}

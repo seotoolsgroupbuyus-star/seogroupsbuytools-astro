@@ -1,0 +1,31 @@
+{
+  "topic": "Creative Apps",
+  "title": "Adobe Creative Cloud Group Buy: Creative Apps Access Guide",
+  "description": "Review Adobe Creative Cloud group buy for photo edits, captioned video and vector handoff. Confirm the exact apps, operating system and activation first.",
+  "workflows": [
+    "Retouch a product photo and export web assets",
+    "Edit a short cut with captions",
+    "Open a vector brand file for print handoff"
+  ],
+  "bestFit": "Creators who can verify the exact desktop apps and activation route",
+  "skip": "Workstations that require guaranteed named-user licensing or IT deployment",
+  "buyingCheck": "Confirm app, operating system, activation and storage arrangements",
+  "faqs": [
+    {
+      "question": "Will Photoshop and Premiere both be available?",
+      "answer": "Give support the full app list and operating system before selecting access."
+    },
+    {
+      "question": "Can I open my local working files?",
+      "answer": "Confirm you can use local files and retain editable originals without relying on a shared cloud folder."
+    },
+    {
+      "question": "Can I install on a managed computer?",
+      "answer": "Ask your administrator whether the activation and installation method is permitted."
+    },
+    {
+      "question": "How do I protect an Adobe client handoff?",
+      "answer": "Separate your editable files and exports from any workspace you cannot control."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "topic": "Image Editing",
+  "title": "PicMonkey Group Buy: Image Editing and Buying Guide",
+  "description": "PicMonkey group buy guide. Build a layered social collage and retouch a headshot for a bio. Check saved project access and the exact export format.",
+  "workflows": [
+    "Build a layered social collage",
+    "Retouch a headshot for a bio",
+    "Create a thumbnail with separate text and photo layers"
+  ],
+  "bestFit": "Editors who need lightweight layout and retouching",
+  "skip": "Buyers who need a guaranteed private asset library",
+  "buyingCheck": "Check saved project access and the exact export format",
+  "faqs": [
+    {
+      "question": "Can I reopen a collage with its layers?",
+      "answer": "Confirm that editable project saving works and that projects persist after signing out."
+    },
+    {
+      "question": "Will text remain editable after export?",
+      "answer": "Keep a project copy because a flattened image will not retain editable text layers."
+    },
+    {
+      "question": "Can I store headshots for repeated use?",
+      "answer": "Ask who can access stored assets before uploading identifiable client photographs."
+    },
+    {
+      "question": "What should I test before ordering?",
+      "answer": "Create a disposable sample and verify the dimensions and file format your workflow requires."
+    }
+  ]
+}

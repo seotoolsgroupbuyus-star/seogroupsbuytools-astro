@@ -1,0 +1,31 @@
+{
+  "topic": "Content Workflows",
+  "title": "AI Content Labs Group Buy: Content Workflows Access Guide",
+  "description": "AI Content Labs group buy buyer guide: run a short campaign-draft workflow. Verify model availability, workflow credits and input retention before you pay.",
+  "workflows": [
+    "Compare outlines from a reusable brief",
+    "Run a short campaign-draft workflow",
+    "Review outputs against editorial requirements"
+  ],
+  "bestFit": "Editors who can test model and workflow access first",
+  "skip": "Projects requiring guaranteed model versions or private processing",
+  "buyingCheck": "Verify model availability, workflow credits and input retention",
+  "faqs": [
+    {
+      "question": "Is my preferred model available?",
+      "answer": "Ask support which model and workflow are included on the current listing."
+    },
+    {
+      "question": "Can I rerun a workflow after editing my brief?",
+      "answer": "Check how reruns consume the allowance and save work outside the shared workspace."
+    },
+    {
+      "question": "Can I upload an unpublished report?",
+      "answer": "Confirm retention and workspace visibility before entering confidential references."
+    },
+    {
+      "question": "Will outputs be ready to publish?",
+      "answer": "Review claims, terminology and citations against approved sources before publication."
+    }
+  ]
+}

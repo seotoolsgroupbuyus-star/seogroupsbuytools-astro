@@ -1,0 +1,31 @@
+{
+  "topic": "Backlink Research",
+  "title": "Ahrefs Group Buy: Backlink Research and Buying Guide",
+  "description": "Compare Ahrefs group buy for referring-domain research, link reclamation and outreach. Check the export rows, shared credits and workspace privacy first.",
+  "workflows": [
+    "Compare referring domains for competing sites",
+    "Review broken backlinks for reclamation",
+    "Investigate linking pages before preparing outreach"
+  ],
+  "bestFit": "Analysts doing scoped research with defined reporting needs",
+  "skip": "Teams requiring guaranteed API access, credits or confidential project storage",
+  "buyingCheck": "Confirm the backlink module, export rows, shared credits and project visibility",
+  "faqs": [
+    {
+      "question": "Can I export referring domains for a report?",
+      "answer": "Confirm CSV export and any row or query limits for the actual checkout listing."
+    },
+    {
+      "question": "Can I compare multiple domains in one session?",
+      "answer": "Ask which comparison features are available and how each query counts against the allowance."
+    },
+    {
+      "question": "Can I save a private audit project?",
+      "answer": "Confirm visibility and retention before connecting a client property or storing the project."
+    },
+    {
+      "question": "Which figures should I record in a backlink handoff?",
+      "answer": "Record the source URL, target URL, check date and any filters so the report can be reproduced."
+    }
+  ]
+}

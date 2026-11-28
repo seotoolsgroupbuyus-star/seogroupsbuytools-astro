@@ -26,47 +26,41 @@ const perItem = variant => variant.itemCount
 const support = settings => settings.siteChrome.footerLinks.find(item => item.url.startsWith('https://wa.me/'))?.url || '/contact/';
 const detail = (title, body) => `<details><summary>${escape(title)}</summary>${body}</details>`;
 
-const guidance = {
-  ahrefs: ['Backlink research', 'Start with a domain or URL you want to investigate. If your workflow depends on repeated Site Explorer queries or CSV exports, confirm credit and export access before choosing this listing.'],
-  semrush: ['Keyword and competitor research', 'Bring a target keyword and a competitor domain. If you need ongoing Position Tracking, a saved Site Audit project or bulk exports, ask support to confirm those features for the option you choose.'],
-  'canva-pro': ['Design and templates', 'Check whether you can keep designs in your own workspace and whether the assets you need can be used in deliverables. Export important work before access ends.'],
-  'moz-pro': ['Link and keyword research', 'If you need recurring campaigns or multiple sites, confirm project and export allowances for the listing.'],
-  'surfer-seo': ['Content optimization', 'Confirm how many content editor documents you can create and whether you can reopen existing drafts.'],
-  'copy-ai': ['Marketing copy', 'Check the workflow and credit allowances for recurring campaigns before moving client drafts into the tool.'],
-  quillbot: ['Editing and paraphrasing', 'Check word limits, language support and which editing modes are available for the text you work with.'],
-  wordai: ['Article rewriting', 'Confirm rewrite credits and input length if you expect to process full articles in batches.'],
-  writecream: ['Copy and outreach', 'Ask which writing or voice features are included if you need more than basic copy generation.'],
-  'adobe-creative-cloud': ['Creative production', 'Confirm the specific desktop app, operating system and account type you need before choosing access.'],
-  crello: ['Social graphics', 'If you work from reusable templates, ask whether your saved designs will remain accessible across sessions.'],
-  picmonkey: ['Image editing', 'Confirm download formats and project retention for multi-layer designs.'],
-  stencil: ['Social images', 'Check export formats and stock-image permissions for the channels where you publish.'],
-  'jungle-scout': ['Amazon product discovery', 'Confirm your marketplace and whether extension-based product research is included.'],
-  'merch-informer': ['Merchandise research', 'Check which marketplaces, trend views and keyword features the current access option covers.'],
-  zonguru: ['Amazon listing research', 'Ask about the marketplace and whether you can save keyword lists for a later session.'],
-  buzzsumo: ['Content discovery', 'Confirm the date range, search limits and export options if you plan to build reports.'],
-  'crazy-egg': ['Heatmaps and testing', 'Ask whether project setup and script installation are available for a site you control.'],
-  kwfinder: ['Long-tail keyword research', 'Confirm lookup limits, location filters and whether keyword lists can be saved or exported.'],
-  'majestic-seo': ['Backlink profiling', 'Check index access and report allowances before planning a backlink audit.'],
-  serpstat: ['Keyword and site research', 'Check that your target database and the audit or reporting feature you need are available.'],
-  similarweb: ['Market and traffic research', 'Confirm country coverage, historical data and report exports for the sites you plan to study.'],
-  spyfu: ['Paid and organic competitor research', 'Check country coverage and export allowances for your competitor lists.'],
-  ubersuggest: ['Keyword discovery', 'Ask about country filters, daily searches and whether tracked projects persist.'],
-  adspy: ['Social ad research', 'Check the networks, country filters and saved-search access you need before paying.'],
-  anstrex: ['Ad intelligence', 'Confirm the ad format and networks covered by the current listing before planning research.'],
-  dropispy: ['Product and ad discovery', 'Ask how far back the ad archive goes and which store filters are available.'],
-  pipiads: ['Short-form ad research', 'Check the regions and date ranges you need, plus any limits on saving ad examples.'],
-  poweradspy: ['Social advertising research', 'Confirm which network databases and creative filters are available.'],
-  'ad-ecommerce-group-buy': ['Ecommerce ad research', 'Tell support which stores and ad networks you need to research so they can identify the matching listing.'],
-  'adheart-me-group-buy': ['Creative discovery', 'Ask about date ranges, platform coverage and language filters for the campaigns you want to find.'],
-  'adobe-stock-group-buy-accounts-shared-private': ['Stock assets', 'Confirm the exact account type and asset license before using downloads in a client deliverable.'],
-  'advertsuite-group-buy': ['Ad research', 'Ask about the current ad library, supported networks and available filtering.'],
-  'ai-content-labs-group-buy': ['Content generation', 'Confirm the available models and workflow credits before uploading reference material.'],
-  'aiseo-ai-group-buy': ['Writing and editing', 'Ask which writing modes and word allowances apply to the current option.'],
-  'alexa-group-buy': ['Traffic research enquiry', 'Ask support which current traffic research product provides the metrics you are looking for.'],
-  amztrackers: ['Marketplace tracking', 'Confirm the supported store, tracked keyword cap and whether historical reports persist.'],
-  'animoto-group-buy': ['Video production', 'Check export resolution, watermark conditions and commercial-use permissions before starting a client project.'],
-  'helium-10': ['Amazon product research', 'Check the marketplace, extension access, and research modules you need before buying.'],
-};
+const editorial = import.meta.glob('./product-editorial/*.json', { eager: true, import: 'default' });
+
+function productDetails(tool, settings, bundle) {
+  const { name, guide, slug } = tool;
+  const offer = `${name} Group Buy`;
+  const retired = slug === 'alexa-group-buy';
+  const buying = retired
+    ? 'Alexa Internet is retired. Compare available traffic research products for a current report.'
+    : tool.variants.length
+      ? `Use the access selector to choose the ${name}${bundle ? ' standalone or bundle' : ''} term. Compare the first charge and renewal with the portal before confirming payment.`
+      : `Ask support to identify the current ${name} listing and quote the exact price and access method before ordering.`;
+  const reason = retired
+    ? 'Use this listing to identify legacy Alexa metrics and avoid paying for discontinued access.'
+    : tool.variants.length
+      ? `Compare the listed ${name} term and renewal before deciding whether it fits the work below.`
+      : `For ${name}, use the buying check to request a quote that covers the workflow you intend to use.`;
+  return section(`What Is the ${offer} and How Does It Work?`,
+    paragraphs(retired ? 'Alexa Internet was a website ranking and traffic research service. Amazon retired Alexa.com on May 1, 2022.' : `Evaluate the ${name} listing for ${guide.topic.toLowerCase()}. Confirm the required capabilities against the specific access option.`) +
+    '<h3>Practical workflows</h3><ul>' + guide.workflows.map(job => `<li>${escape(job)}</li>`).join('') + '</ul>')
+    + section(`How to Buy the ${offer}`,
+      paragraphs(buying) +
+      detail('Buying check before checkout: access and fair-use limits', `<p>${escape(guide.buyingCheck)}. ${link('/tool-limits/', 'Read the tool limits guide')}.</p>`) +
+      (retired ? link('/seo-tools/similarweb/', 'Review Similarweb traffic research') : ''))
+    + section(`Why Buy Your ${offer} From Us?`,
+      paragraphs(reason) +
+      `<h3>Best fit</h3>${paragraphs(guide.bestFit + '.')}<h3>When to skip</h3>${paragraphs(guide.skip + '.')}`)
+    + section(`${name} direct vs with ${settings.siteName}`,
+      paragraphs(retired
+        ? 'Both routes lead to the same conclusion for Alexa Internet: use historical records for past metrics and an active traffic product for new work.'
+        : `For direct access, compare the vendor’s current terms for ${guide.topic.toLowerCase()}, including ownership and available reports. For this listing, ${guide.buyingCheck[0].toLowerCase() + guide.buyingCheck.slice(1)}.`) +
+      `<p>${link('/how-it-works/', 'Compare how access works')} and ${link('/terms/', 'review the service terms')}.</p>`)
+    + section(`${offer} questions`,
+      guide.faqs.map(({ question, answer }) => `<details data-product-faq><summary>${escape(question)}</summary><p>${escape(answer)}</p></details>`).join('') +
+      `<p>For access questions, read ${link('/tool-limits/', 'Usage & Tool Limits')} or check ${link('/refund-policy/', 'refund eligibility')} before paying.</p>`);
+}
 
 const refundSummary = business => `New subscriptions qualify for a ${business.refundDays}-day money-back guarantee under the terms. Requests after this period are reviewed individually.`;
 
@@ -118,7 +112,7 @@ function toolCard(tool, settings) {
   const { name, slug, route, image, category, variants } = tool;
   return `<article class="tool" data-tool="${escape(name.toLowerCase())}" data-category="${escape(category)}" data-plan="${variants.length ? 'single' : 'ask'} ${offers.plans.filter(plan => plan.tools.includes(slug)).map(plan => plan.variants[0].id).join(' ')}" data-featured="${flagship.has(slug)}">
     ${link(route, name, 'card-link')}${logo(image, name)}
-    <p>${escape(guidance[slug]?.[0] || category)}</p>
+    <p>${escape(tool.guide?.topic || category)}</p>
     <strong>${variants.length ? `${money(variants[0].amount)} / ${period(variants[0])}` : 'Check availability'}</strong>
     ${variants.length ? link(checkout(settings, variants[0]), 'Checkout', 'card-checkout') : ''}
   </article>`;
@@ -170,14 +164,15 @@ export function renderStorefront(page, settings, products) {
     const [, folder] = product.route.split('/');
     const slug = product.route.split('/').filter(Boolean).at(-1);
     const category = ({ 'seo-tools': 'SEO', 'design-tools': 'Design', 'ai-writing-tools': 'AI writing', 'spy-tools': 'Ad research', 'ecommerce-tools': 'Ecommerce' })[folder] || 'Other tools';
-    return { slug, category, route: product.route, name: product.productHero.name.replace(/\s+Group Buy$/i, ''), image: product.productHero.image?.startsWith('/assets/') ? product.productHero.image : '', variants: (offers.tools[slug] || []).map(variant => ({ ...variant, itemCount: offers.standaloneItemCount })) };
+    const guide = editorial[`./product-editorial/${slug}.json`];
+    if (!guide) throw new Error(`Missing editorial content for ${product.route}`);
+    return { slug, category, route: product.route, guide, name: guide.displayName || product.productHero.name.replace(/\s+Group Buy$/i, ''), image: product.productHero.image?.startsWith('/assets/') ? product.productHero.image : '', variants: (offers.tools[slug] || []).map(variant => ({ ...variant, itemCount: offers.standaloneItemCount })) };
   }).sort((a, b) => a.name.localeCompare(b.name));
   const tool = tools.find(item => item.route === route);
   let title, intro, body, bar = '';
   if (tool) {
-    const spec = guidance[tool.slug];
     title = `${tool.name} Group Buy`;
-    intro = spec?.[1] || `Review current access options for ${tool.name}. If a specific feature is essential, confirm it with support before paying.`;
+    intro = tool.guide.description;
     const bundle = offers.plans.find(plan => plan.tools.includes(tool.slug));
     const variants = bundle ? [
       ...tool.variants.map(variant => ({ ...variant, plan: tool.name })),
@@ -185,12 +180,10 @@ export function renderStorefront(page, settings, products) {
     ] : tool.variants;
     const related = tools.filter(item => item.category === tool.category && item.route !== route).slice(0, 4);
     body = `<div class="product-layout"><div>${logo(tool.image, tool.name)}<h1>${escape(title)}</h1><p class="lead">${escape(intro)}</p>
-      ${section('Access and limits', detail('What is included?', paragraphs(bundle ? `The portal lists standalone ${tool.name} and a separate ${bundle.name} listing. Check each listing for the specific features you need.` : tool.variants.length ? `${tool.name} is listed as a standalone option in the payment portal.` : 'Ask support to confirm the current listing and availability.')) +
-      detail('Can I save projects or export?', `<p>Confirm persistence, exports and any usage caps for your subscription. See ${link('/tool-limits/', 'Usage & Tool Limits')} for the questions to ask.</p>`) +
-      detail('How do billing and refunds work?', `<p>${escape(billing)} See ${link('/refund-policy/', 'Refund Policy')} for how to request a refund.</p>`))}
+      ${productDetails(tool, settings, bundle)}
       ${section('Related tools', `<ul>${related.map(item => `<li>${link(item.route, item.name)}</li>`).join('')}</ul>${link(route.split('/').slice(0, 2).join('/') + '/', 'Browse this category')}`)}
       ${bundle ? section('Bundle option', `<p>${escape(bundle.description)}</p>${link('/pricing/#plan-' + bundle.variants[0].id, 'Compare the bundle and billing terms')}`) : ''}
-      </div><div class="spec">${variantBox('Choose access', variants, settings)}</div></div>`;
+      </div><div class="spec">${tool.slug === 'alexa-group-buy' ? '<aside class="buy"><h2>Service retired</h2><p>Alexa Internet no longer sells access.</p></aside>' : variantBox('Choose access', variants, settings)}</div></div>`;
     const first = variants[0];
     if (first) bar = `<div class="mobile-buy"><strong data-mobile-price>${money(first.amount)}</strong>${link(checkout(settings, first), 'Continue to checkout', 'button primary checkout')}</div>`;
   } else if (route === '/') {
@@ -203,11 +196,15 @@ export function renderStorefront(page, settings, products) {
       + section('Before you choose a plan', `<p>Check device compatibility, exports, project storage and the features your workflow depends on.</p><div class="actions">${link('/how-it-works/', 'How access works')}${link('/tool-limits/', 'Usage and tool limits')}${link('/refund-policy/', 'Refund policy')}</div>`);
   } else if (route === '/pricing/' || route === '/pricing/combo-plans/') {
     title = route === '/pricing/' ? 'SEO Group Buy Tools pricing' : 'Group buy combo plans';
-    intro = 'Compare the first payment, renewal, and billing term for options listed in the payment portal.';
+    intro = route === '/pricing/'
+      ? 'Compare the first payment, renewal, and billing term for options listed in the payment portal.'
+      : 'Review multi-tool group buy options, compare introductory and recurring charges, and confirm which tools each bundle includes.';
     body = `<h1>${title}</h1><p class="lead">${intro}</p>${pricing(settings)}`;
   } else if (route === '/tools/' || route === '/seo-tools/') {
     title = route === '/tools/' ? 'Browse group buy tools' : 'SEO group buy tools';
-    intro = 'Search by tool name or filter by category and checkout option.';
+    intro = route === '/tools/'
+      ? 'Search by tool name or filter by category and checkout option.'
+      : 'Browse keyword, backlink, traffic and content optimization tools. Filter SEO listings by access option and open each tool for buying checks.';
     body = `<h1>${title}</h1><p class="lead">${intro}</p>${section('Tool catalogue', catalog(tools, settings, route === '/seo-tools/' ? 'SEO' : ''))}`;
   } else if (trustPages[route]) {
     const [heading, defaultSections] = trustPages[route];
@@ -233,14 +230,16 @@ export function renderStorefront(page, settings, products) {
     <div class="actions">${link(support(settings), 'Contact support', 'button primary')}${link('/terms/', 'Read the terms')}${link('/privacy-policy/', 'Privacy policy')}</div></div>`;
   } else return null;
 
-  const schema = tool && tool.variants.length ? {
-    '@context': 'https://schema.org', '@type': 'Product', name: title,
-    description: intro, url: new URL(route, settings.siteUrl).href,
-    ...(tool.image ? { image: new URL(tool.image, settings.siteUrl).href } : {}),
+  const schema = tool ? {
+    '@context': 'https://schema.org', '@type': 'FAQPage',
+    mainEntity: tool.guide.faqs.map(({ question, answer }) => ({
+      '@type': 'Question', name: question,
+      acceptedAnswer: { '@type': 'Answer', text: answer },
+    })),
   } : null;
   const footer = [['/about/', 'About'], ['/contact/', 'Contact'], ['/how-it-works/', 'How It Works'], ['/tool-limits/', 'Tool Limits'], ['/refund-policy/', 'Refund Policy'], ['/privacy-policy/', 'Privacy Policy'], ['/terms/', 'Terms'], ['/dmca/', 'DMCA']];
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>${escape(title)} | ${escape(settings.siteName)}</title><meta name="description" content="${escape(intro)}">
+    <title>${escape(tool ? tool.guide.title : title + ' | ' + settings.siteName)}</title><meta name="description" content="${escape(intro)}">
     <link rel="canonical" href="${escape(new URL(route, settings.siteUrl).href)}"><link rel="icon" href="/assets/favicon.svg">
     ${schema ? `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, "\\u003c")}</script>` : ''}
     <link rel="stylesheet" href="/assets/storefront.css"><script defer src="/assets/storefront.js"></script></head><body>

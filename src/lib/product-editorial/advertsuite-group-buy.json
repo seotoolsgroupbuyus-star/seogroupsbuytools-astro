@@ -1,0 +1,31 @@
+{
+  "topic": "Ad Library Research",
+  "title": "AdvertSuite Group Buy: Ad Library Research Access Guide",
+  "description": "Evaluate AdvertSuite group buy for reviewing ad angles and landing pages. Confirm which networks, archive dates and save options the listing covers.",
+  "workflows": [
+    "Collect example creative angles for a vertical",
+    "Compare landing-page claims across advertisers",
+    "Build a brief from observed campaign patterns"
+  ],
+  "bestFit": "Researchers who can verify network coverage before subscribing",
+  "skip": "Buyers who need platform spend data or exhaustive records",
+  "buyingCheck": "Confirm the current listing identity, searchable networks and date coverage",
+  "faqs": [
+    {
+      "question": "Which networks can I search?",
+      "answer": "Ask for the current coverage on the offered listing rather than relying on historical descriptions."
+    },
+    {
+      "question": "Can I inspect last quarter's campaigns?",
+      "answer": "Verify the archive dates for the network and region before buying."
+    },
+    {
+      "question": "Can I save examples for a team brief?",
+      "answer": "Check the export or bookmark options and where saved material is stored."
+    },
+    {
+      "question": "Can I use a competitor's creative directly?",
+      "answer": "Use findings to inform original work and obtain permission for any reuse."
+    }
+  ]
+}

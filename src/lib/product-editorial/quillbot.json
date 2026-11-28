@@ -1,0 +1,31 @@
+{
+  "topic": "Revision Tools",
+  "title": "Quillbot Group Buy: Revision Tools and Buying Guide",
+  "description": "Quillbot group buy buyer guide: test two rewrites of a dense paragraph. Verify word limits, supported languages and premium editing modes before you pay.",
+  "workflows": [
+    "Test two rewrites of a dense paragraph",
+    "Check grammar in a client draft",
+    "Summarize a long article into review notes"
+  ],
+  "bestFit": "Sentence-level revisions with a separate source draft",
+  "skip": "Work that requires a guarantee of unchanged citation meaning",
+  "buyingCheck": "Verify word limits, supported languages and premium editing modes",
+  "faqs": [
+    {
+      "question": "Can I paraphrase technical definitions safely?",
+      "answer": "Compare the output with the source sentence and preserve defined terms and qualifications."
+    },
+    {
+      "question": "Will the editor accept my entire document?",
+      "answer": "Ask about per-input word limits and test a section of similar length first."
+    },
+    {
+      "question": "Can I use grammar and paraphrasing in the same session?",
+      "answer": "Confirm both modes are available in the offered access and save your original separately."
+    },
+    {
+      "question": "What should I upload for a first test?",
+      "answer": "Use a sample paragraph without client information and verify the desired language."
+    }
+  ]
+}

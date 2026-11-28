@@ -1,0 +1,31 @@
+{
+  "topic": "Search Research",
+  "title": "SEMrush Group Buy: Search Research and Buying Guide",
+  "description": "Compare Semrush group buy for keyword gaps, competitor visibility and site audits. Confirm plan inclusion, exports and project access before paying.",
+  "workflows": [
+    "Group keyword gaps by landing-page intent",
+    "Compare competitors' search visibility",
+    "Prepare a follow-up from a sample technical audit"
+  ],
+  "bestFit": "Marketers doing scoped competitive or keyword research",
+  "skip": "Teams requiring guaranteed bulk exports, API access or private project ownership",
+  "buyingCheck": "Confirm standalone versus combo inclusion, database, export and project access",
+  "faqs": [
+    {
+      "question": "Which Semrush purchase option should I select?",
+      "answer": "Compare the exact standalone and combo listings and verify the modules you need on the selected plan."
+    },
+    {
+      "question": "Can I keep a Position Tracking campaign?",
+      "answer": "Confirm project ownership, workspace visibility and persistence after sign-out."
+    },
+    {
+      "question": "Does Site Audit work for my client domain?",
+      "answer": "Check audit availability and crawl allowances before setting up a property."
+    },
+    {
+      "question": "Can I export a Keyword Gap report?",
+      "answer": "Verify the report's export format and limits and test a short competitor list first."
+    }
+  ]
+}

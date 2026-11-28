@@ -28,6 +28,16 @@ const checks = [
       assert.equal(canonical[0][1], new URL(route, settings.siteUrl).href, route);
     }
   }],
+  ['Sitewide meta description uniqueness', () => {
+    const descriptions = new Map();
+    for (const [route, html] of pages) {
+      const match = html.match(/<meta\s+name="description"\s+content="([^"]+)"/i);
+      assert.ok(match, `Missing meta description: ${route}`);
+      const description = match[1].trim().toLowerCase();
+      assert.ok(!descriptions.has(description), `Duplicate description: ${route} and ${descriptions.get(description)}`);
+      descriptions.set(description, route);
+    }
+  }],
   ['Sitemap coverage', () => {
     const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
     const entries = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
@@ -92,6 +102,61 @@ const checks = [
       for (const [, json] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)) JSON.parse(json);
     }
   }],
+  ['Product editorial uniqueness and FAQ parity', () => {
+    const products = fs.readdirSync('content/products').filter(file => file.endsWith('.json'));
+    const unique = { slug: new Set(), title: new Set(), description: new Set(), question: new Set(), answer: new Set() };
+    const record = (key, value, route) => {
+      const normalized = value.trim().toLowerCase();
+      assert.ok(normalized && !unique[key].has(normalized), `Duplicate or blank ${key}: ${route}`);
+      unique[key].add(normalized);
+    };
+    const escaped = text => text.replace(/[&<>"']/g, char => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+    })[char]);
+    for (const file of products) {
+      const { route, productHero } = JSON.parse(fs.readFileSync('content/products/' + file, 'utf8'));
+      const slug = route.split('/').filter(Boolean).at(-1);
+      record('slug', slug, route);
+      const guide = JSON.parse(fs.readFileSync('src/lib/product-editorial/' + slug + '.json', 'utf8'));
+      const html = pages.get(route);
+      const name = guide.displayName || productHero.name.replace(/\s+Group Buy$/i, '');
+      assert.ok(guide.title.length >= 50 && guide.title.length <= 60, route);
+      assert.ok(guide.description.length >= 140 && guide.description.length <= 155, route);
+      record('title', guide.title, route);
+      record('description', guide.description, route);
+      assert.ok(html.includes(`<title>${escaped(guide.title)}</title>`), route);
+      assert.ok(html.includes(`name="description" content="${escaped(guide.description)}"`), route);
+      const headings = [
+        `What Is the ${name} Group Buy and How Does It Work?`,
+        `How to Buy the ${name} Group Buy`,
+        `Why Buy Your ${name} Group Buy From Us?`,
+        `${name} direct vs with ${settings.siteName}`,
+        `${name} Group Buy questions`,
+      ];
+      let previous = -1;
+      for (const heading of headings) {
+        const index = html.indexOf(`<h2>${escaped(heading)}</h2>`);
+        assert.ok(index > previous, heading);
+        previous = index;
+      }
+      assert.ok(guide.workflows.length >= 3 && guide.workflows.length <= 4, route);
+      for (const workflow of guide.workflows) assert.ok(html.includes(`<li>${escaped(workflow)}</li>`), workflow);
+      const scripts = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+      assert.equal(scripts.length, 1, route);
+      const schema = JSON.parse(scripts[0][1]);
+      assert.equal(schema['@type'], 'FAQPage', route);
+      assert.equal(schema.mainEntity.length, 4, route);
+      assert.equal(guide.faqs.length, 4, route);
+      assert.equal([...html.matchAll(/<details data-product-faq>/g)].length, 4, route);
+      for (const [index, { question, answer }] of guide.faqs.entries()) {
+        record('question', question, route);
+        record('answer', answer, route);
+        assert.equal(schema.mainEntity[index].name, question, route);
+        assert.equal(schema.mainEntity[index].acceptedAnswer.text, answer, route);
+        assert.ok(html.includes(`<summary>${escaped(question)}</summary><p>${escaped(answer)}</p>`), question);
+      }
+    }
+  }],
   ['Approved payment targets', () => {
     const result = spawnSync(process.execPath, ['scripts/verify-payment-links.mjs'], { encoding: 'utf8' });
     assert.equal(result.status, 0, result.stdout + result.stderr);
@@ -103,15 +168,15 @@ const checks = [
   }],
 ];
 
-let points = 0;
+let passed = 0;
 for (const [name, verify] of checks) {
   try {
     verify();
-    points += 10;
-    console.log('PASS 10/10', name);
+    passed += 1;
+    console.log('PASS', name);
   } catch (error) {
-    console.error('FAIL 0/10', name, error.message);
+    console.error('FAIL', name, error.message);
   }
 }
-console.log(`Static Phase 1 audit: ${points}/100 across ${pages.size} index routes`);
-if (points !== 100) process.exitCode = 1;
+console.log(`Static Phase 1 audit: ${Math.round(100 * passed / checks.length)}/100 across ${pages.size} index routes`);
+if (passed !== checks.length) process.exitCode = 1;
