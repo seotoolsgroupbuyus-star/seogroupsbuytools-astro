@@ -1,4 +1,5 @@
 ---
+import { polishCopy } from "../lib/polish-copy.js";
 import renderPage from '../lib/render.js';
 import { enhanceOutput } from '../lib/output-enhancements.js';
 import renderBlog from '../lib/blog.js';
@@ -58,4 +59,4 @@ const { page, settings, products } = Astro.props;
 const renderedHtml = renderStorefront(page, settings, products) ?? enhanceOutput(renderPage(page,settings),page,settings,products.length);
 
 ---
-<Fragment set:html={renderedHtml} />
+<Fragment set:html={polishCopy(renderedHtml)} />

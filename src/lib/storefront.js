@@ -40,10 +40,10 @@ function productDetails(tool, settings, bundle) {
   const reason = retired
     ? 'Use this listing to identify legacy Alexa metrics and avoid paying for discontinued access.'
     : tool.variants.length
-      ? `Compare the listed ${name} term and renewal before deciding whether it fits the work below.`
+      ? `You can see what ${name} costs today and what it costs at renewal before you open checkout.`
       : `For ${name}, use the buying check to request a quote that covers the workflow you intend to use.`;
   return section(`What Is the ${offer} and How Does It Work?`,
-    paragraphs(retired ? 'Alexa Internet was a website ranking and traffic research service. Amazon retired Alexa.com on May 1, 2022.' : `Evaluate the ${name} listing for ${guide.topic.toLowerCase()}. Confirm the required capabilities against the specific access option.`) +
+    paragraphs(retired ? 'Alexa Internet was a website ranking and traffic research service. Amazon retired Alexa.com on May 1, 2022.' : `Here are three ways you might use ${name} for ${guide.topic.toLowerCase()}. Check that your plan covers the features each job needs.`) +
     '<h3>Practical workflows</h3><ul>' + guide.workflows.map(job => `<li>${escape(job)}</li>`).join('') + '</ul>')
     + section(`How to Buy the ${offer}`,
       paragraphs(buying) +
@@ -55,7 +55,7 @@ function productDetails(tool, settings, bundle) {
     + section(`${name} direct vs with ${settings.siteName}`,
       paragraphs(retired
         ? 'Both routes lead to the same conclusion for Alexa Internet: use historical records for past metrics and an active traffic product for new work.'
-        : `For direct access, compare the vendor’s current terms for ${guide.topic.toLowerCase()}, including ownership and available reports. For this listing, ${guide.buyingCheck[0].toLowerCase() + guide.buyingCheck.slice(1)}.`) +
+        : `Buying direct? Check the vendor’s plan for ${guide.topic.toLowerCase()} and see what you can keep under your own account. If you buy through us, ${guide.buyingCheck[0].toLowerCase() + guide.buyingCheck.slice(1)}.`) +
       `<p>${link('/how-it-works/', 'Compare how access works')} and ${link('/terms/', 'review the service terms')}.</p>`)
     + section(`${offer} questions`,
       guide.faqs.map(({ question, answer }) => `<details data-product-faq><summary>${escape(question)}</summary><p>${escape(answer)}</p></details>`).join('') +
@@ -134,7 +134,7 @@ function catalog(tools, settings, category) {
 }
 
 function finder(tools, settings) {
-  return `<div class="finder" data-finder><h2>Find your tool</h2><p>Choose a tool to see the lowest listed first payment we can match to checkout.</p>
+  return `<div class="finder" data-finder><h2>Find your tool</h2><p>Pick a tool to see the lowest upfront price available through our checkout.</p>
     <div data-controls hidden><label>Search by tool name<input type="search" placeholder="e.g. Semrush" data-find-search></label><label>Tool<select data-find><option value="">Select a tool</option>${tools.map(tool => {
       const matching = offers.plans.filter(plan => plan.tools.includes(tool.slug)).flatMap(plan => plan.variants.map(variant => ({ ...variant, name: plan.name })));
       const variant = [...tool.variants.map(item => ({ ...item, name: tool.name })), ...matching].sort((a, b) => a.amount - b.amount)[0];
@@ -188,7 +188,7 @@ export function renderStorefront(page, settings, products) {
     if (first) bar = `<div class="mobile-buy"><strong data-mobile-price>${money(first.amount)}</strong>${link(checkout(settings, first), 'Continue to checkout', 'button primary checkout')}</div>`;
   } else if (route === '/') {
     title = 'SEO group buy tools for the work you do';
-    intro = 'Find a tool for keyword research, backlink analysis, content or design. Compare billing terms and check access requirements before you pay.';
+    intro = 'Find tools for keyword research, backlink analysis, writing or design. See what each option costs and check whether it works for you before paying.';
     body = `<div class="hero"><div><h1>${title}</h1><p class="lead">${intro}</p>
       <div class="actions">${link('/pricing/', 'Compare plans', 'button primary')}${link('/tools/', `Browse ${tools.length} tools`, 'button secondary')}</div>
       <ul class="proof"><li>Upfront billing and renewal terms</li><li>Published refund policy</li><li>${escape(supportInfo)}</li></ul></div>${finder(tools, settings)}</div>`
