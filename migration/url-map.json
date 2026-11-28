@@ -358,5 +358,55 @@
     "route": "/how-it-works/",
     "source": "how-it-works/index.html",
     "content": "content/pages/how-it-works.json"
+  },
+  {
+    "route": "/tools/",
+    "source": "tools/index.html",
+    "content": "content/pages/tools.json"
+  },
+  {
+    "route": "/tools/ad-ecommerce-group-buy/",
+    "source": "tools/ad-ecommerce-group-buy/index.html",
+    "content": "content/products/imported__ad-ecommerce-group-buy.json"
+  },
+  {
+    "route": "/tools/adheart-me-group-buy/",
+    "source": "tools/adheart-me-group-buy/index.html",
+    "content": "content/products/imported__adheart-me-group-buy.json"
+  },
+  {
+    "route": "/tools/adobe-stock-group-buy-accounts-shared-private/",
+    "source": "tools/adobe-stock-group-buy-accounts-shared-private/index.html",
+    "content": "content/products/imported__adobe-stock-group-buy-accounts-shared-private.json"
+  },
+  {
+    "route": "/tools/advertsuite-group-buy/",
+    "source": "tools/advertsuite-group-buy/index.html",
+    "content": "content/products/imported__advertsuite-group-buy.json"
+  },
+  {
+    "route": "/tools/ai-content-labs-group-buy/",
+    "source": "tools/ai-content-labs-group-buy/index.html",
+    "content": "content/products/imported__ai-content-labs-group-buy.json"
+  },
+  {
+    "route": "/tools/aiseo-ai-group-buy/",
+    "source": "tools/aiseo-ai-group-buy/index.html",
+    "content": "content/products/imported__aiseo-ai-group-buy.json"
+  },
+  {
+    "route": "/tools/alexa-group-buy/",
+    "source": "tools/alexa-group-buy/index.html",
+    "content": "content/products/imported__alexa-group-buy.json"
+  },
+  {
+    "route": "/tools/amztrackers/",
+    "source": "tools/amztrackers/index.html",
+    "content": "content/products/imported__amztrackers.json"
+  },
+  {
+    "route": "/tools/animoto-group-buy/",
+    "source": "tools/animoto-group-buy/index.html",
+    "content": "content/products/imported__animoto-group-buy.json"
   }
 ]
