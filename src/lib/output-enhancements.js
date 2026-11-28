@@ -517,12 +517,31 @@ function sanitizePolicyAndCounts(html, settings, catalogCount) {
   return out;
 }
 
+// The intent pages have their own editable articles. Original imported markup
+// remains in the CMS source for audit history but is not the published body.
+function renderIntentArticle(html, page) {
+  if (!Array.isArray(page.articleSections) || !page.articleSections.length) return html;
+  const esc = value => String(value ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const slug = heading => String(heading).toLowerCase().replace(/[^a-z0-9 ]/g, '').trim().replace(/\s+/g, '-');
+  const sections = page.articleSections.map(section => {
+    const heading = String(section.heading || '').trim();
+    if (!heading) return '';
+    const paragraphs = (section.paragraphs || []).filter(Boolean).map(p => '<p>' + esc(p) + '</p>').join('');
+    const link = section.relatedLink && section.relatedLabel
+      ? '<p><a href="' + esc(section.relatedLink) + '">' + esc(section.relatedLabel) + '</a></p>'
+      : '';
+    return '<section class="content-section" id="' + slug(heading) + '"><h2>' + esc(heading) + '</h2>' + paragraphs + link + '</section>';
+  }).join('');
+  return html.replace(/<main\b[^>]*>[\s\S]*?<\/main>/i, '<main class="main-content content-article" role="main">' + sections + '</main>');
+}
+
 export function enhanceOutput(html, page, settingsInput = {}) {
   const settings = settingsInput && settingsInput.plans ? settingsInput : { ...loadSettings(), ...settingsInput };
   const catalog = loadCatalog(settings);
 
   // First rewrite payment anchors so verify-payment-links contract holds everywhere
   html = rewritePaymentAnchors(html, settings);
+  html = renderIntentArticle(html, page);
 
   // Homepage hero + curated catalog + dynamic pricing section
   if (page.route === '/') {
