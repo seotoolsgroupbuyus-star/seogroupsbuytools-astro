@@ -2,6 +2,7 @@
 import renderPage from '../lib/render.js';
 import { enhanceOutput } from '../lib/output-enhancements.js';
 import renderBlog from '../lib/blog.js';
+import { getTrustPages } from '../lib/trust-pages.js';
 export async function getStaticPaths() {
   const fs = await import('node:fs');
   const path = await import('node:path');
@@ -24,6 +25,7 @@ export async function getStaticPaths() {
     return renderBlog(post,slug,template,settings.siteUrl);
   }):[];
   const all = allPages(root);
+  const trustPages = getTrustPages(settings);
   // Build the All Tools directory from the current product CMS records so each
   // newly imported product is discoverable without hand-maintaining a second list.
   const products = all.filter(page => page.productHero && page.route !== '/tools/');
@@ -43,7 +45,7 @@ export async function getStaticPaths() {
     }).join('');
     directory.html = directory.html.replace('<!--PRODUCT_GRID-->', cards);
   }
-  return [...all,...posts]
+  return [...all,...posts,...trustPages]
     .filter(page => typeof page.route === 'string' && typeof page.html === 'string' && page.route !== '/404/')
     .map(page => ({
       params: { slug: page.route === '/' ? undefined : page.route.replace(/^\/|\/$/g, '') },

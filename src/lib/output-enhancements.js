@@ -1,6 +1,8 @@
 import { replaceHomepageHero } from './toolcookies-hero.js';
+import { loadCatalog, loadSettings, monogramDataUri, parseNumericPrice, formatDailyCost } from './catalog.js';
+import { buildProductFaqSchema, buildProductMainHtml, buildProductSidebarHtml } from './product-sections.js';
+
 // Enhancements applied only to generated Astro HTML; immutable CMS source is kept intact.
-// These routes were audited as unresolved links from the original imported HTML.
 const fixedLinks = new Map([
   ['https://seogroupsbuytools.com/amazon', '/ecommerce-tools/'],
   ['https://seogroupsbuytools.com/content', '/ai-writing-tools/'],
@@ -18,67 +20,538 @@ const linkSources = new Set([
   '/compare/seo-vs-design-group-buy/',
 ]);
 export const repairedLinks = Object.fromEntries(fixedLinks);
+
+const esc = s =>
+  String(s ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+const escAttr = s => esc(s).replace(/"/g, '&quot;');
+
 // All buy/plan/signup/login actions open the payment homepage, without cart or member paths.
-// Keep all purchase/account CTAs on the merchant's configured payment homepage.
-// Support-only WhatsApp links and navigation to product/pricing articles are untouched.
-function rewritePaymentAnchors(html,settings){
-  const base=String(settings.paymentBaseUrl||'https://pay.seogroupsbuytools.com').replace(/\/$/,'');
-  const paymentTarget=/^https?:\/\/(?:www\.)?(?:seogroupsbuy\.com|pay\.seogroupsbuytools\.com|seogroupsbuytools\.com)\/users\/(?:login|signup|cart(?:\/|$))/i;
-  const currentPayment=/^https?:\/\/pay\.seogroupsbuytools\.com(?:[\/?#]|$)/i;
-  const relativeAccount=/^\/?users\/(?:login|signup|cart(?:\/|$))/i;
-  const actionLabel=/^(?:(?:💬|🛒|🔐)\s*)?(?:buy\s*now(?:\s+on\s+whatsapp)?|sign[\s-]*up|register(?:\s+now)?|log[\s-]*in|login|create\s+(?:an?\s+)?account|checkout|proceed\s+to\s+checkout|get\s+started|get\s+(?:vip\s+)?access|order\s+now|start\s+now|join\s+now|purchase\s+now|subscribe\s+now|choose\s+(?:this\s+)?plan|select\s+(?:this\s+)?plan|buy\s+(?:this\s+)?plan)(?:\s*[!→»])?$/i;
-  return String(html).replace(/<a\b[^>]*>[\s\S]*?<\/a>/gi,anchor=>{
-    const href=anchor.match(/\bhref\s*=\s*(["'])(.*?)\1/i);
-    if(!href)return anchor;
-    const inner=anchor.slice(anchor.indexOf('>')+1,anchor.lastIndexOf('</a>'));
-    const label=inner.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
-    // Explicit WhatsApp links are customer support/contact links, never checkout redirects.
-    if(/^https?:\/\/(?:wa\.me|(?:api\.)?whatsapp\.com)(?:\/|$)/i.test(href[2]))return anchor;
-    if(!(paymentTarget.test(href[2])||currentPayment.test(href[2])||relativeAccount.test(href[2])||actionLabel.test(label)))
+function rewritePaymentAnchors(html, settings) {
+  const base = String(settings.paymentBaseUrl || 'https://pay.seogroupsbuytools.com').replace(/\/$/, '');
+  const paymentTarget =
+    /^https?:\/\/(?:www\.)?(?:seogroupsbuy\.com|pay\.seogroupsbuytools\.com|seogroupsbuytools\.com)\/users\/(?:login|signup|cart(?:\/|$))/i;
+  const currentPayment = /^https?:\/\/pay\.seogroupsbuytools\.com(?:[\/?#]|$)/i;
+  const relativeAccount = /^\/?users\/(?:login|signup|cart(?:\/|$))/i;
+  const actionLabel =
+    /^(?:(?:💬|🛒|🔐)\s*)?(?:buy\s*now(?:\s+on\s+whatsapp)?|sign[\s-]*up|register(?:\s+now)?|log[\s-]*in|login|create\s+(?:an?\s+)?account|checkout|proceed\s+to\s+checkout|get\s+started|get\s+(?:vip\s+)?access|order\s+now|start\s+now|join\s+now|purchase\s+now|subscribe\s+now|choose\s+(?:this\s+)?plan|select\s+(?:this\s+)?plan|buy\s+(?:this\s+)?plan)(?:\s*[!→»])?$/i;
+  return String(html).replace(/<a\b[^>]*>[\s\S]*?<\/a>/gi, anchor => {
+    const href = anchor.match(/\bhref\s*=\s*(["'])(.*?)\1/i);
+    if (!href) return anchor;
+    const inner = anchor.slice(anchor.indexOf('>') + 1, anchor.lastIndexOf('</a>'));
+    const label = inner.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+    if (/^https?:\/\/(?:wa\.me|(?:api\.)?whatsapp\.com)(?:\/|$)/i.test(href[2])) return anchor;
+    if (!(paymentTarget.test(href[2]) || currentPayment.test(href[2]) || relativeAccount.test(href[2]) || actionLabel.test(label)))
       return anchor;
-    let updated=anchor.replace(href[0],href[0].replace(href[2],base));
-    // The old button's WhatsApp wording must not misrepresent the payment link.
-    if(/^(?:💬\s*)?buy\s+now\s+on\s+whatsapp$/i.test(label))
-      updated=updated.replace(/>\s*(?:💬\s*)?Buy\s+Now\s+on\s+WhatsApp\s*<\/a>$/i,'>Buy Now</a>');
+    let updated = anchor.replace(href[0], href[0].replace(href[2], base));
+    if (/^(?:💬\s*)?buy\s+now\s+on\s+whatsapp$/i.test(label))
+      updated = updated.replace(/>\s*(?:💬\s*)?Buy\s+Now\s+on\s+WhatsApp\s*<\/a>$/i, '>Buy Now</a>');
     return updated;
   });
 }
 
-export function enhanceOutput(html,page,settings={}){
-  html=rewritePaymentAnchors(html,settings);
-  // Homepage-only approved visual hero, using already-rendered Pages CMS content.
-  if(page.route==='/')html=replaceHomepageHero(html);
-  if(linkSources.has(page.route)){
-    html=html.replace(/(<a\b[^>]*\bhref=")([^"]+)(")/gi,(full,before,url,after)=>{
-      const target=fixedLinks.get(url);
-      return target ? before+target+after : full;
+function buildPricingSection(settings) {
+  const plans = Array.isArray(settings.plans) && settings.plans.length ? settings.plans : [];
+  const payUrl = escAttr(String(settings.paymentBaseUrl || 'https://pay.seogroupsbuytools.com').replace(/\/$/, ''));
+  if (!plans.length) return '';
+
+  const cards = plans
+    .map(plan => {
+      const features = (plan.features || []).map(f => `<li>✓ ${esc(f)}</li>`).join('');
+      const excluded = (plan.excluded || []).map(f => `<li class="excluded">✗ ${esc(f)}</li>`).join('');
+      return `
+      <div class="pricing-card${plan.popular ? ' pricing-popular' : ''}">
+        ${plan.popular ? `<div class="popular-badge">${esc(plan.badge || 'Popular Plan')}</div>` : ''}
+        <div class="pricing-header">
+          <p class="pricing-tier-kicker">${esc(plan.badge || 'Plan Tier')}</p>
+          <h3>${esc(plan.name)}</h3>
+          <div class="price"><span class="amount">${esc(plan.price)}</span><span class="period">${esc(plan.period || '/month')}</span></div>
+          <p class="price-math">${esc(plan.dailyMath)} <span aria-hidden="true">·</span> ${esc(plan.perToolMath)}</p>
+        </div>
+        <p class="pricing-diff">${esc(plan.difference)}</p>
+        <ul class="pricing-features">${features}${excluded}</ul>
+        <a href="${escAttr(plan.checkoutUrl || payUrl)}" class="btn ${plan.popular ? 'btn-primary' : 'btn-outline'} btn-block" target="_blank" rel="noopener">${esc(plan.ctaLabel || 'Get Started')}</a>
+      </div>`;
+    })
+    .join('');
+
+  const rows = [
+    {
+      tier: 'Single-Tool Access',
+      price: '$3 to $10/mo',
+      daily: '$0.10 to $0.33/day',
+      count: '1 selected tool',
+      perTool: '$3 to $10/tool',
+      access: 'Browser extension / Cloud',
+      support: 'Email & WhatsApp',
+      fit: 'Users needing only 1 tool',
+    },
+    ...plans.map(p => ({
+      tier: `${p.name} Plan`,
+      price: `${p.price}/mo`,
+      daily: p.dailyMath,
+      count: p.toolCount,
+      perTool: p.perToolMath,
+      access: p.accessMethod,
+      support: p.support,
+      fit: p.difference,
+    })),
+  ]
+    .map(
+      r => `<tr>
+        <td><strong>${esc(r.tier)}</strong></td>
+        <td class="num-col">${esc(r.price)}</td>
+        <td class="num-col">${esc(r.daily)}</td>
+        <td>${esc(r.count)}</td>
+        <td class="num-col">${esc(r.perTool)}</td>
+        <td>${esc(r.access)}</td>
+        <td>${esc(r.support)}</td>
+        <td>${esc(r.fit)}</td>
+      </tr>`
+    )
+    .join('');
+
+  return `<section class="pricing-section" id="pricing">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Pricing &amp; Plans</span>
+        <h2>Simple, Transparent Pricing</h2>
+        <p>Clear monthly rates with per-day and per-tool math. Every new plan includes our <a href="/refund-policy/">7-day refund policy</a> and disclosed <a href="/usage-limits/">usage limits</a>.</p>
+      </div>
+      <div class="pricing-grid">${cards}</div>
+      <div class="plan-comparison-wrap">
+        <div class="plan-comparison-head">
+          <h3>Plan &amp; Tier Comparison</h3>
+          <p>See how single-tool access compares against Basic ($5), Pro ($15), and Agency ($49) bundles.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table plan-comparison-table">
+            <thead>
+              <tr>
+                <th>Plan</th>
+                <th>Monthly Price</th>
+                <th>Per-Day Cost</th>
+                <th>Tools Included</th>
+                <th>Cost / Tool</th>
+                <th>Access Method</th>
+                <th>Support Target</th>
+                <th>Key Tier Difference</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      </div>
+      <p class="pricing-note">Monthly, quarterly, and annual billing available at checkout. Review <a href="/usage-limits/">usage limits</a> and <a href="/refund-policy/">refund eligibility</a> before ordering.</p>
+    </div>
+  </section>`;
+}
+
+function buildCuratedCatalogSection(catalog, settings) {
+  const totalCount = catalog.length;
+  const counts = {
+    all: totalCount,
+    'seo-tools': catalog.filter(i => i.category === 'seo-tools').length,
+    'design-tools': catalog.filter(i => i.category === 'design-tools').length,
+    'spy-tools': catalog.filter(i => i.category === 'spy-tools').length,
+    'ai-writing-tools': catalog.filter(i => i.category === 'ai-writing-tools').length,
+    'ecommerce-tools': catalog.filter(i => i.category === 'ecommerce-tools').length,
+    tools: catalog.filter(i => i.category === 'tools').length,
+  };
+
+  const cardsHtml = catalog
+    .map(item => {
+      const tierKey = item.priceNum <= 5 ? 'budget' : item.recommendedPlanId === 'agency' ? 'agency' : 'pro';
+      return `<article class="catalog-card${item.flagship ? '' : ' is-extra-catalog'}" data-catalog-card data-flagship="${item.flagship ? 'true' : 'false'}" data-category="${escAttr(item.category)}" data-plan="${escAttr(tierKey)}" data-name="${escAttr(item.name.toLowerCase() + ' ' + item.categoryLabel.toLowerCase() + ' ' + item.description.toLowerCase())}">
+        <a class="catalog-card__link" href="${escAttr(item.route)}">
+          <div class="catalog-card__top">
+            <img src="${escAttr(item.image)}" alt="${escAttr(item.name)} logo" class="catalog-card__logo" width="44" height="44" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${escAttr(item.fallbackImage)}'">
+            <div class="catalog-card__meta">${esc(item.categoryShort)} <span aria-hidden="true">·</span> ${esc(item.price)}/mo (${esc(item.dailyCost)})</div>
+          </div>
+          <h3 class="catalog-card__title">${esc(item.name)}</h3>
+          <p class="catalog-card__desc">${esc(item.description.slice(0, 125))}${item.description.length > 125 ? '…' : ''}</p>
+          <span class="catalog-card__foot">Included in ${esc(item.recommendedPlanName)} (${esc(item.recommendedPlanPrice)}/mo) →</span>
+        </a>
+      </article>`;
+    })
+    .join('');
+
+  return `<section class="section curated-catalog-section" id="tools" data-curated-catalog>
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Curated Catalog</span>
+        <h2>Browse All ${totalCount} Group Buy Tools</h2>
+        <p>Showing our 12 flagship tools by default. Search or switch categories to inspect all ${totalCount} supported tools and matching plans.</p>
+      </div>
+      <div class="catalog-controls">
+        <div class="catalog-search-wrap">
+          <label class="sr-only" for="catalog-search-input">Search tools</label>
+          <input id="catalog-search-input" type="search" class="catalog-search" placeholder="Filter by tool name or category (e.g., SEMrush, Canva, Helium 10)…" data-catalog-search>
+        </div>
+        <div class="catalog-plan-wrap">
+          <label class="sr-only" for="catalog-plan-filter">Filter by plan tier</label>
+          <select id="catalog-plan-filter" class="catalog-select" data-catalog-plan>
+            <option value="all">All Plan Tiers</option>
+            <option value="budget">Starter ($3 to $5/mo)</option>
+            <option value="pro">Pro Bundle ($15/mo)</option>
+            <option value="agency">Agency Bundle ($49/mo)</option>
+          </select>
+        </div>
+      </div>
+      <div class="catalog-tabs" role="tablist" aria-label="Filter catalog by category">
+        <button type="button" class="catalog-tab is-active" data-catalog-cat="all">Flagship &amp; All (${counts.all})</button>
+        <button type="button" class="catalog-tab" data-catalog-cat="seo-tools">SEO (${counts['seo-tools']})</button>
+        <button type="button" class="catalog-tab" data-catalog-cat="design-tools">Design (${counts['design-tools']})</button>
+        <button type="button" class="catalog-tab" data-catalog-cat="spy-tools">Spy &amp; Ads (${counts['spy-tools']})</button>
+        <button type="button" class="catalog-tab" data-catalog-cat="ai-writing-tools">AI Writing (${counts['ai-writing-tools']})</button>
+        <button type="button" class="catalog-tab" data-catalog-cat="ecommerce-tools">E-commerce (${counts['ecommerce-tools']})</button>
+        <button type="button" class="catalog-tab" data-catalog-cat="tools">Specialty (${counts.tools})</button>
+      </div>
+      <div class="catalog-grid" data-catalog-grid>${cardsHtml}</div>
+      <p class="catalog-empty" data-catalog-empty hidden>No tools match your current filter. <button type="button" class="catalog-reset-link" data-catalog-reset>Reset filters</button></p>
+      <div class="catalog-toggle-row">
+        <button type="button" class="btn btn-outline" data-catalog-toggle data-expanded="false">Show All ${totalCount} Tools</button>
+        <a href="/tools/" class="btn btn-primary">Open Full Directory</a>
+      </div>
+    </div>
+  </section>`;
+}
+
+function upgradeProductBuyBox(html, page, settings, catalog) {
+  const hero = page.productHero;
+  const start = html.match(/<section\b[^>]*class="[^"]*\bproduct-hero\b[^"]*"[^>]*>/i);
+  if (!start) return html;
+  const from = start.index;
+  const stop = html.indexOf('</section>', from);
+  if (stop < 0) return html;
+
+  const original = html.slice(from, stop + 10);
+  const breadcrumb = original.match(/<nav class="product-hero-breadcrumb"[\s\S]*?<\/nav>/i)?.[0] || '';
+  const h1Inner = original.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1] || esc(hero.name || page.title);
+  const tagline = original.match(/<p class="product-hero-tagline"[^>]*>([\s\S]*?)<\/p>/i)?.[1] || esc(hero.description || '');
+  const ctaHtml = original.match(/<div class="product-hero-cta">([\s\S]*?)<\/div>/i)?.[1] || '';
+  const firstBtn = ctaHtml.match(/<a\b[^>]*>([\s\S]*?)<\/a>/i);
+  const btnLabel = hero.buttonLabel || firstBtn?.[1]?.replace(/<[^>]+>/g, '').trim() || 'Buy Now';
+  const payUrl = escAttr(String(settings.paymentBaseUrl || 'https://pay.seogroupsbuytools.com').replace(/\/$/, ''));
+  const waUrl = escAttr(settings.whatsappUrl || 'https://wa.me/447845432224');
+
+  const rawPrice = String(hero.price || '$5').trim();
+  const priceNum = parseNumericPrice(rawPrice);
+  const dailyCost = formatDailyCost(priceNum);
+  const itemMeta = catalog.find(c => c.route === page.route);
+  const categoryLabel = itemMeta?.categoryLabel || 'SEO Tools';
+  const categoryHub = itemMeta?.categoryHub || '/tools/';
+  const imgSrc = itemMeta?.image || (String(hero.image || '').startsWith('/assets/') ? hero.image : monogramDataUri(hero.name || page.title));
+  const fallbackImg = itemMeta?.fallbackImage || monogramDataUri(hero.name || page.title);
+
+  const plans = Array.isArray(settings.plans) ? settings.plans : [];
+  const proPlan = plans.find(p => p.id === 'pro') || { price: '$15', dailyMath: '$0.50/day', toolCount: '20 to 25 SEO + design tools' };
+  const agencyPlan = plans.find(p => p.id === 'agency') || { price: '$49', dailyMath: '$1.63/day', toolCount: '40+ all-category tools' };
+
+  const variants = [
+    {
+      id: 'single',
+      label: 'Single-Tool Access',
+      price: rawPrice,
+      period: '/mo',
+      daily: dailyCost,
+      note: `Shared single-tool access for ${esc(itemMeta?.name || hero.name)}`,
+      cta: btnLabel,
+      url: payUrl,
+    },
+    {
+      id: 'pro',
+      label: `Pro Bundle (${proPlan.price}/mo)`,
+      price: proPlan.price,
+      period: '/mo',
+      daily: proPlan.dailyMath,
+      note: `${proPlan.toolCount} including top SEO & design suites`,
+      cta: `Choose Pro (${proPlan.price}/mo)`,
+      url: payUrl,
+    },
+    {
+      id: 'agency',
+      label: `Agency Bundle (${agencyPlan.price}/mo)`,
+      price: agencyPlan.price,
+      period: '/mo',
+      daily: agencyPlan.dailyMath,
+      note: `${agencyPlan.toolCount} with semi-dedicated slots`,
+      cta: `Get Agency (${agencyPlan.price}/mo)`,
+      url: payUrl,
+    },
+  ];
+
+  const variantButtons = variants
+    .map(
+      (v, idx) =>
+        `<button type="button" class="pdp-variant-btn${idx === 0 ? ' is-selected' : ''}" data-pdp-variant="${escAttr(v.id)}" data-price="${escAttr(v.price)}" data-period="${escAttr(v.period)}" data-daily="${escAttr(v.daily)}" data-note="${escAttr(v.note)}" data-cta="${escAttr(v.cta)}" data-url="${escAttr(v.url)}" aria-pressed="${idx === 0 ? 'true' : 'false'}">${esc(v.label)}</button>`
+    )
+    .join('');
+
+  const buyBoxHtml = `<section class="page-header-section page-header-section--tool product-hero product-buybox" data-pdp-buybox>
+    <div class="container product-buybox__grid">
+      <div class="product-buybox__stage">
+        <div class="product-hero-image-card">
+          <img src="${escAttr(imgSrc)}" alt="${escAttr(hero.imageAlt || (hero.name || 'Tool') + ' logo')}" class="product-hero-image" width="220" height="220" loading="eager" decoding="async" onerror="this.onerror=null;this.src='${escAttr(fallbackImg)}'">
+        </div>
+        <dl class="pdp-specs">
+          <div class="pdp-specs__row"><dt>Category</dt><dd><a href="${escAttr(categoryHub)}">${esc(categoryLabel)}</a></dd></div>
+          <div class="pdp-specs__row"><dt>Access Model</dt><dd>Shared Group Buy Session</dd></div>
+          <div class="pdp-specs__row"><dt>Starting Rate</dt><dd class="num-col">${esc(rawPrice)}/mo (${esc(dailyCost)})</dd></div>
+          <div class="pdp-specs__row"><dt>Usage Limits</dt><dd><a href="/usage-limits/">Shared Quota Rules</a></dd></div>
+          <div class="pdp-specs__row"><dt>Refund Window</dt><dd><a href="/refund-policy/">7-Day Eligibility</a></dd></div>
+        </dl>
+      </div>
+      <div class="product-buybox__panel">
+        ${breadcrumb}
+        <p class="pdp-kicker">${esc(categoryLabel)} <span aria-hidden="true">·</span> Shared Access</p>
+        <h1>${h1Inner}</h1>
+        <p class="product-hero-tagline">${tagline}</p>
+
+        <div class="pdp-price-box">
+          <div class="pdp-price-main">
+            <span class="pdp-price-amount" data-pdp-price>${esc(rawPrice)}</span><span class="pdp-price-period" data-pdp-period>/mo</span>
+          </div>
+          <div class="pdp-price-sub" data-pdp-daily>${esc(dailyCost)} · <span data-pdp-note>${esc(variants[0].note)}</span></div>
+        </div>
+
+        <div class="pdp-variants" role="group" aria-label="Select access plan">
+          <span class="pdp-variants__label">Select Plan Option</span>
+          <div class="pdp-variants__list">${variantButtons}</div>
+        </div>
+
+        <div class="product-hero-cta">
+          <a href="${payUrl}" class="btn btn-success btn-lg product-buy-btn" data-pdp-cta target="_blank" rel="noopener">${esc(btnLabel)}</a>
+          <a href="/pricing/" class="btn btn-outline btn-lg">Compare Plans</a>
+          <a href="${waUrl}" class="pdp-wa-link" target="_blank" rel="noopener">Ask Support on WhatsApp</a>
+        </div>
+
+        <div class="pdp-drawers">
+          <details class="pdp-drawer" open>
+            <summary>How Access Works</summary>
+            <p>Sign in via our browser extension or cloud dashboard after checkout. Read the <a href="/how-it-works/">How It Works guide</a> for step-by-step setup.</p>
+          </details>
+          <details class="pdp-drawer">
+            <summary>Daily Limits &amp; Privacy Notice</summary>
+            <p>Shared seats enforce fair-use daily export caps. Always export your own reports and avoid saving confidential client credentials inside shared tools. See <a href="/usage-limits/">Usage &amp; Tool Limits</a>.</p>
+          </details>
+          <details class="pdp-drawer">
+            <summary>7-Day Refund Eligibility</summary>
+            <p>New orders qualify for a full refund within 7 days if core access cannot be restored by support. Read our <a href="/refund-policy/">Refund Policy</a>.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>`;
+
+  let updated = html.slice(0, from) + buyBoxHtml + html.slice(stop + 10);
+
+  // Replace product article body & sidebar with unique buyer-focused content when productData is present
+  if (page.productData) {
+    const newMain = buildProductMainHtml(page, settings, catalog);
+    if (newMain) {
+      updated = updated.replace(/<main\b[^>]*>[\s\S]*?<\/main>/i, newMain);
+    }
+    const newSidebar = buildProductSidebarHtml(page, settings, catalog);
+    if (newSidebar) {
+      updated = updated.replace(/<aside class="sidebar">[\s\S]*?<\/aside>/i, newSidebar);
+    }
+  } else {
+    // Fallback related category tools strip if this page doesn't already have tools-grid-section
+    const related = catalog.filter(c => c.category === itemMeta?.category && c.route !== page.route).slice(0, 4);
+    if (related.length && !updated.includes('tools-grid-section')) {
+      const relCards = related
+        .map(
+          r => `<a href="${escAttr(r.route)}" class="tool-card">
+        <div class="tool-card-header">
+          <img src="${escAttr(r.image)}" alt="${escAttr(r.name)} logo" class="tool-card-logo" width="48" height="48" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${escAttr(r.fallbackImage)}'">
+          <h3>${esc(r.name)} Group Buy</h3>
+        </div>
+        <div class="tool-card-body">
+          <p>${esc(r.description.slice(0, 110))}…</p>
+          <span class="price-tag">${esc(r.price)}/mo</span>
+        </div>
+      </a>`
+        )
+        .join('');
+      const relBlock = `<section class="content-section tools-grid-section"><h2>Related ${esc(categoryLabel)}</h2><div class="tools-grid">${relCards}</div><p style="margin-top:18px"><a href="${escAttr(categoryHub)}">Browse all ${esc(categoryLabel)} →</a> · <a href="/tools/">View all ${catalog.length} tools →</a></p></section>`;
+      updated = updated.replace('</main>', relBlock + '</main>');
+    }
+  }
+
+  // Mobile sticky buy bar (kept <= 62px height, well under 15% of mobile viewport)
+  const mobileBar = `<div class="mobile-buy-bar" data-mobile-buy-bar>
+    <div class="mobile-buy-bar__info">
+      <strong class="mobile-buy-bar__name">${esc(itemMeta?.name || hero.name)}</strong>
+      <span class="mobile-buy-bar__price" data-mobile-price>${esc(rawPrice)}/mo</span>
+    </div>
+    <a href="${payUrl}" class="btn btn-primary mobile-buy-bar__btn" data-mobile-cta target="_blank" rel="noopener">${esc(btnLabel)}</a>
+  </div>`;
+  updated = updated.replace('</body>', mobileBar + '</body>');
+
+  return updated;
+}
+
+function upgradeToolsDirectory(html, catalog) {
+  let updated = html
+    .replace(/href="\/tools\/"\s+class="logo"/g, 'href="/" class="logo"')
+    .replace(/src="\/\/assets\//g, 'src="/assets/')
+    .replace(/<li><a href="\/tools\/">Home<\/a><\/li>/g, '<li><a href="/">Home</a></li>')
+    .replace(/<li><a href="\/tools\/">Pricing<\/a><\/li>/g, '<li><a href="/pricing/">Pricing</a></li>')
+    .replace(/<li><a href="\/tools\/">Providers<\/a><\/li>/g, '<li><a href="/best-providers/">Providers</a></li>')
+    .replace(/<li><a href="\/tools\/">FAQ<\/a><\/li>/g, '<li><a href="/faq/">FAQ</a></li>')
+    .replace(/href="\/"\s*>Tools ▾/g, 'href="/tools/">Tools ▾')
+    .replace(/<li><a href="\/tools\/">Design Tools<\/a><\/li>/g, '<li><a href="/design-tools/">Design Tools</a></li>')
+    .replace(/<li><a href="\/tools\/">Spy & Ad Intelligence<\/a><\/li>/g, '<li><a href="/spy-tools/">Spy & Ad Intelligence</a></li>')
+    .replace(/<li><a href="\/tools\/">AI Writing Tools<\/a><\/li>/g, '<li><a href="/ai-writing-tools/">AI Writing Tools</a></li>')
+    .replace(/<li><a href="\/tools\/">E-commerce Tools<\/a><\/li>/g, '<li><a href="/ecommerce-tools/">E-commerce Tools</a></li>')
+    .replace(/<li><a href="\/tools\/">Social Media<\/a><\/li>/g, '<li><a href="/social-media-tools/">Social Media</a></li>')
+    .replace(/<li><a href="\/tools\/">Education<\/a><\/li>/g, '<li><a href="/education-tools/">Education</a></li>')
+    .replace(/<li><a href="\/">SEO Tools<\/a><\/li>/g, '<li><a href="/seo-tools/">SEO Tools</a></li>');
+
+  const gridStart = updated.indexOf('<section class="all-tools-grid"');
+  if (gridStart >= 0) {
+    const gridStop = updated.indexOf('</section>', gridStart);
+    if (gridStop > gridStart) {
+      const catalogSection = buildCuratedCatalogSection(catalog, {});
+      updated = updated.slice(0, gridStart) + catalogSection + updated.slice(gridStop + 10);
+    }
+  }
+  return updated;
+}
+
+function sanitizePolicyAndCounts(html, settings, catalogCount) {
+  let out = String(html);
+
+  // Eliminate any accidental bracketed template placeholders
+  out = out.replace(/\[(?:VERIFY|INSERT|YOUR)[^\]]*\]/gi, '');
+
+  // Remove exaggerated uptime guarantees, fake stars, and inflated user counts
+  out = out
+    .replace(/⭐\s*Most Popular/gi, 'Popular Plan')
+    .replace(/99%\s*uptime\s*SLA/gi, 'Monitored multi-seat access')
+    .replace(/95%\s*uptime\s*guaranteed/gi, 'Active session monitoring')
+    .replace(/90%\+?\s*Uptime\s*Guaranteed/gi, 'Monitored shared access')
+    .replace(/90%\+?\s*Uptime/gi, 'Monitored shared access')
+    .replace(/Join\s+10,000\+\s+freelancers,\s+agencies,\s+and\s+bloggers/gi, 'Built for freelancers, agencies, and content teams')
+    .replace(/10,000\+/g, 'Freelancers &amp; teams')
+    .replace(/Instant Access Setup/gi, 'Guided Access Setup')
+    .replace(/50\+\s*cloud tools/gi, `${catalogCount} catalog tools`)
+    .replace(/50\+\s*Premium Tools/gi, `${catalogCount} Premium Tools`)
+    .replace(/50\+\s*premium SEO,\s*design,\s*and marketing tools/gi, `${catalogCount} shared SEO, design, and marketing tools`)
+    .replace(/30\s*premium tools across 5 categories/gi, `${catalogCount} tools across 6 categories`)
+    .replace(/Save\s+80-96%\s+on individual subscriptions\./gi, 'Shared access plans starting from $5/month.')
+    .replace(/money-back guarantee\./gi, '7-day refund policy.');
+
+  // Fix heading level skips inside tools-grid-section (h2 -> h4 => h2 -> h3)
+  out = out.replace(/(<div class="tool-card-header">[\s\S]*?)<h4>([\s\S]*?)<\/h4>/gi, '$1<h3>$2</h3>');
+
+  // Ensure all tool card images fall back cleanly to monogram SVG on error
+  out = out.replace(/<img\b([^>]*class="[^"]*\btool-card-logo\b[^"]*"[^>]*)>/gi, (full, attrs) => {
+    if (attrs.includes('onerror=')) return full;
+    const altMatch = attrs.match(/\balt="([^"]*)"/i);
+    const name = altMatch ? altMatch[1].replace(/\s+logo$/i, '') : 'Tool';
+    return `<img${attrs} onerror="this.onerror=null;this.src='${escAttr(monogramDataUri(name))}'">`;
+  });
+
+  // Ensure footer-bottom links include all core trust & policy routes
+  const trustLinksHtml =
+    '<a href="/how-it-works/">How It Works</a> · <a href="/usage-limits/">Usage Limits</a> · <a href="/refund-policy/">Refund Policy</a> · <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a> · <a href="/dmca/">DMCA</a>';
+  out = out.replace(
+    /(<div class="footer-bottom">[\s\S]*?<p>&copy;\s*2026\s+SEO Group Buy Tools\.[^<]*)(?:<a\b[^>]*>Privacy Policy<\/a>[\s\S]*?)(<\/p>)/i,
+    `$1${trustLinksHtml}$2`
+  );
+
+  return out;
+}
+
+export function enhanceOutput(html, page, settingsInput = {}) {
+  const settings = settingsInput && settingsInput.plans ? settingsInput : { ...loadSettings(), ...settingsInput };
+  const catalog = loadCatalog(settings);
+
+  // First rewrite payment anchors so verify-payment-links contract holds everywhere
+  html = rewritePaymentAnchors(html, settings);
+
+  // Homepage hero + curated catalog + dynamic pricing section
+  if (page.route === '/') {
+    html = replaceHomepageHero(html);
+    const feedStart = html.indexOf('<section class="section tools-catalog-intro">');
+    const pricingStart = html.indexOf('<section class="pricing-section"');
+    if (feedStart >= 0 && pricingStart > feedStart) {
+      html = html.slice(0, feedStart) + buildCuratedCatalogSection(catalog, settings) + html.slice(pricingStart);
+    }
+  }
+
+  // Upgrade /tools/ directory
+  if (page.route === '/tools/') {
+    html = upgradeToolsDirectory(html, catalog);
+  }
+
+  // Upgrade .pricing-section dynamically on homepage and /pricing/
+  if (page.route === '/' || page.route === '/pricing/') {
+    const pStart = html.indexOf('<section class="pricing-section"');
+    if (pStart >= 0) {
+      const pStop = html.indexOf('</section>', pStart);
+      if (pStop > pStart) {
+        html = html.slice(0, pStart) + buildPricingSection(settings) + html.slice(pStop + 10);
+      }
+    }
+  }
+
+  // Upgrade Product / Tool pages into 2-column buy-box layout
+  if (page.productHero) {
+    html = upgradeProductBuyBox(html, page, settings, catalog);
+  }
+
+  // Repair legacy unresolved links
+  if (linkSources.has(page.route)) {
+    html = html.replace(/(<a\b[^>]*\bhref=")([^"]+)(")/gi, (full, before, url, after) => {
+      const target = fixedLinks.get(url);
+      return target ? before + target + after : full;
     });
   }
-  // The original /is-it-safe/ page overflows on narrow viewports because its
-  // single-column CSS grid uses the intrinsic minimum width of a data table.
-  // Constrain the grid track while leaving the table horizontally scrollable.
-  if(page.route==='/is-it-safe/'){
-    // Restrict the grid's min-content sizing and contain the wide data table
-    // in a horizontal scroller instead of making the entire document wider.
-    const responsive='<style>@media(max-width:640px){.content-layout,.content-layout--full,.content-layout:not(:has(.sidebar)){grid-template-columns:minmax(0,1fr);min-width:0;max-width:100%}.content-layout>.main-content,.content-article,.content-article .content-section,.tables-section,.tables-section .table-wrap{box-sizing:border-box;min-width:0;max-width:100%}.tables-section .table-wrap{display:block;width:100%;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}.tables-section .data-table{width:max-content;min-width:600px;max-width:none}}</style>';
-    html=html.replace('</head>',responsive+'\n</head>');
+
+  // Mobile responsive table fix on /is-it-safe/ and any plan comparison table
+  if (page.route === '/is-it-safe/') {
+    const responsive =
+      '<style>@media(max-width:640px){.content-layout,.content-layout--full,.content-layout:not(:has(.sidebar)){grid-template-columns:minmax(0,1fr);min-width:0;max-width:100%}.content-layout>.main-content,.content-article,.content-article .content-section,.tables-section,.tables-section .table-wrap{box-sizing:border-box;min-width:0;max-width:100%}.tables-section .table-wrap{display:block;width:100%;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}.tables-section .data-table{width:max-content;min-width:600px;max-width:none}}</style>';
+    html = html.replace('</head>', responsive + '\n</head>');
   }
-  if(!page.productHero)return html;
-  const hero=page.productHero;
-  const site=(settings.siteUrl||'https://seogroupsbuytools.com').replace(/\/$/,'');
-  const product={
-    '@context':'https://schema.org',
-    '@type':'Product',
-    name:String(hero.name||'').trim(),
-    url:site+page.route,
-    description:String(hero.description||'').trim()
+
+  // Global policy, E-E-A-T, heading hierarchy & count consistency pass
+  html = sanitizePolicyAndCounts(html, settings, catalog.length);
+
+  // Final pass to guarantee all newly injected checkout CTAs align with paymentBaseUrl
+  html = rewritePaymentAnchors(html, settings);
+
+  // Strict Product + FAQPage JSON-LD matching visible product page fields (strip non-rich-result schema bloat)
+  if (!page.productHero) return html;
+  html = html.replace(/<script\s+type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>\s*/gi, '');
+
+  const hero = page.productHero;
+  const site = (settings.siteUrl || 'https://seogroupsbuytools.com').replace(/\/$/, '');
+  const product = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: String(hero.name || '').trim(),
+    url: site + page.route,
+    description: String(hero.description || '').trim(),
   };
-  if(!product.name)return html;
-  if(hero.image){
-    try { product.image=[new URL(hero.image,site+page.route).href] } catch {}
+  if (!product.name) return html;
+  if (hero.image && String(hero.image).startsWith('/')) {
+    try {
+      product.image = [new URL(hero.image, site + page.route).href];
+    } catch {}
   }
-  const price=String(hero.price||'').trim().match(/^\$([\d,]+(?:\.\d{1,2})?)$/);
-  if(price)product.offers={'@type':'Offer',url:site+page.route,priceCurrency:'USD',price:price[1].replaceAll(',','')};
-  const script='<script type="application/ld+json">'+JSON.stringify(product).replace(/</g,'\\u003c')+'</script>';
-  return html.replace('</head>',script+'\n</head>');
+  const price = String(hero.price || '').trim().match(/^\$([\d,]+(?:\.\d{1,2})?)$/);
+  if (price) product.offers = { '@type': 'Offer', url: site + page.route, priceCurrency: 'USD', price: price[1].replaceAll(',', '') };
+
+  const scripts = ['<script type="application/ld+json">' + JSON.stringify(product).replace(/</g, '\\u003c') + '</script>'];
+  const faqSchema = buildProductFaqSchema(page);
+  if (faqSchema) {
+    scripts.push('<script type="application/ld+json">' + JSON.stringify(faqSchema).replace(/</g, '\\u003c') + '</script>');
+  }
+  return html.replace('</head>', scripts.join('\n') + '\n</head>');
 }

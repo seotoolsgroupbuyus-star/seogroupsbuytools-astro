@@ -125,4 +125,149 @@
       mainContent.insertBefore(toc, mainContent.firstChild);
     }
   }
+
+  // Curated catalog filtering (Homepage & /tools/)
+  const catalogRoot = document.querySelector('[data-curated-catalog]');
+  if (catalogRoot) {
+    const cards = Array.from(catalogRoot.querySelectorAll('[data-catalog-card]'));
+    const searchInput = catalogRoot.querySelector('[data-catalog-search]');
+    const planSelect = catalogRoot.querySelector('[data-catalog-plan]');
+    const catTabs = Array.from(catalogRoot.querySelectorAll('[data-catalog-cat]'));
+    const toggleBtn = catalogRoot.querySelector('[data-catalog-toggle]');
+    const emptyMsg = catalogRoot.querySelector('[data-catalog-empty]');
+    const resetBtn = catalogRoot.querySelector('[data-catalog-reset]');
+
+    let activeCat = 'all';
+    let activePlan = 'all';
+    let query = '';
+    let expanded = window.location.pathname.indexOf('/tools/') === 0;
+
+    function applyCatalogFilter() {
+      const hasActiveFilter = Boolean(query || activeCat !== 'all' || activePlan !== 'all');
+      let visibleCount = 0;
+
+      cards.forEach(function (card) {
+        const isFlagship = card.getAttribute('data-flagship') === 'true';
+        const cardCat = card.getAttribute('data-category') || '';
+        const cardPlan = card.getAttribute('data-plan') || '';
+        const cardName = card.getAttribute('data-name') || '';
+
+        const matchCat = activeCat === 'all' || cardCat === activeCat;
+        const matchPlan =
+          activePlan === 'all' ||
+          (activePlan === 'budget' && cardPlan === 'budget') ||
+          (activePlan === 'pro' && (cardPlan === 'budget' || cardPlan === 'pro')) ||
+          activePlan === 'agency';
+        const matchQuery = !query || cardName.indexOf(query) !== -1;
+        const matchFlagship = expanded || hasActiveFilter || isFlagship;
+
+        const show = matchCat && matchPlan && matchQuery && matchFlagship;
+        card.hidden = !show;
+        card.classList.toggle('is-hidden', !show);
+        if (show) visibleCount++;
+      });
+
+      if (emptyMsg) emptyMsg.hidden = visibleCount > 0;
+      if (toggleBtn) {
+        toggleBtn.hidden = hasActiveFilter;
+        toggleBtn.setAttribute('data-expanded', expanded ? 'true' : 'false');
+        toggleBtn.textContent = expanded ? 'Show 12 Flagship Tools' : 'Show All ' + cards.length + ' Tools';
+      }
+    }
+
+    catTabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        catTabs.forEach(function (t) {
+          t.classList.remove('is-active');
+        });
+        tab.classList.add('is-active');
+        activeCat = tab.getAttribute('data-catalog-cat') || 'all';
+        applyCatalogFilter();
+      });
+    });
+
+    if (searchInput) {
+      searchInput.addEventListener('input', function () {
+        query = searchInput.value.toLowerCase().trim();
+        applyCatalogFilter();
+      });
+    }
+
+    if (planSelect) {
+      planSelect.addEventListener('change', function () {
+        activePlan = planSelect.value || 'all';
+        applyCatalogFilter();
+      });
+    }
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', function () {
+        expanded = !expanded;
+        applyCatalogFilter();
+      });
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function () {
+        activeCat = 'all';
+        activePlan = 'all';
+        query = '';
+        if (searchInput) searchInput.value = '';
+        if (planSelect) planSelect.value = 'all';
+        catTabs.forEach(function (t, idx) {
+          t.classList.toggle('is-active', idx === 0);
+        });
+        applyCatalogFilter();
+      });
+    }
+
+    applyCatalogFilter();
+  }
+
+  // Product / Tool page 2-column buy-box variant switcher & mobile sticky buy bar
+  const buyBox = document.querySelector('[data-pdp-buybox]');
+  if (buyBox) {
+    const variantBtns = Array.from(buyBox.querySelectorAll('[data-pdp-variant]'));
+    const priceEl = buyBox.querySelector('[data-pdp-price]');
+    const periodEl = buyBox.querySelector('[data-pdp-period]');
+    const dailyEl = buyBox.querySelector('[data-pdp-daily]');
+    const ctaEl = buyBox.querySelector('[data-pdp-cta]');
+    const mobileBar = document.querySelector('[data-mobile-buy-bar]');
+    const mobilePrice = mobileBar ? mobileBar.querySelector('[data-mobile-price]') : null;
+    const mobileCta = mobileBar ? mobileBar.querySelector('[data-mobile-cta]') : null;
+
+    variantBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        variantBtns.forEach(function (b) {
+          b.classList.remove('is-selected');
+          b.setAttribute('aria-pressed', 'false');
+        });
+        btn.classList.add('is-selected');
+        btn.setAttribute('aria-pressed', 'true');
+
+        const price = btn.getAttribute('data-price') || '$5';
+        const period = btn.getAttribute('data-period') || '/mo';
+        const daily = btn.getAttribute('data-daily') || '';
+        const note = btn.getAttribute('data-note') || '';
+        const cta = btn.getAttribute('data-cta') || 'Buy Now';
+        const url = btn.getAttribute('data-url') || '#';
+
+        if (priceEl) priceEl.textContent = price;
+        if (periodEl) periodEl.textContent = period;
+        if (dailyEl) {
+          dailyEl.textContent = daily + (note ? ' · ' + note : '');
+        }
+        if (ctaEl) {
+          ctaEl.textContent = cta;
+          ctaEl.setAttribute('href', url);
+        }
+        if (mobilePrice) mobilePrice.textContent = price + period;
+        if (mobileCta) {
+          mobileCta.textContent = cta;
+          mobileCta.setAttribute('href', url);
+        }
+      });
+    });
+  }
 })();
+

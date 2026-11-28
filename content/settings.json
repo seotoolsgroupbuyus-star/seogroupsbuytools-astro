@@ -249,5 +249,99 @@
     "originalFooterText": "Affordable access to 50+ premium SEO, design, and marketing tools. Save 80-96% on individual subscriptions."
   },
   "originalSiteName": "SEO Group Buy Tools",
-  "paymentBaseUrl": "https://pay.seogroupsbuytools.com"
+  "paymentBaseUrl": "https://pay.seogroupsbuytools.com",
+  "brandEmail": "seotoolsgroupbuy.us@gmail.com",
+  "whatsappUrl": "https://wa.me/447845432224?text=Hi%21%20I%27m%20interested%20in%20SEO%20Group%20Buy%20Tools.%20Please%20share%20pricing%20and%20available%20plans.",
+  "plans": [
+    {
+      "id": "basic",
+      "name": "Basic",
+      "badge": "Starter Tier",
+      "popular": false,
+      "price": "$5",
+      "numericPrice": 5,
+      "period": "/month",
+      "dailyMath": "$0.17/day",
+      "perToolMath": "~$0.33/tool",
+      "toolCount": "10 to 15 SEO tools",
+      "accessMethod": "Browser extension",
+      "support": "Email support (within 24h)",
+      "difference": "Core SEO and keyword tools only. Excludes Canva, Adobe design tools, spy suites and priority seats.",
+      "checkoutUrl": "https://pay.seogroupsbuytools.com",
+      "ctaLabel": "Get Started",
+      "features": [
+        "10 to 15 core SEO tools",
+        "Browser extension access",
+        "Active session monitoring",
+        "Email support (within 24h)",
+        "Flexible monthly billing"
+      ],
+      "excluded": [
+        "Design and ad spy tools",
+        "Semi-dedicated slots"
+      ]
+    },
+    {
+      "id": "pro",
+      "name": "Pro",
+      "badge": "Popular Plan",
+      "popular": true,
+      "price": "$15",
+      "numericPrice": 15,
+      "period": "/month",
+      "dailyMath": "$0.50/day",
+      "perToolMath": "~$0.60/tool",
+      "toolCount": "20 to 25 SEO + design tools",
+      "accessMethod": "Browser extension + Cloud dashboard",
+      "support": "Priority support (target <4h)",
+      "difference": "Adds Ahrefs, SEMrush, Canva Pro and multi-category tools over Basic for daily marketing work.",
+      "checkoutUrl": "https://pay.seogroupsbuytools.com",
+      "ctaLabel": "Choose Pro",
+      "features": [
+        "20 to 25 SEO + design tools",
+        "Extension + cloud access",
+        "Ahrefs + SEMrush included",
+        "Priority support (target <4h)",
+        "Monthly or quarterly billing"
+      ],
+      "excluded": [
+        "Multi-seat team management"
+      ]
+    },
+    {
+      "id": "agency",
+      "name": "Agency",
+      "badge": "Full Catalog",
+      "popular": false,
+      "price": "$49",
+      "numericPrice": 49,
+      "period": "/month",
+      "dailyMath": "$1.63/day",
+      "perToolMath": "~$1.22/tool",
+      "toolCount": "40+ all-category tools",
+      "accessMethod": "All access methods + Semi-dedicated slots",
+      "support": "Priority support (target <1h)",
+      "difference": "Built for teams that want semi-dedicated accounts, up to 5 seats and full spy plus e-commerce access.",
+      "checkoutUrl": "https://pay.seogroupsbuytools.com",
+      "ctaLabel": "Get Agency",
+      "features": [
+        "40+ all-category tools",
+        "All access methods included",
+        "Semi-dedicated credentials",
+        "Team management (up to 5)",
+        "Priority support (target <1h)"
+      ],
+      "excluded": []
+    }
+  ],
+  "trustPages": [
+    { "label": "How It Works", "route": "/how-it-works/" },
+    { "label": "Usage Limits", "route": "/usage-limits/" },
+    { "label": "Refund Policy", "route": "/refund-policy/" },
+    { "label": "About Us", "route": "/about/" },
+    { "label": "Contact", "route": "/contact/" },
+    { "label": "Privacy Policy", "route": "/privacy-policy/" },
+    { "label": "Terms", "route": "/terms/" },
+    { "label": "DMCA", "route": "/dmca/" }
+  ]
 }
