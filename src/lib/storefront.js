@@ -1,4 +1,5 @@
 import offers from './storefront-offers.json';
+import { business } from './siteConfig.ts';
 
 const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -67,11 +68,14 @@ const guidance = {
   'helium-10': ['Amazon product research', 'Check the marketplace, extension access, and research modules you need before buying.'],
 };
 
+const refundSummary = business => `New subscriptions qualify for a ${business.refundDays}-day money-back guarantee under the terms. Requests after this period are reviewed individually.`;
+
 export const trustPages = {
+  '/faq/': ['SEO Group Buy Tools FAQ', []],
   '/refund-policy/': ['Refund Policy', [
-    ['When you qualify', 'The published terms offer a seven-day money-back guarantee on new subscriptions. After seven days, requests are reviewed individually. Review the account-rule exclusions in the terms before purchase.'],
+
     ['How to request a refund', 'Contact support with your purchase email, order reference, and a short description of the issue. Keep payment card details and passwords out of the message.'],
-    ['Processing time', 'The published terms state that refunds are processed to the original payment method within five to seven business days.'],
+
   ]],
   '/how-it-works/': ['How It Works', [
     ['Choose an option', 'Open the tool you need, confirm any workflow requirements and select a billing term. The purchase link opens the signup portal with the matching option selected.'],
@@ -156,6 +160,12 @@ function pricing(settings) {
 
 export function renderStorefront(page, settings, products) {
   const route = page.route;
+  const payments = business.paymentMethods.length
+    ? 'Accepted payment methods: ' + business.paymentMethods.join(', ') + '.'
+    : 'Check the payment portal for the methods available for your selected plan.';
+  const supportInfo = 'Contact support on ' + business.supportChannel
+    + (business.supportHours ? ' during ' + business.supportHours + '.' : '.');
+  const billing = business.billing + ' ' + business.cancellation;
   const tools = products.map(product => {
     const [, folder] = product.route.split('/');
     const slug = product.route.split('/').filter(Boolean).at(-1);
@@ -177,7 +187,7 @@ export function renderStorefront(page, settings, products) {
     body = `<div class="product-layout"><div>${logo(tool.image, tool.name)}<h1>${escape(title)}</h1><p class="lead">${escape(intro)}</p>
       ${section('Access and limits', detail('What is included?', paragraphs(bundle ? `The portal lists standalone ${tool.name} and a separate ${bundle.name} listing. Check each listing for the specific features you need.` : tool.variants.length ? `${tool.name} is listed as a standalone option in the payment portal.` : 'Ask support to confirm the current listing and availability.')) +
       detail('Can I save projects or export?', `<p>Confirm persistence, exports and any usage caps for your subscription. See ${link('/tool-limits/', 'Usage & Tool Limits')} for the questions to ask.</p>`) +
-      detail('How do billing and refunds work?', `<p>Review the selected term and amount due in the portal. See ${link('/refund-policy/', 'Refund Policy')} for how to request a refund.</p>`))}
+      detail('How do billing and refunds work?', `<p>${escape(billing)} See ${link('/refund-policy/', 'Refund Policy')} for how to request a refund.</p>`))}
       ${section('Related tools', `<ul>${related.map(item => `<li>${link(item.route, item.name)}</li>`).join('')}</ul>${link(route.split('/').slice(0, 2).join('/') + '/', 'Browse this category')}`)}
       ${bundle ? section('Bundle option', `<p>${escape(bundle.description)}</p>${link('/pricing/#plan-' + bundle.variants[0].id, 'Compare the bundle and billing terms')}`) : ''}
       </div><div class="spec">${variantBox('Choose access', variants, settings)}</div></div>`;
@@ -187,8 +197,8 @@ export function renderStorefront(page, settings, products) {
     title = 'SEO group buy tools for the work you do';
     intro = 'Find a tool for keyword research, backlink analysis, content or design. Compare billing terms and check access requirements before you pay.';
     body = `<div class="hero"><div><h1>${title}</h1><p class="lead">${intro}</p>
-      <div class="actions">${link('/pricing/', 'Compare plans', 'button primary')}${link('/tools/', 'Browse tools', 'button secondary')}</div>
-      <ul class="proof"><li>Upfront billing and renewal terms</li><li>Published refund policy</li><li>WhatsApp support</li></ul></div>${finder(tools, settings)}</div>`
+      <div class="actions">${link('/pricing/', 'Compare plans', 'button primary')}${link('/tools/', `Browse ${tools.length} tools`, 'button secondary')}</div>
+      <ul class="proof"><li>Upfront billing and renewal terms</li><li>Published refund policy</li><li>${escape(supportInfo)}</li></ul></div>${finder(tools, settings)}</div>`
       + section('Flagship tools', `<div class="tools">${tools.filter(item => flagship.has(item.slug)).map(item => toolCard(item, settings)).join('')}</div>`)
       + section('Before you choose a plan', `<p>Check device compatibility, exports, project storage and the features your workflow depends on.</p><div class="actions">${link('/how-it-works/', 'How access works')}${link('/tool-limits/', 'Usage and tool limits')}${link('/refund-policy/', 'Refund policy')}</div>`);
   } else if (route === '/pricing/' || route === '/pricing/combo-plans/') {
@@ -200,7 +210,23 @@ export function renderStorefront(page, settings, products) {
     intro = 'Search by tool name or filter by category and checkout option.';
     body = `<h1>${title}</h1><p class="lead">${intro}</p>${section('Tool catalogue', catalog(tools, settings, route === '/seo-tools/' ? 'SEO' : ''))}`;
   } else if (trustPages[route]) {
-    const [heading, sections] = trustPages[route];
+    const [heading, defaultSections] = trustPages[route];
+    let sections = defaultSections;
+    if (route === '/faq/') sections = [
+      ['How do I find my tool and plan?', 'Use the homepage finder or catalogue, then choose a billing term on the tool page.'],
+      ['Which payment methods can I use?', payments],
+      ['How do renewals and cancellations work?', billing],
+      ['Can I request a refund?', refundSummary(business)],
+      ['How do I contact support?', supportInfo],
+      ...(business.trial ? [['How does the trial work?', business.trial]] : []),
+    ];
+    if (route === '/refund-policy/') sections = [
+      ['When you qualify', refundSummary(business)],
+      ['Exclusions', 'The guarantee excludes accounts terminated for violations such as credential sharing, abuse, or fraud.'],
+      ...defaultSections,
+      ['Processing time', `Approved refunds return to the original payment method within ${business.refundProcessing}.`],
+    ];
+    if (route === '/contact/') sections = [...defaultSections, ['Support availability', supportInfo]];
     title = heading;
     intro = sections[0][1];
     body = `<div class="policy"><h1>${escape(title)}</h1>${sections.map(([label, copy]) => section(label, paragraphs(copy))).join('')}
@@ -219,6 +245,6 @@ export function renderStorefront(page, settings, products) {
     ${schema ? `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, "\\u003c")}</script>` : ''}
     <link rel="stylesheet" href="/assets/storefront.css"><script defer src="/assets/storefront.js"></script></head><body>
     <a class="skip" href="#main">Skip to content</a><header><div class="wrap header">${link('/', settings.siteName, 'brand')}
-    <nav aria-label="Main navigation">${link('/tools/', 'Tools')}${link('/pricing/', 'Pricing')}${link('/how-it-works/', 'How It Works')}${link('/contact/', 'Support')}</nav></div></header>
-    <main class="wrap" id="main">${body}</main><footer><div class="wrap"><strong>${escape(settings.siteName)}</strong><nav aria-label="Policies">${footer.map(([url, label]) => link(url, label)).join('')}</nav></div></footer>${bar}</body></html>`;
+    <nav aria-label="Main navigation">${link('/tools/', `Tools (${tools.length})`)}${link('/pricing/', 'Pricing')}${link('/how-it-works/', 'How It Works')}${link('/contact/', 'Support')}</nav></div></header>
+    <main class="wrap" id="main">${body}</main><footer><div class="wrap"><strong>${escape(settings.siteName)}</strong><nav aria-label="Policies">${footer.map(([url, label]) => link(url, label)).join('')}${link('/tools/', `Browse all ${tools.length} tools`)}${link('/faq/', 'FAQ')}</nav></div></footer>${bar}</body></html>`;
 }

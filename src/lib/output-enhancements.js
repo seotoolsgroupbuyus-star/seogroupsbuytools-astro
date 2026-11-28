@@ -44,11 +44,22 @@ function rewritePaymentAnchors(html,settings){
   });
 }
 
-export function enhanceOutput(html,page,settings={}){
+export function enhanceOutput(html,page,settings={},catalogCount){
   html=rewritePaymentAnchors(html,settings);
   html=html
     .replace(/<li>✓ (?:50\+ Premium Tools|90%\+ Uptime Guaranteed|Instant Access Setup|24\/7 Support|Secure Payments)<\/li>/gi,'')
     .replace(/Instant access, 24\/7 support, money-back guarantee\./gi,'See pricing and refund terms before checkout.');
+  if (Number.isInteger(catalogCount)) {
+    html = html.replace(/Access 50\+ premium SEO tools from <strong>\$5\/month<\/strong>/gi, `Browse ${catalogCount} tools in the catalogue`)
+      .replace(/a curated catalog of 50\+ premium tools/gi, `a catalogue of ${catalogCount} tools`);
+  }
+  if (page.route === '/terms/' && settings.business) {
+    const { refundDays, refundProcessing, cancellation } = settings.business;
+    html = html
+      .replace('We offer a 7-day money-back guarantee on all new subscriptions. Refunds are processed within 5-7 business days via the original payment method.', `New subscriptions qualify for a ${refundDays}-day money-back guarantee. Approved refunds return to the original payment method within ${refundProcessing}.`)
+      .replace(/If you are not satisfied with our service within the first 7 days[^<]+/, `Contact support within the first ${refundDays} days to request a full refund. Later requests are reviewed individually.`)
+      .replace(/You may cancel your subscription at any time by contacting us via WhatsApp or email\.[^<]+/, cancellation);
+  }
   // Homepage-only approved visual hero, using already-rendered Pages CMS content.
   if(page.route==='/')html=replaceHomepageHero(html);
   if(linkSources.has(page.route)){
