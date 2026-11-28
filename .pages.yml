@@ -156,6 +156,58 @@ content:
     view: { primary: title, fields: [title, route] }
     operations: { rename: false, delete: false }
     fields:
+      - name: productData
+        label: Live Product Article Content
+        type: object
+        fields:
+          - { name: itemName, label: Product name used in article, type: string }
+          - { name: offerType, label: Offer type, type: string }
+          - name: overview
+            label: Overview paragraphs
+            type: string
+            list: true
+          - name: workflows
+            label: Product workflows
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{title}"
+            fields:
+              - { name: title, label: Workflow title, type: string }
+              - { name: summary, label: Workflow description, type: text }
+          - name: flagshipLimits
+            label: Feature availability
+            type: object
+            fields:
+              - { name: included, label: Included features, type: string, list: true }
+              - { name: notIncluded, label: Excluded features, type: string, list: true }
+          - { name: fairUseLimits, label: Usage limits description, type: text }
+          - { name: bestFit, label: Best suited for, type: string, list: true }
+          - { name: whenToSkip, label: When not to choose this tool, type: string, list: true }
+          - { name: buyingCheck, label: Before buying checklist, type: string, list: true }
+          - { name: whyBuyHighlights, label: Service highlights, type: string, list: true }
+          - name: comparisonRows
+            label: Direct subscription comparison
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{criterion}"
+            fields:
+              - { name: criterion, label: Comparison point, type: string }
+              - { name: direct, label: Direct subscription, type: text }
+              - { name: shared, label: Shared access, type: text }
+          - name: faqs
+            label: Product FAQs
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{question}"
+            fields:
+              - { name: question, label: Question, type: string }
+              - { name: answerHtml, label: Answer with optional links, type: text }
       - name: extraSections
         label: Add New Sections and Cards
         type: object
