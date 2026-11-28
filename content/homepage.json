@@ -1617,15 +1617,6 @@
       "text": "Need help choosing? Explore our complete catalog of SEO Group Buy Tools or read our detailed guides to make the best decision for your budget and workflow."
     },
     {
-      "key": "h2-44",
-      "label": "H2 44",
-      "content": "What Are the References for This Page?",
-      "original": "What Are the References for This Page?",
-      "source": "<h2>What Are the References for This Page?</h2>",
-      "originalText": "What Are the References for This Page?",
-      "text": "What Are the References for This Page?"
-    },
-    {
       "key": "li-55",
       "label": "LI 55",
       "content": "SEMrush Official Pricing — semrush.com/pricing (Verified June 2026)",
@@ -2238,12 +2229,6 @@
       "originalText": "Need help choosing? Explore our complete catalog of SEO Group Buy Tools or read our detailed guides to make the best decision for your budget and workflow.",
       "source": "<p>Need help choosing? Explore our complete catalog of SEO Group Buy Tools or read our <a href=\"guides/keyword-research/\">detailed guides</a> to make the best decision for your budget and workflow.</p>",
       "tag": "p"
-    },
-    {
-      "text": "What Are the References for This Page?",
-      "originalText": "What Are the References for This Page?",
-      "source": "<h2>What Are the References for This Page?</h2>",
-      "tag": "h2"
     },
     {
       "text": "SEMrush Official Pricing — semrush.com/pricing (Verified June 2026)",
@@ -3453,49 +3438,6 @@
           "source": "<p>Need help choosing? Explore our complete catalog of SEO Group Buy Tools or read our <a href=\"guides/keyword-research/\">detailed guides</a> to make the best decision for your budget and workflow.</p>",
           "sourceOffset": 57840,
           "tag": "p"
-        }
-      ]
-    },
-    {
-      "heading": "What Are the References for This Page?",
-      "originalHeading": "What Are the References for This Page?",
-      "headingSource": "<h2>What Are the References for This Page?</h2>",
-      "sourceOffset": 58146,
-      "items": [
-        {
-          "text": "SEMrush Official Pricing — semrush.com/pricing (Verified June 2026)",
-          "originalText": "SEMrush Official Pricing — semrush.com/pricing (Verified June 2026)",
-          "source": "<li>SEMrush Official Pricing — semrush.com/pricing (Verified June 2026)</li>",
-          "sourceOffset": 58221,
-          "tag": "li"
-        },
-        {
-          "text": "Ahrefs Official Pricing — ahrefs.com/pricing (Verified June 2026)",
-          "originalText": "Ahrefs Official Pricing — ahrefs.com/pricing (Verified June 2026)",
-          "source": "<li>Ahrefs Official Pricing — ahrefs.com/pricing (Verified June 2026)</li>",
-          "sourceOffset": 58297,
-          "tag": "li"
-        },
-        {
-          "text": "Moz Pro Official Pricing — moz.com/products/pricing (Verified June 2026)",
-          "originalText": "Moz Pro Official Pricing — moz.com/products/pricing (Verified June 2026)",
-          "source": "<li>Moz Pro Official Pricing — moz.com/products/pricing (Verified June 2026)</li>",
-          "sourceOffset": 58371,
-          "tag": "li"
-        },
-        {
-          "text": "Surfer SEO Official Pricing — surferseo.com/pricing (Verified June 2026)",
-          "originalText": "Surfer SEO Official Pricing — surferseo.com/pricing (Verified June 2026)",
-          "source": "<li>Surfer SEO Official Pricing — surferseo.com/pricing (Verified June 2026)</li>",
-          "sourceOffset": 58452,
-          "tag": "li"
-        },
-        {
-          "text": "SpyFu Official Pricing — spyfu.com/pricing (Verified June 2026)",
-          "originalText": "SpyFu Official Pricing — spyfu.com/pricing (Verified June 2026)",
-          "source": "<li>SpyFu Official Pricing — spyfu.com/pricing (Verified June 2026)</li>",
-          "sourceOffset": 58533,
-          "tag": "li"
         }
       ]
     }
