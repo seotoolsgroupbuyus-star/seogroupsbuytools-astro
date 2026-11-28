@@ -73,6 +73,25 @@ for(const item of records){
  if(item.content.startsWith('content/products/'))productCount++;
  pages.push({route,title,description:!!description,canonical,robots:robotsMeta,h1:headings,jsonld:schemas.length,images:images.length});
 }
+// Validate CMS-generated trust and blog URLs too, rather than only testing whether
+// their files exist. Every published sitemap URL must have indexable metadata.
+for (const route of sitemapRoutes) {
+ if (routeSet.has(route)) continue;
+ const file=outputPath(route);
+ if (!fs.existsSync(file)) {failures.push('Missing generated sitemap page: '+route);continue}
+ const html=fs.readFileSync(file,'utf8');
+ const title=extract(html,/<title[^>]*>([\\s\\S]*?)<\\/title>/i).trim();
+ const description=extract(html,/<meta\\s+name=["']description["']\\s+content=["']([^"']*)/i);
+ const canonical=extract(html,/<link\\s+rel=["']canonical["']\\s+href=["']([^"']*)/i);
+ const robotsMeta=extract(html,/<meta\\s+name=["']robots["']\\s+content=["']([^"']*)/i);
+ const headings=[...html.matchAll(/<h1(?:\\s[^>]*)?>/gi)].length;
+ if (!title) failures.push('Missing title on generated route: '+route);
+ if (!description) failures.push('Missing description on generated route: '+route);
+ if (canonical!==base+route) failures.push('Bad canonical on generated route: '+route+' -> '+canonical);
+ if (!robotsMeta || /noindex/i.test(robotsMeta)) failures.push('Generated sitemap route not indexable: '+route);
+ if (headings!==1) warnings.push('Generated route H1 count '+headings+': '+route);
+ pages.push({route,title,description:!!description,canonical,robots:robotsMeta,h1:headings,generated:true});
+}
 if(!robots.includes('Sitemap: '+base+'/sitemap.xml'))failures.push('robots.txt missing sitemap directive');
 if(!robots.toLowerCase().includes('user-agent:'))failures.push('robots.txt missing user-agent');
 for(const loc of locs){try{const u=new URL(loc);if(u.origin===base && !fs.existsSync(outputPath(u.pathname)))failures.push('Sitemap URL missing generated HTML: '+loc)}catch{failures.push('Malformed sitemap URL: '+loc)}}
