@@ -46,6 +46,9 @@ function rewritePaymentAnchors(html,settings){
 
 export function enhanceOutput(html,page,settings={}){
   html=rewritePaymentAnchors(html,settings);
+  html=html
+    .replace(/<li>✓ (?:50\+ Premium Tools|90%\+ Uptime Guaranteed|Instant Access Setup|24\/7 Support|Secure Payments)<\/li>/gi,'')
+    .replace(/Instant access, 24\/7 support, money-back guarantee\./gi,'See pricing and refund terms before checkout.');
   // Homepage-only approved visual hero, using already-rendered Pages CMS content.
   if(page.route==='/')html=replaceHomepageHero(html);
   if(linkSources.has(page.route)){

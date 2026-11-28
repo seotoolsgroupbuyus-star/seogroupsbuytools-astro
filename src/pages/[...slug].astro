@@ -2,6 +2,7 @@
 import renderPage from '../lib/render.js';
 import { enhanceOutput } from '../lib/output-enhancements.js';
 import renderBlog from '../lib/blog.js';
+import { renderStorefront, trustPages } from '../lib/storefront.js';
 export async function getStaticPaths() {
   const fs = await import('node:fs');
   const path = await import('node:path');
@@ -43,15 +44,18 @@ export async function getStaticPaths() {
     }).join('');
     directory.html = directory.html.replace('<!--PRODUCT_GRID-->', cards);
   }
-  return [...all,...posts]
+  const existingRoutes = new Set(all.map(page => page.route));
+  const addedPages = Object.keys(trustPages).filter(route => !existingRoutes.has(route))
+    .map(route => ({ route, html: '' }));
+  return [...all,...posts,...addedPages]
     .filter(page => typeof page.route === 'string' && typeof page.html === 'string' && page.route !== '/404/')
     .map(page => ({
       params: { slug: page.route === '/' ? undefined : page.route.replace(/^\/|\/$/g, '') },
-      props: { page, settings }
+      props: { page, settings, products }
     }));
 }
-const { page, settings } = Astro.props;
-const renderedHtml = enhanceOutput(renderPage(page,settings),page,settings);
+const { page, settings, products } = Astro.props;
+const renderedHtml = renderStorefront(page, settings, products) ?? enhanceOutput(renderPage(page,settings),page,settings);
 
 ---
 <Fragment set:html={renderedHtml} />
