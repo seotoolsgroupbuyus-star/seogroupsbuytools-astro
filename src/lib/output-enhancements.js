@@ -21,6 +21,56 @@ const linkSources = new Set([
 ]);
 export const repairedLinks = Object.fromEntries(fixedLinks);
 
+// Link supporting workflow guides back to their relevant commercial product pages.
+// These are existing canonical routes; no title, description, or price changes.
+const workflowGuideProducts = {
+  '/guides/keyword-research/': [
+    ['/seo-tools/semrush/', 'SEMrush group buy'],
+    ['/seo-tools/ahrefs/', 'Ahrefs group buy'],
+    ['/seo-tools/kwfinder/', 'KWFinder group buy'],
+  ],
+  '/guides/backlink-analysis/': [
+    ['/seo-tools/ahrefs/', 'Ahrefs group buy'],
+    ['/seo-tools/semrush/', 'SEMrush group buy'],
+    ['/seo-tools/majestic-seo/', 'Majestic SEO group buy'],
+  ],
+  '/guides/technical-seo-audit/': [
+    ['/seo-tools/semrush/', 'SEMrush group buy'],
+    ['/seo-tools/ahrefs/', 'Ahrefs group buy'],
+    ['/seo-tools/moz-pro/', 'Moz Pro group buy'],
+  ],
+  '/guides/content-optimization/': [
+    ['/seo-tools/surfer-seo/', 'Surfer SEO group buy'],
+    ['/seo-tools/semrush/', 'SEMrush group buy'],
+    ['/ai-writing-tools/copy-ai/', 'Copy.ai group buy'],
+  ],
+  '/guides/ppc-ad-spy-research/': [
+    ['/spy-tools/adspy/', 'AdSpy group buy'],
+    ['/spy-tools/pipiads/', 'PipiAds group buy'],
+    ['/seo-tools/spyfu/', 'SpyFu group buy'],
+  ],
+  '/guides/ecommerce-product-research/': [
+    ['/ecommerce-tools/helium-10/', 'Helium 10 group buy'],
+    ['/ecommerce-tools/jungle-scout/', 'Jungle Scout group buy'],
+    ['/ecommerce-tools/zonguru/', 'ZonGuru group buy'],
+  ],
+};
+
+function addWorkflowProductLinks(html, route) {
+  const destinations = workflowGuideProducts[route];
+  if (!destinations || !html.includes('</main>')) return html;
+  const links = destinations.map(([href, label]) =>
+    `<li><a href="${escAttr(href)}">${esc(label)}</a></li>`).join('');
+  const block = `<section class="content-section" aria-labelledby="workflow-tool-links">
+    <h2 id="workflow-tool-links">Tools for This Workflow</h2>
+    <p>Explore the group buy tool pages related to the workflow explained above.</p>
+    <ul>${links}</ul>
+    <p><a href="/tools/">Browse the complete tool catalog</a></p>
+  </section>`;
+  return html.replace('</main>', block + '</main>');
+}
+
+
 const esc = s =>
   String(s ?? '')
     .replace(/&/g, '&amp;')
@@ -512,6 +562,9 @@ export function enhanceOutput(html, page, settingsInput = {}) {
       return target ? before + target + after : full;
     });
   }
+
+  // Strengthen Outer -> Core internal links without altering imported guide copy.
+  html = addWorkflowProductLinks(html, page.route);
 
   // Mobile responsive table fix on /is-it-safe/ and any plan comparison table
   if (page.route === '/is-it-safe/') {
