@@ -1,0 +1,31 @@
+{
+  "topic": "Cross-Network Ad Research",
+  "title": "PowerAdSpy Group Buy: Cross-Network Ad Research Access Guide",
+  "description": "PowerAdSpy group buy buyer guide: document repeated call-to-action patterns. Confirm exact service identity and the searchable network list before you pay.",
+  "workflows": [
+    "Compare offers across supported ad databases",
+    "Document repeated call-to-action patterns",
+    "Review landing-page differences before writing original ads"
+  ],
+  "bestFit": "Researchers able to confirm the networks and geography they need",
+  "skip": "Buyers requiring guaranteed spend figures or unlimited saved items",
+  "buyingCheck": "Confirm exact service identity and the searchable network list",
+  "faqs": [
+    {
+      "question": "Which PowerAdSpy listing should I buy?",
+      "answer": "Verify the current product name and scope with support before following a payment link."
+    },
+    {
+      "question": "Can I compare multiple social networks?",
+      "answer": "Confirm which databases the actual listing covers and which filters apply to each."
+    },
+    {
+      "question": "How can I share findings with my team?",
+      "answer": "Verify export options and share your own analysis of the examples."
+    },
+    {
+      "question": "Can I estimate results from ad text?",
+      "answer": "Use text to generate hypotheses and judge results using your own campaign metrics."
+    }
+  ]
+}

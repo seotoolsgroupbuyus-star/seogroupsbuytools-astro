@@ -1,0 +1,662 @@
+{
+  "checked": "2026-11-29",
+  "signupPath": "/users/signup",
+  "standaloneItemCount": 1,
+  "plans": [
+    {
+      "name": "Lite Pack",
+      "description": "Introductory monthly price, with 3- and 6-month billing options.",
+      "tools": [],
+      "variants": [
+        {
+          "id": "3-3",
+          "amount": 8.0,
+          "period": 1,
+          "unit": "month",
+          "renewal": 10.0
+        },
+        {
+          "id": "3-123",
+          "amount": 25.0,
+          "period": 3,
+          "unit": "month",
+          "renewal": 25.0
+        },
+        {
+          "id": "3-124",
+          "amount": 45.0,
+          "period": 6,
+          "unit": "month",
+          "renewal": 45.0
+        }
+      ]
+    },
+    {
+      "name": "Small Pack",
+      "description": "Higher monthly renewal than Lite Pack. Check the tool list with support before choosing between them.",
+      "tools": [],
+      "variants": [
+        {
+          "id": "4-4",
+          "amount": 12.0,
+          "period": 1,
+          "unit": "month",
+          "renewal": 15.0
+        },
+        {
+          "id": "4-126",
+          "amount": 40.0,
+          "period": 3,
+          "unit": "month",
+          "renewal": 40.0
+        }
+      ]
+    },
+    {
+      "name": "Standard Plan",
+      "description": "Monthly and quarterly billing. Confirm the included tools before checkout.",
+      "tools": [],
+      "variants": [
+        {
+          "id": "6-6",
+          "amount": 25.0,
+          "period": 1,
+          "unit": "month",
+          "renewal": 25.0
+        },
+        {
+          "id": "6-131",
+          "amount": 50.0,
+          "period": 3,
+          "unit": "month",
+          "renewal": 50.0
+        }
+      ]
+    },
+    {
+      "name": "Semrush Combo",
+      "description": "A Semrush bundle. Confirm the other included tools and their limits before paying.",
+      "tools": [
+        "semrush"
+      ],
+      "variants": [
+        {
+          "id": "14-14",
+          "amount": 10.0,
+          "period": 1,
+          "unit": "month",
+          "renewal": 10.0
+        },
+        {
+          "id": "14-174",
+          "amount": 25.0,
+          "period": 3,
+          "unit": "month",
+          "renewal": 25.0
+        },
+        {
+          "id": "14-175",
+          "amount": 45.0,
+          "period": 6,
+          "unit": "month",
+          "renewal": 45.0
+        },
+        {
+          "id": "14-176",
+          "amount": 90.0,
+          "period": 12,
+          "unit": "month",
+          "renewal": 90.0
+        }
+      ]
+    }
+  ],
+  "tools": {
+    "surfer-seo": [
+      {
+        "id": "169-615",
+        "amount": 100.0,
+        "period": 30,
+        "unit": "day",
+        "renewal": 100.0
+      }
+    ],
+    "similarweb": [
+      {
+        "id": "57-57",
+        "amount": 10.0,
+        "period": 1,
+        "unit": "month",
+        "renewal": 10.0
+      },
+      {
+        "id": "57-313",
+        "amount": 25.0,
+        "period": 3,
+        "unit": "month",
+        "renewal": 25.0
+      },
+      {
+        "id": "57-314",
+        "amount": 45.0,
+        "period": 6,
+        "unit": "month",
+        "renewal": 45.0
+      },
+      {
+        "id": "57-315",
+        "amount": 80.0,
+        "period": 12,
+        "unit": "month",
+        "renewal": 80.0
+      }
+    ],
+    "stencil": [
+      {
+        "id": "192-660",
+        "amount": 5.0,
+        "period": 1,
+        "unit": "month",
+        "renewal": 5.0
+      }
+    ],
+    "helium-10": [
+      {
+        "id": "16-687",
+        "amount": 5.0,
+        "period": 1,
+        "unit": "month",
+        "renewal": 5.0
+      }
+    ],
+    "picmonkey": [
+      {
+        "id": "160-576",
+        "amount": 5.0,
+        "period": 1,
+        "unit": "month",
+        "renewal": 5.0
+      },
+      {
+        "id": "160-577",
+        "amount": 12.0,
+        "period": 3,
+        "unit": "month",
+        "renewal": 12.0
+      },
+      {
+        "id": "160-578",
+        "amount": 20.0,
+        "period": 6,
+        "unit": "month",
+        "renewal": 20.0
+      },
+      {
+        "id": "160-579",
+        "amount": 35.0,
+        "period": 12,
+        "unit": "month",
+        "renewal": 35.0
+      }
+    ],
+    "adobe-creative-cloud": [
+      {
+        "id": "119-403",
+        "amount": 10.0,
+        "period": 1,
+        "unit": "month",
+        "renewal": 10.0
+      },
+      {
+        "id": "119-404",
+        "amount": 25.0,
+        "period": 3,
+        "unit": "month",
+        "renewal": 25.0
+      },
+      {
+        "id": "119-405",
+        "amount": 45.0,
+        "period": 6,
+        "unit": "month",
+        "renewal": 45.0
+      },
+      {
+        "id": "119-406",
+        "amount": 80.0,
+        "period": 12,
+        "unit": "month",
+        "renewal": 80.0
+      }
+    ],
+    "buzzsumo": [
+      {
+        "id": "25-25",
+        "amount": 5.0,
+        "period": 30,
+        "unit": "day",
+        "renewal": 5.0
+      },
+      {
+        "id": "25-239",
+        "amount": 12.0,
+        "period": 3,
+        "unit": "month",
+        "renewal": 12.0
+      },
+      {
+        "id": "25-240",
+        "amount": 20.0,
+        "period": 6,
+        "unit": "month",
+        "renewal": 20.0
+      },
+      {
+        "id": "25-241",
+        "amount": 35.0,
+        "period": 12,
+        "unit": "month",
+        "renewal": 35.0
+      }
+    ],
+    "wordai": [
+      {
+        "id": "130-456",
+        "amount": 5.0,
+        "period": 1,
+        "unit": "month",
+        "renewal": 5.0
+      },
+      {
+        "id": "130-457",
+        "amount": 12.0,
+        "period": 3,
+        "unit": "month",
+        "renewal": 12.0
+      },
+      {
+        "id": "130-458",
+        "amount": 20.0,
+        "period": 6,
+        "unit": "month",
+        "renewal": 20.0
+      },
+      {
+        "id": "130-459",
+        "amount": 35.0,
+        "period": 12,
+        "unit": "month",
+        "renewal": 35.0
+      }
+    ],
+    "adspy": [
+      {
+        "id": "109-252",
+        "amount": 20.0,
+        "period": 1,
+        "unit": "month",
+        "renewal": 20.0
+      },
+      {
+        "id": "109-253",
+        "amount": 50.0,
+        "period": 3,
+        "unit": "month",
+        "renewal": 50.0
+      },
+      {
+        "id": "109-254",
+        "amount": 90.0,
+        "period": 6,
+        "unit": "month",
+        "renewal": 90.0
+      },
+      {
+        "id": "109-255",
+        "amount": 150.0,
+        "period": 12,
+        "unit": "month",
+        "renewal": 150.0
+      }
+    ],
+    "ahrefs": [
+      {
+        "id": "13-688",
+        "amount": 20.0,
+        "period": 1,
+        "unit": "month",
+        "renewal": 20.0
+      }
+    ],
+    "majestic-seo": [
+      {
+        "id": "31-31",
+        "amount": 8.0,
+        "period": 1,
+        "unit": "month",
+        "renewal": 10.0
+      },
+      {
+        "id": "31-242",
+        "amount": 25.0,
+        "period": 3,
+        "unit": "month",
+        "renewal": 25.0
+      },
+      {
+        "id": "31-243",
+        "amount": 50.0,
+        "period": 6,
+        "unit": "month",
+        "renewal": 50.0
+      },
+      {
+        "id": "31-244",
+        "amount": 90.0,
+        "period": 12,
+        "unit": "month",
+        "renewal": 90.0
+      }
+    ],
+    "canva-pro": [
+      {
+        "id": "108-245",
+        "amount": 5.0,
+        "period": 30,
+        "unit": "day",
+        "renewal": 5.0
+      },
+      {
+        "id": "108-246",
+        "amount": 12.0,
+        "period": 3,
+        "unit": "month",
+        "renewal": 12.0
+      },
+      {
+        "id": "108-247",
+        "amount": 20.0,
+        "period": 6,
+        "unit": "month",
+        "renewal": 20.0
+      },
+      {
+        "id": "108-248",
+        "amount": 35.0,
+        "period": 12,
+        "unit": "month",
+        "renewal": 35.0
+      }
+    ],
+    "quillbot": [
+      {
+        "id": "43-43",
+        "amount": 5.0,
+        "period": 1,
+        "unit": "month",
+        "renewal": 5.0
+      },
+      {
+        "id": "43-274",
+        "amount": 10.0,
+        "period": 3,
+        "unit": "month",
+        "renewal": 10.0
+      },
+      {
+        "id": "43-275",
+        "amount": 18.0,
+        "period": 6,
+        "unit": "month",
+        "renewal": 18.0
+      },
+      {
+        "id": "43-276",
+        "amount": 30.0,
+        "period": 12,
+        "unit": "month",
+        "renewal": 30.0
+      }
+    ],
+    "spyfu": [
+      {
+        "id": "59-59",
+        "amount": 5.0,
+        "period": 1,
+        "unit": "month",
+        "renewal": 5.0
+      },
+      {
+        "id": "59-316",
+        "amount": 12.0,
+        "period": 3,
+        "unit": "month",
+        "renewal": 12.0
+      },
+      {
+        "id": "59-317",
+        "amount": 20.0,
+        "period": 6,
+        "unit": "month",
+        "renewal": 20.0
+      },
+      {
+        "id": "59-318",
+        "amount": 35.0,
+        "period": 12,
+        "unit": "month",
+        "renewal": 35.0
+      }
+    ],
+    "kwfinder": [
+      {
+        "id": "15-15",
+        "amount": 5.0,
+        "period": 1,
+        "unit": "month",
+        "renewal": 5.0
+      },
+      {
+        "id": "15-191",
+        "amount": 12.0,
+        "period": 3,
+        "unit": "month",
+        "renewal": 12.0
+      },
+      {
+        "id": "15-192",
+        "amount": 20.0,
+        "period": 6,
+        "unit": "month",
+        "renewal": 20.0
+      },
+      {
+        "id": "15-193",
+        "amount": 35.0,
+        "period": 12,
+        "unit": "month",
+        "renewal": 35.0
+      }
+    ],
+    "moz-pro": [
+      {
+        "id": "19-19",
+        "amount": 5.0,
+        "period": 1,
+        "unit": "month",
+        "renewal": 5.0
+      },
+      {
+        "id": "19-188",
+        "amount": 13.0,
+        "period": 3,
+        "unit": "month",
+        "renewal": 13.0
+      },
+      {
+        "id": "19-189",
+        "amount": 25.0,
+        "period": 6,
+        "unit": "month",
+        "renewal": 25.0
+      },
+      {
+        "id": "19-190",
+        "amount": 50.0,
+        "period": 12,
+        "unit": "month",
+        "renewal": 50.0
+      }
+    ],
+    "jungle-scout": [
+      {
+        "id": "39-39",
+        "amount": 10.0,
+        "period": 30,
+        "unit": "day",
+        "renewal": 10.0
+      },
+      {
+        "id": "39-197",
+        "amount": 25.0,
+        "period": 3,
+        "unit": "month",
+        "renewal": 25.0
+      },
+      {
+        "id": "39-198",
+        "amount": 45.0,
+        "period": 6,
+        "unit": "month",
+        "renewal": 45.0
+      },
+      {
+        "id": "39-199",
+        "amount": 80.0,
+        "period": 12,
+        "unit": "month",
+        "renewal": 80.0
+      }
+    ],
+    "copy-ai": [
+      {
+        "id": "36-36",
+        "amount": 5.0,
+        "period": 1,
+        "unit": "month",
+        "renewal": 5.0
+      },
+      {
+        "id": "36-265",
+        "amount": 12.0,
+        "period": 3,
+        "unit": "month",
+        "renewal": 12.0
+      },
+      {
+        "id": "36-266",
+        "amount": 20.0,
+        "period": 6,
+        "unit": "month",
+        "renewal": 20.0
+      },
+      {
+        "id": "36-267",
+        "amount": 35.0,
+        "period": 12,
+        "unit": "month",
+        "renewal": 35.0
+      }
+    ],
+    "semrush": [
+      {
+        "id": "104-181",
+        "amount": 5.0,
+        "period": 1,
+        "unit": "month",
+        "renewal": 5.0
+      },
+      {
+        "id": "104-182",
+        "amount": 15.0,
+        "period": 3,
+        "unit": "month",
+        "renewal": 15.0
+      },
+      {
+        "id": "104-183",
+        "amount": 30.0,
+        "period": 6,
+        "unit": "month",
+        "renewal": 30.0
+      },
+      {
+        "id": "104-184",
+        "amount": 50.0,
+        "period": 12,
+        "unit": "month",
+        "renewal": 50.0
+      }
+    ],
+    "ubersuggest": [
+      {
+        "id": "70-70",
+        "amount": 5.0,
+        "period": 1,
+        "unit": "month",
+        "renewal": 5.0
+      },
+      {
+        "id": "70-334",
+        "amount": 12.0,
+        "period": 3,
+        "unit": "month",
+        "renewal": 12.0
+      },
+      {
+        "id": "70-335",
+        "amount": 20.0,
+        "period": 6,
+        "unit": "month",
+        "renewal": 20.0
+      },
+      {
+        "id": "70-336",
+        "amount": 35.0,
+        "period": 12,
+        "unit": "month",
+        "renewal": 35.0
+      }
+    ],
+    "serpstat": [
+      {
+        "id": "56-56",
+        "amount": 10.0,
+        "period": 1,
+        "unit": "month",
+        "renewal": 10.0
+      },
+      {
+        "id": "56-310",
+        "amount": 25.0,
+        "period": 3,
+        "unit": "month",
+        "renewal": 25.0
+      },
+      {
+        "id": "56-311",
+        "amount": 45.0,
+        "period": 6,
+        "unit": "month",
+        "renewal": 45.0
+      },
+      {
+        "id": "56-312",
+        "amount": 80.0,
+        "period": 12,
+        "unit": "month",
+        "renewal": 80.0
+      }
+    ]
+  }
+}

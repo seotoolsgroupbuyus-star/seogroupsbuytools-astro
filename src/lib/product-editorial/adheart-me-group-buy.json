@@ -1,0 +1,31 @@
+{
+  "topic": "Creative Discovery",
+  "title": "Adheart.me Group Buy: Creative Discovery Access Guide",
+  "description": "Adheart.me group buy buyer guide: research hooks in a target language. Verify language filters, network coverage and saved creative access before you pay.",
+  "workflows": [
+    "Research hooks in a target language",
+    "Compare creatives across a campaign period",
+    "Collect examples of offer framing for a copy brief"
+  ],
+  "bestFit": "Creative researchers who specify language, market and period",
+  "skip": "Teams needing guaranteed coverage of every ad or spend figure",
+  "buyingCheck": "Verify language filters, network coverage and saved creative access",
+  "faqs": [
+    {
+      "question": "Can I filter for my target language?",
+      "answer": "Ask which language filters apply to the network you intend to research."
+    },
+    {
+      "question": "How much historical creative can I see?",
+      "answer": "Request confirmation of the date range before planning a retrospective."
+    },
+    {
+      "question": "Can I download an example for my brief?",
+      "answer": "Check the available save or export features and respect the original creative rights."
+    },
+    {
+      "question": "Can I infer an ad is profitable?",
+      "answer": "Use the creative as an example and validate its commercial relevance with your own data."
+    }
+  ]
+}

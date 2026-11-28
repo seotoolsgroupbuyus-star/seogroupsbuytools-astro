@@ -1,0 +1,31 @@
+{
+  "topic": "Listing Research",
+  "title": "ZonGuru Group Buy: Listing Research and Buying Guide",
+  "description": "ZonGuru group buy: listing research. Review competing product keywords. Confirm marketplace, keyword lists and project persistence before checkout.",
+  "workflows": [
+    "Review competing product keywords",
+    "Draft a keyword plan for one listing",
+    "Compare listing coverage before and after copy changes"
+  ],
+  "bestFit": "Amazon sellers improving a listing in a known market",
+  "skip": "Buyers seeking automated store management or standing access to private projects",
+  "buyingCheck": "Confirm marketplace, keyword lists and project persistence",
+  "faqs": [
+    {
+      "question": "Can I review a competitor without connecting my store?",
+      "answer": "Ask which public listing research features work without seller credentials."
+    },
+    {
+      "question": "Can I retain a keyword list for next month?",
+      "answer": "Verify export and saved-project ownership before building a long-term research file."
+    },
+    {
+      "question": "Do listing workflows vary by country?",
+      "answer": "Confirm marketplace coverage for the exact module you plan to use."
+    },
+    {
+      "question": "Should I upload my unpublished launch plan?",
+      "answer": "Verify workspace privacy and retention before sharing sensitive launch details."
+    }
+  ]
+}

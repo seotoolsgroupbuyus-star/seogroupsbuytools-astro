@@ -1,0 +1,31 @@
+{
+  "topic": "Retired Alexa Internet",
+  "title": "Alexa Internet Group Buy: Retirement and Alternatives",
+  "description": "Alexa Internet retired in 2022. Learn what old Alexa Rank reports can still tell you and which traffic metrics to verify before purchasing an alternative.",
+  "workflows": [
+    "Identify old references to Alexa Rank",
+    "Annotate breaks in historical traffic reports",
+    "Compare current traffic research alternatives for a new report"
+  ],
+  "bestFit": "Readers investigating legacy traffic metrics",
+  "skip": "Anyone seeking fresh Alexa Rank data or a purchasable Alexa Internet plan",
+  "buyingCheck": "Avoid paying for renewed Alexa Internet access and confirm what replacement service is actually offered",
+  "faqs": [
+    {
+      "question": "Can I buy a new Alexa Internet subscription?",
+      "answer": "Alexa.com retired in May 2022, so there is no current Alexa Internet subscription to buy."
+    },
+    {
+      "question": "Is a historical Alexa Rank comparable to a modern traffic estimate?",
+      "answer": "Use historical rankings as context and document the metric change before comparing trends."
+    },
+    {
+      "question": "Where can I start a current traffic comparison?",
+      "answer": "Review available traffic analysis tools and confirm the country, dates and metric definitions."
+    },
+    {
+      "question": "Does this refer to Amazon's voice assistant?",
+      "answer": "This page concerns the retired web ranking service, which was separate from the voice assistant."
+    }
+  ]
+}

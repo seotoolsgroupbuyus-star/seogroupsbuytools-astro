@@ -2,7 +2,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
-const payment='https://pay.seogroupsbuytools.com';
+const payment=JSON.parse(fs.readFileSync('content/settings.json','utf8')).paymentBaseUrl.replace(/\/$/,'');
+const offers=JSON.parse(fs.readFileSync('src/lib/storefront-offers.json','utf8'));
+const variants=[...offers.plans.flatMap(plan=>plan.variants),...Object.values(offers.tools).flat()];
+const approved=new Set([payment,...variants.map(variant=>{
+  const url=new URL(offers.signupPath,payment);
+  url.searchParams.append('product_id_page-0[]',variant.id);
+  return url.href;
+})]);
 const files=[];
 function walk(dir){
   for(const entry of fs.readdirSync(dir,{withFileTypes:true})){
@@ -27,7 +34,7 @@ for(const file of files){
     if(/^https?:\/\/(?:wa\.me|(?:api\.)?whatsapp\.com)(?:\/|$)/i.test(href[2]))continue;
     if(labelRule.test(label)||legacyTarget.test(href[2])||href[2].startsWith(payment)){
       checked++;
-      if(href[2]!==payment)issues.push({file,label,href:href[2]});
+      if(!approved.has(href[2]))issues.push({file,label,href:href[2]});
     }
     if(/buy now on whatsapp/i.test(label)&&href[2]===payment)
       issues.push({file,label,reason:'Misleading WhatsApp checkout label'});

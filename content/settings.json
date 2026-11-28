@@ -249,5 +249,16 @@
     "originalFooterText": "Affordable access to 50+ premium SEO, design, and marketing tools. Save 80-96% on individual subscriptions."
   },
   "originalSiteName": "SEO Group Buy Tools",
-  "paymentBaseUrl": "https://pay.seogroupsbuytools.com"
+  "paymentBaseUrl": "https://pay.seogroupsbuytools.com",
+  "business": {
+    "brandPossessive": "SEO Group Buy Tools'",
+    "paymentMethods": [],
+    "supportHours": null,
+    "supportChannel": "WhatsApp",
+    "billing": "Check your selected billing schedule and renewal amount in the payment portal before you pay.",
+    "cancellation": "Request cancellation through support at any time. It takes effect at the end of your current billing period.",
+    "refundDays": 7,
+    "refundProcessing": "5–7 business days",
+    "trial": null
+  }
 }
