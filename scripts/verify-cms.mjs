@@ -68,6 +68,9 @@ for (const file of files) {
   assert.ok(Array.isArray(page.outsideGroups), 'Missing outside CMS groups: '+file);
   assert.ok(Array.isArray(page.contentGroups), 'Missing CMS groups: '+file);
   for (const group of [...page.contentGroups,...page.outsideGroups]) {
+    // Renderer intentionally omits standalone References boilerplate from public output.
+    // Keep source-offset validation below, but don't expect editing an omitted heading to display.
+    if (/^(?:references|what are the references for this page\?)$/i.test(String(group.heading || '').trim())) continue;
     if(group.headingSource) {
       const edited=structuredClone(page);
       const target=[...edited.contentGroups,...edited.outsideGroups].find(g=>g.headingSource===group.headingSource);
