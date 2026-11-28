@@ -34,6 +34,8 @@ jobs:
         run: node scripts/verify-build-output.mjs apply
       - name: Build static website including temporary blog
         run: npm run build
+      - name: Verify merchant listing image URLs and assets for reported pages
+        run: node scripts/verify-merchant-images.mjs
       - name: Verify CMS edits changed generated website pages
         run: node scripts/verify-build-output.mjs check
       - name: Verify blog output, metadata and featured image
