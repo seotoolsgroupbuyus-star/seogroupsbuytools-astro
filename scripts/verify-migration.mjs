@@ -80,11 +80,11 @@ for (const route of sitemapRoutes) {
  const file=outputPath(route);
  if (!fs.existsSync(file)) {failures.push('Missing generated sitemap page: '+route);continue}
  const html=fs.readFileSync(file,'utf8');
- const title=extract(html,/<title[^>]*>([\\s\\S]*?)<\\/title>/i).trim();
- const description=extract(html,/<meta\\s+name=["']description["']\\s+content=["']([^"']*)/i);
- const canonical=extract(html,/<link\\s+rel=["']canonical["']\\s+href=["']([^"']*)/i);
- const robotsMeta=extract(html,/<meta\\s+name=["']robots["']\\s+content=["']([^"']*)/i);
- const headings=[...html.matchAll(/<h1(?:\\s[^>]*)?>/gi)].length;
+ const title=extract(html,/<title[^>]*>([\s\S]*?)<\/title>/i).trim();
+ const description=extract(html,/<meta\s+name=["']description["']\s+content=["']([^"']*)/i);
+ const canonical=extract(html,/<link\s+rel=["']canonical["']\s+href=["']([^"']*)/i);
+ const robotsMeta=extract(html,/<meta\s+name=["']robots["']\s+content=["']([^"']*)/i);
+ const headings=[...html.matchAll(/<h1(?:\s[^>]*)?>/gi)].length;
  if (!title) failures.push('Missing title on generated route: '+route);
  if (!description) failures.push('Missing description on generated route: '+route);
  if (canonical!==base+route) failures.push('Bad canonical on generated route: '+route+' -> '+canonical);
