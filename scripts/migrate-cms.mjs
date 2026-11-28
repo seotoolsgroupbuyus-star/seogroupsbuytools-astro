@@ -338,6 +338,8 @@ if(settings.siteChrome) {
 settings.originalSiteName ??= settings.siteName;
 fs.writeFileSync(settingsFile,JSON.stringify(settings,null,2)+'\n');
 
-assert.equal(files.length,72);
+// Compare against the maintained migration route inventory instead of a stale hardcoded count.
+const expectedCmsPages=JSON.parse(fs.readFileSync('migration/url-map.json','utf8')).length;
+assert.equal(files.length,expectedCmsPages);
 console.log(JSON.stringify({pages:files.length,groups,items,images,buttons,prices,originalMarkupPreserved:true}));
 await import('./report-cms.mjs');
