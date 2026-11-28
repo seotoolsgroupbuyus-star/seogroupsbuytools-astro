@@ -20,6 +20,20 @@ export function stripHtmlTags(html) {
     .trim();
 }
 
+// Core product pages point to the most relevant existing informational guides.
+// Keep these URLs grounded in the current site's guide routes; no generic off-topic links.
+const categoryGuides = {
+  'seo-tools': [
+    ['/guides/keyword-research/', 'Keyword research guide'],
+    ['/guides/backlink-analysis/', 'Backlink analysis guide'],
+    ['/guides/technical-seo-audit/', 'Technical SEO audit guide'],
+  ],
+  'design-tools': [['/guides/content-optimization/', 'Content optimization guide']],
+  'ai-writing-tools': [['/guides/content-optimization/', 'Content optimization guide']],
+  'spy-tools': [['/guides/ppc-ad-spy-research/', 'PPC and ad spy research guide']],
+  'ecommerce-tools': [['/guides/ecommerce-product-research/', 'E-commerce product research guide']],
+};
+
 export function buildProductMainHtml(page, settings, catalog) {
   const data = page.productData;
   if (!data) return null;
@@ -95,6 +109,12 @@ export function buildProductMainHtml(page, settings, catalog) {
       </article>`
     )
     .join('');
+
+  const guides = categoryGuides[itemMeta?.category] || [];
+  const relatedGuidesHtml = guides.length
+    ? `<p class="pdp-related-links">Learn the workflows: ${guides.map(([url, label]) =>
+        `<a href="${escAttr(url)}">${esc(label)}</a>`).join(' · ')}</p>`
+    : '';
 
   const related = catalog.filter(c => c.category === itemMeta?.category && c.route !== page.route).slice(0, 4);
   const relatedHtml = related.length
@@ -191,6 +211,7 @@ export function buildProductMainHtml(page, settings, catalog) {
     </section>
 
     ${relatedHtml}
+    ${relatedGuidesHtml ? `<section class="content-section pdp-workflow-guides" aria-label="Related workflow guides">${relatedGuidesHtml}</section>` : ''}
   </main>`;
 }
 
