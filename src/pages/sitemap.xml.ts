@@ -34,11 +34,11 @@ export async function GET() {
     return a.localeCompare(b);
   });
 
-  const lastmod = new Date().toISOString().slice(0, 10);
+  // No build-time lastmod: only substantive page updates should set modification dates.
   const body = allRoutes
     .map(route => {
       const priority = route === '/' ? '1.0' : route.split('/').filter(Boolean).length === 1 ? '0.8' : '0.7';
-      return `  <url>\n    <loc>${siteUrl}${route}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>${priority}</priority>\n  </url>`;
+      return `  <url>\n    <loc>${siteUrl}${route}</loc>\n    <changefreq>weekly</changefreq>\n    <priority>${priority}</priority>\n  </url>`;
     })
     .join('\n');
 
