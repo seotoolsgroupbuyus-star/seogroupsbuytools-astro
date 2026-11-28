@@ -265,7 +265,7 @@ export function renderPage(page,settings={}) {
     html=html.replace(/(<link\b[^>]*rel="icon"[^>]*href=")[^"]*(")/i,(_,a,b)=>a+attr(settings.faviconUrl.trim())+b);
   return removeReferenceCopy(renderChrome(html,settings));
 }
-function removeReferenceCopy(html) {
+export function removeReferenceCopy(html) {
   return html
     .replace(/<section\b(?=[^>]*\bclass=["'][^"']*\breferences-section\b)[^>]*>[\s\S]*?<\/section>/gi, '')
     .replace(/<h([2-6])\b[^>]*>\s*(?:References|What Are the References for This Page\?)\s*<\/h\1>\s*<(ol|ul)\b[^>]*>[\s\S]*?<\/\2>/gi, '')
