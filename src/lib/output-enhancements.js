@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { replaceHomepageHero } from './toolcookies-hero.js';
 import { loadCatalog, loadSettings, monogramDataUri, parseNumericPrice, formatDailyCost } from './catalog.js';
 import { buildProductFaqSchema, buildProductMainHtml, buildProductSidebarHtml } from './product-sections.js';
@@ -691,10 +692,17 @@ export function enhanceOutput(html, page, settingsInput = {}) {
     description: String(hero.description || '').trim(),
   };
   if (!product.name) return html;
-  if (hero.image && String(hero.image).startsWith('/')) {
-    try {
-      product.image = [new URL(hero.image, site + page.route).href];
-    } catch {}
+  // Merchant listings require a crawlable product image URL, not a data URI.
+  // The published SVG assets are exact copies of the existing inline image art.
+  // Only use the file when it exists; never emit a made-up image URL.
+  let schemaImage = String(hero.image || '').trim();
+  if (schemaImage.startsWith('data:image/svg+xml,')) {
+    const slug = page.route.split('/').filter(Boolean).at(-1);
+    const assetPath = '/assets/images/products/' + slug + '.svg';
+    if (slug && existsSync('public' + assetPath)) schemaImage = assetPath;
+  }
+  if (schemaImage.startsWith('/') || /^https:\/\//i.test(schemaImage)) {
+    try { product.image = [new URL(schemaImage, site + page.route).href]; } catch {}
   }
   const price = String(hero.price || '').trim().match(/^\$([\d,]+(?:\.\d{1,2})?)$/);
   if (price) product.offers = { '@type': 'Offer', url: site + page.route, priceCurrency: 'USD', price: price[1].replaceAll(',', '') };
