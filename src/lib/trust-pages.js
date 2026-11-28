@@ -52,11 +52,14 @@ function buildPageHtml({
 
   head = head.replace('</head>', '<script type="application/ld+json">' + schema + '</script>\n</head>');
 
+  // Shared header and footer are copied from the homepage where relative links
+  // resolve differently. Root them at the site origin for every trust page.
   const normalizeChrome = fragment =>
-    fragment
-      .replace(/href="\.\/"/g, 'href="/"')
-      .replace(/href="(seo-tools|design-tools|spy-tools|ai-writing-tools|ecommerce-tools|social-media-tools|education-tools|pricing|best-providers|faq|how-it-works|is-it-safe|is-it-legal|privacy-policy|terms|guides\/[^"]+|trust\/[^"]+)"/g, 'href="/$1"')
-      .replace(/src="assets\//g, 'src="/assets/');
+    fragment.replace(/\b(href|src)=(["'])([^"']+)\2/gi, (full, attribute, quote, value) => {
+      if (/^(?:[a-z][a-z0-9+.-]*:|\/\/|\/|#|\?)/i.test(value)) return full;
+      const rooted = '/' + value.replace(/^(?:(?:\.\.\/)|(?:\.\/))+/g, '');
+      return attribute + '=' + quote + rooted + quote;
+    });
 
   const header = normalizeChrome(shellHtml.match(/<header\b[^>]*>[\s\S]*?<\/header>/i)?.[0] || '');
   const footer = normalizeChrome(shellHtml.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/i)?.[0] || '');
