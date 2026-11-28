@@ -1,5 +1,4 @@
 ---
-import { polishCopy } from "../../lib/polish-copy.js";
 import fs from 'node:fs';
 import path from 'node:path';
 import renderPage from '../../lib/render.js';
@@ -42,4 +41,4 @@ const article='<section class="page-header-section"><div class="container"><h1>'
 const html=head+'<body>'+header+article+footer+mainScript+'</body></html>';
 const renderedHtml=renderPage({html,route:'/blog/'+slug+'/',seoCanonical:post.seoCanonical,seoRobots:post.seoRobots,seoSocialImage:post.seoSocialImage},settings);
 ---
-<Fragment set:html={polishCopy(renderedHtml)} />
+<Fragment set:html={renderedHtml} />

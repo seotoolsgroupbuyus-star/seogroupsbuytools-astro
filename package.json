@@ -7,13 +7,9 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "audit": "node scripts/audit.mjs",
-    "typecheck": "astro sync && tsc --noEmit"
+    "audit": "node scripts/audit.mjs"
   },
   "dependencies": {
     "astro": "^5.16.0"
-  },
-  "devDependencies": {
-    "typescript": "^5.9.3"
   }
 }
