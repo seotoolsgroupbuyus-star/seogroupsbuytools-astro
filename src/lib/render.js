@@ -263,6 +263,14 @@ export function renderPage(page,settings={}) {
   }
   if(settings.faviconUrl?.trim())
     html=html.replace(/(<link\b[^>]*rel="icon"[^>]*href=")[^"]*(")/i,(_,a,b)=>a+attr(settings.faviconUrl.trim())+b);
-  return renderChrome(html,settings);
+  return removeReferenceCopy(renderChrome(html,settings));
 }
+function removeReferenceCopy(html) {
+  return html
+    .replace(/<section\b(?=[^>]*\bclass=["'][^"']*\breferences-section\b)[^>]*>[\s\S]*?<\/section>/gi, '')
+    .replace(/<h([2-6])\b[^>]*>\s*(?:References|What Are the References for This Page\?)\s*<\/h\1>\s*<(ol|ul)\b[^>]*>[\s\S]*?<\/\2>/gi, '')
+    .replace(/<a\b[^>]*\bhref=["']#(?:what-are-the-references-for-this-page|references)["'][^>]*>[\s\S]*?<\/a>/gi, '')
+    .replace(/(?:\s*\(Verified [A-Za-z]+ 20\d{2}\)|\s*(?:—|&mdash;|&#8212;|–)\s*Verified [A-Za-z]+ 20\d{2}(?=\s*<))/gi, '');
+}
+
 export default renderPage;
