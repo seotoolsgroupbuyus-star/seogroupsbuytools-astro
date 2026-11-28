@@ -76,6 +76,13 @@ const architectureBridges = {
       ['/pricing/combo-plans/', 'SEO tool combo plans for regular work'],
     ],
   },
+  '/for-beginners/': {
+    intro: 'Choose a guide that matches the kind of work you do.',
+    links: [
+      ['/for-freelancers/', 'Using SEO group buy tools for freelance work'],
+      ['/for-bloggers/', 'Using SEO group buy tools for blogging'],
+    ],
+  },
   '/for-bloggers/': {
     intro: 'Research and visual work can be planned together.',
     links: [
