@@ -71,4 +71,5 @@ console.log('INTERNAL ARCHITECTURE SUMMARY '+JSON.stringify(summary));
 console.log('WEAK OR DEEP MONEY PAGES '+JSON.stringify(stats.filter(x=>['product','pricing'].includes(x.type)&&(x.depth===null||x.depth>=3||x.uniqueInlinks<=2)).slice(0,60).map(({route,depth,uniqueInlinks})=>({route,depth,uniqueInlinks}))));
 console.log('ORPHAN AND DEEP PAGES '+JSON.stringify(stats.filter(x=>x.depth===null||x.depth>=4||x.uniqueInlinks<=1).slice(0,60).map(({route,depth,uniqueInlinks})=>({route,depth,uniqueInlinks}))));
 console.log('GENERIC ANCHORS '+JSON.stringify(vague.slice(0,35)));
+console.log('BROKEN LINK EXAMPLES '+JSON.stringify(broken.slice(0,45)));
 if(missing.length||broken.length)process.exitCode=1;
