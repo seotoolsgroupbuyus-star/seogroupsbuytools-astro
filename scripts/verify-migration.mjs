@@ -4,12 +4,15 @@ import path from 'node:path';
 import { URL } from 'node:url';
 const base='https://seogroupsbuytools.com';
 const records=JSON.parse(fs.readFileSync('migration/url-map.json','utf8'));
-const sitemap=fs.readFileSync('public/sitemap.xml','utf8');
+const sitemap=fs.readFileSync('dist/sitemap.xml','utf8');
 const robots=fs.readFileSync('public/robots.txt','utf8');
 const failures=[],warnings=[],pages=[];
 const routeSet=new Set(records.filter(r=>r.route!=='/404/').map(r=>r.route));
 const locs=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1].replace(/&amp;/g,'&'));
 const locationSet=new Set(locs);
+const sitemapRoutes = new Set(locs.map(loc => { try { const u = new URL(loc); return u.origin === base ? u.pathname : null; } catch { return null; } }).filter(Boolean));
+// Generated trust/blog routes can exist beyond the legacy migration map.
+const publishedRoutes = new Set([...routeSet, ...sitemapRoutes]);
 const localAssets=new Set();
 let schemaCount=0, jsonldErrors=0, productCount=0, productSchemaCount=0, imageCount=0, missingAlt=0;
 let checkedInternalLinks=0; const unresolvedInternalLinks=new Map();
@@ -60,7 +63,7 @@ for(const item of records){
   checkedInternalLinks++;
   if(target.pathname.match(/\.[a-z0-9]{2,8}$/i))continue; // File target, not HTML
   const pathname=target.pathname==='/'?'/':(target.pathname.endsWith('/')?target.pathname:target.pathname+'/');
-  if(!routeSet.has(pathname)){
+  if(!publishedRoutes.has(pathname)){
    const key=route+' -> '+pathname;
    unresolvedInternalLinks.set(key,(unresolvedInternalLinks.get(key)||0)+1);
   }
@@ -72,7 +75,7 @@ for(const item of records){
 }
 if(!robots.includes('Sitemap: '+base+'/sitemap.xml'))failures.push('robots.txt missing sitemap directive');
 if(!robots.toLowerCase().includes('user-agent:'))failures.push('robots.txt missing user-agent');
-for(const loc of locs){try{const u=new URL(loc);if(u.origin===base&&!routeSet.has(u.pathname))warnings.push('Sitemap URL without source page: '+loc)}catch{failures.push('Malformed sitemap URL: '+loc)}}
+for(const loc of locs){try{const u=new URL(loc);if(u.origin===base && !fs.existsSync(outputPath(u.pathname)))failures.push('Sitemap URL missing generated HTML: '+loc)}catch{failures.push('Malformed sitemap URL: '+loc)}}
 if(locationSet.size!==locs.length)failures.push('Duplicate URLs in sitemap');
 for(const [pair,count] of unresolvedInternalLinks)failures.push('Unresolved internal link ('+count+'): '+pair);
 if(productSchemaCount!==productCount)failures.push('Not every product has Product JSON-LD: '+productSchemaCount+'/'+productCount);
