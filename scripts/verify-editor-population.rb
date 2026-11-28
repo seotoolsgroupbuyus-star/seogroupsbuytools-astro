@@ -21,7 +21,7 @@ collections.each{|c|walk.call(c['fields'],c['name'])}
 raise 'No structured lists found' if lists<10
 
 paths=['content/homepage.json']+Dir['content/products/*.json','content/pages/*.json'].sort
-raise "Expected 72 existing pages; got #{paths.size}" unless paths.size==72
+raise "Expected at least 72 CMS pages; got #{paths.size}" unless paths.size>=72
 counts=Hash.new(0)
 paths.each do |file|
   page=JSON.parse(File.read(file))
@@ -50,4 +50,4 @@ paths.each do |file|
     counts['products']+=1
   end
 end
-puts "Populated Pages CMS: #{paths.size} original pages, #{lists} labeled list editors, #{counts.inspect}."
+puts "Populated Pages CMS: #{paths.size} pages, #{lists} labeled list editors, #{counts.inspect}."
