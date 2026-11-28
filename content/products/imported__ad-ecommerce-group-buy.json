@@ -25,5 +25,12 @@
     "slug": "ad-ecommerce-group-buy",
     "sourcePrice": "4.99",
     "sourceImage": "https://www.google.com/s2/favicons?domain=adecommerce.com&sz=128"
-  }
+  },
+  "contentGroups": [],
+  "outsideGroups": [],
+  "buttons": [],
+  "cardLinks": [],
+  "mediaImages": [],
+  "priceValues": [],
+  "labelTexts": []
 }
