@@ -21,6 +21,77 @@ const linkSources = new Set([
 ]);
 export const repairedLinks = Object.fromEntries(fixedLinks);
 
+// The links below connect existing guides and comparison pages that would
+// otherwise sit outside the reachable homepage graph. They use specific anchors.
+const architectureBridges = {
+  '/seo-tools/': {
+    intro: 'These comparisons explain how to choose research tools.',
+    links: [
+      ['/compare/semrush-vs-ahrefs/', 'Compare SEMrush and Ahrefs'],
+      ['/guides/competitor-analysis/', 'Competitor analysis guide'],
+    ],
+  },
+  '/pricing/': {
+    intro: 'See which package fits your regular work.',
+    links: [
+      ['/pricing/combo-plans/', 'Compare SEO group buy combo plans'],
+      ['/compare/group-buy-vs-alternatives/', 'Compare group buy access with other options'],
+    ],
+  },
+  '/best-providers/': {
+    intro: 'Read more about changes in the shared access market.',
+    links: [
+      ['/trends/price-increases/', 'Why SEO tool prices change'],
+      ['/trends/hardest-tools-to-get/', 'Tools that are harder to access'],
+    ],
+  },
+  '/how-it-works/': {
+    intro: 'You can also learn how shared tool access is changing.',
+    links: [
+      ['/trends/whats-new-2026/', 'Recent changes in SEO group buy tools'],
+    ],
+  },
+  '/design-tools/': {
+    intro: 'Compare design access with SEO research before choosing a plan.',
+    links: [
+      ['/compare/seo-vs-design-group-buy/', 'SEO tools compared with design tools'],
+    ],
+  },
+  '/compare/free-vs-group-buy/': {
+    intro: 'If free tools do not cover your work you can compare the alternatives.',
+    links: [
+      ['/compare/group-buy-vs-alternatives/', 'Other ways to access SEO software'],
+      ['/compare/semrush-vs-ahrefs/', 'SEMrush versus Ahrefs comparison'],
+    ],
+  },
+  '/guides/keyword-research/': {
+    intro: 'Use keyword research alongside competitor research.',
+    links: [
+      ['/guides/competitor-analysis/', 'Guide to competitor analysis'],
+    ],
+  },
+  '/for-freelancers/': {
+    intro: 'Check which bundle is right for your workload.',
+    links: [
+      ['/pricing/combo-plans/', 'SEO tool combo plans for regular work'],
+    ],
+  },
+  '/for-bloggers/': {
+    intro: 'Research and visual work can be planned together.',
+    links: [
+      ['/compare/seo-vs-design-group-buy/', 'Choosing SEO and design tools for content'],
+    ],
+  },
+};
+function addArchitectureBridges(html, route) {
+  const bridge=architectureBridges[route];
+  if (!bridge || !/<main\\b/i.test(html)) return html;
+  const list=bridge.links.map(([href,label])=>'<li><a href="'+escAttr(href)+'">'+esc(label)+'</a></li>').join('');
+  const section='<section class="content-section architecture-related" aria-label="Related articles">'
+    +'<h2>Related reading</h2><p>'+esc(bridge.intro)+'</p><ul>'+list+'</ul></section>';
+  return html.replace('</main>',section+'</main>');
+}
+
 // Link supporting workflow guides back to their relevant commercial product pages.
 // These are existing canonical routes; no title, description, or price changes.
 const workflowGuideProducts = {
@@ -584,6 +655,7 @@ export function enhanceOutput(html, page, settingsInput = {}) {
 
   // Strengthen Outer -> Core internal links without altering imported guide copy.
   html = addWorkflowProductLinks(html, page.route);
+  html = addArchitectureBridges(html, page.route);
 
   // Mobile responsive table fix on /is-it-safe/ and any plan comparison table
   if (page.route === '/is-it-safe/') {
