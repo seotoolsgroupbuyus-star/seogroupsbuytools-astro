@@ -85,7 +85,7 @@ const architectureBridges = {
 };
 function addArchitectureBridges(html, route) {
   const bridge=architectureBridges[route];
-  if (!bridge || !/<main\\b/i.test(html)) return html;
+  if (!bridge || !/<main\b/i.test(html)) return html;
   const list=bridge.links.map(([href,label])=>'<li><a href="'+escAttr(href)+'">'+esc(label)+'</a></li>').join('');
   const section='<section class="content-section architecture-related" aria-label="Related articles">'
     +'<h2>Related reading</h2><p>'+esc(bridge.intro)+'</p><ul>'+list+'</ul></section>';
