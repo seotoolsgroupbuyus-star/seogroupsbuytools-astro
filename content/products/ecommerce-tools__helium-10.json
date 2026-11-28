@@ -2656,7 +2656,7 @@
     "offerType": "Group Buy",
     "overview": [
       "Helium 10 Group Buy gives Amazon sellers browser access starting at $6/month ($0.20/day) to core research modules like Black Box, Cerebro, Magnet, Frankenstein and Scribbles without paying full standalone vendor pricing.",
-      "Important account safety rule: Never link your live Amazon Seller Central store token, profit dashboard or private PPC data to a shared Helium 10 seat. Use shared access strictly for product research and keyword exports."
+      "Do not connect your Amazon Seller Central account or private store data to a shared Helium 10 seat. Use the available product research and keyword export features instead. Confirm which modules are included before starting a new research session."
     ],
     "workflows": [
       {
