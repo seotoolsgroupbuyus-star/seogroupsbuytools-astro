@@ -1,3 +1,4 @@
+import { uiIcon } from './home-ui-icons.js';
 // Concise editorial summary for the homepage only. The original full guide
 // remains stored in content/homepage.json and linked guide pages remain intact.
 import fs from 'node:fs';
@@ -28,7 +29,7 @@ export function replaceHomeCompactGuide(html) {
    </div>
   </div>
   <div class="sgbt-editorial__panel">
-    <div class="sgbt-editorial__panel-top"><span>01 / THE BASICS</span><span aria-hidden="true">✳</span></div>
+    <div class="sgbt-editorial__panel-top"><span>01 / THE BASICS</span><span aria-hidden="true">${uiIcon('layers',20)}</span></div>
     <h3>${esc(config.sectionTitle)}</h3>
     <div class="sgbt-editorial__prose">${paragraphs}</div>
     <div class="sgbt-editorial__faq">${faqs}</div>
