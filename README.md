@@ -40,3 +40,5 @@ npm run audit
 ## Deployment warning
 
 GitHub build success does not confirm that the Cloudflare preview is running the newest commit. The strict live/preview parity workflow checks for updated Product schemas and repaired URLs and may fail until the Cloudflare Worker is redeployed. Keep the original live Next.js domain unchanged until deployment and edge responses are verified.
+
+<!-- Cloudflare rebuild requested: 2026-11-29; deployment must use latest main commit. -->
