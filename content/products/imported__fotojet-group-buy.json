@@ -1,0 +1,97 @@
+{
+  "route": "/design-tools/fotojet/",
+  "title": "FotoJet Group Buy",
+  "description": "Explore FotoJet group buy for photo editing, collages and graphic design. Confirm templates, export quality and premium features before ordering.",
+  "html": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>FotoJet Group Buy — Photo Editing & Graphic Design</title><meta name=\"description\" content=\"Explore FotoJet group buy for photo editing, collages and graphic design. Confirm templates, export quality and premium features before ordering.\"><link rel=\"canonical\" href=\"https://seogroupsbuytools.com/fotojet-group-buy/\"><meta name=\"robots\" content=\"index, follow\"><link rel=\"stylesheet\" href=\"/assets/style.css\"></head><body><header class=\"site-header\"><div class=\"container header-inner\"><a href=\"/\" class=\"logo\"><img src=\"/assets/images/logo-header.png\" alt=\"SEO Group Buy Tools\" class=\"logo-img\" width=\"180\" height=\"40\"></a><nav class=\"main-nav\" aria-label=\"Primary\"><ul class=\"nav-menu\"><li><a href=\"/\">Home</a></li><li><a href=\"/seo-tools/\">SEO Tools</a></li><li><a href=\"/design-tools/\">Design Tools</a></li><li><a href=\"/pricing/\">Pricing</a></li><li><a href=\"https://pay.seogroupsbuytools.com\">Get Started</a></li></ul></nav></div></header><section class=\"page-header-section page-header-section--tool product-hero\"><div class=\"container product-hero-grid\"><div class=\"product-hero-media\"><div class=\"product-hero-image-card\"><img src=\"/assets/images/tools/fotojet-group-buy-logo.png\" alt=\"FotoJet logo\" class=\"product-hero-image\"></div></div><div class=\"product-hero-details\"><nav class=\"product-hero-breadcrumb\" aria-label=\"Breadcrumb\"><a href=\"/\">Home</a><span class=\"sep\">/</span><a href=\"/design-tools/\">Design Tools</a><span class=\"sep\">/</span><span>FotoJet Group Buy</span></nav><h1>FotoJet Group Buy</h1><p class=\"product-hero-tagline\">Create photo edits, collages and graphic designs with FotoJet shared access for everyday creative projects.</p><div class=\"product-hero-price-row\"><span class=\"product-hero-price\">$5<span>/mo</span></span></div><div class=\"product-hero-cta\"><a href=\"https://pay.seogroupsbuytools.com\" class=\"btn btn-success btn-lg product-buy-btn\">Buy Now</a><a href=\"/pricing/\" class=\"btn btn-outline btn-lg\">View Pricing</a></div></div></div></section><div class=\"container\"><div class=\"content-layout\"><main class=\"main-content content-article\" role=\"main\"></main></div></div><footer class=\"site-footer\"><div class=\"container\"><p>SEO Group Buy Tools</p></div></footer></body></html>",
+  "slug": "fotojet",
+  "seoTitle": "FotoJet Group Buy — Photo Editing & Graphic Design",
+  "seoDescription": "Explore FotoJet group buy for photo editing, collages and graphic design. Confirm templates, export quality and premium features before ordering.",
+  "originalPageTitle": "FotoJet Group Buy",
+  "originalSeoTitle": "FotoJet Group Buy — Photo Editing & Graphic Design",
+  "originalSeoDescription": "Explore FotoJet group buy for photo editing, collages and graphic design. Confirm templates, export quality and premium features before ordering.",
+  "productHero": {
+    "name": "FotoJet Group Buy",
+    "description": "Create photo edits, collages and graphic designs with FotoJet shared access for everyday creative projects.",
+    "price": "$5",
+    "image": "/assets/images/tools/fotojet-group-buy-logo.png",
+    "imageAlt": "FotoJet logo",
+    "buttonLabel": "Buy Now",
+    "buttonUrl": "https://pay.seogroupsbuytools.com"
+  },
+  "productData": {
+    "itemName": "FotoJet",
+    "offerType": "Group Buy",
+    "overview": [
+      "FotoJet is an online design and photo-editing platform associated with collage creation, graphic layouts and image adjustments. It can help users prepare simple visuals for social posts, invitations, banners and other everyday creative tasks.",
+      "The available templates, premium resources and export settings depend on the current product plan. Review the final design at its intended size and check image rights before using it commercially."
+    ],
+    "workflows": [
+      {
+        "title": "Create a collage",
+        "summary": "Choose a layout, add images and adjust spacing so the visual hierarchy remains clear."
+      },
+      {
+        "title": "Prepare social graphics",
+        "summary": "Select a canvas size and template that fits the target platform."
+      },
+      {
+        "title": "Edit a photo",
+        "summary": "Use available crop, colour and adjustment controls."
+      },
+      {
+        "title": "Export and review",
+        "summary": "Check dimensions, file type and image quality before publishing."
+      }
+    ],
+    "fairUseLimits": "Premium templates, stock resources, editing tools, export resolution and watermark settings depend on the current FotoJet plan. Shared access may limit saved projects and concurrent sessions.",
+    "bestFit": [
+      "Users creating simple social graphics",
+      "Students and small businesses making collages or invitations"
+    ],
+    "whenToSkip": [
+      "You need advanced layer control or professional vector editing",
+      "You require exclusive stock photography rights"
+    ],
+    "buyingCheck": [
+      "Confirm which premium templates and editing tools are included",
+      "Check export formats, dimensions and watermark rules",
+      "Verify rights for photos and design elements"
+    ],
+    "whyBuyHighlights": [
+      "Supports simple photo editing and collage workflows",
+      "Useful for everyday graphic layouts and social visuals",
+      "Premium templates and exports depend on plan"
+    ],
+    "comparisonRows": [
+      {
+        "criterion": "Design tasks",
+        "direct": "Photo editing, collages and graphics",
+        "shared": "Shared access to available tools"
+      },
+      {
+        "criterion": "Templates",
+        "direct": "Plan-specific library",
+        "shared": "Confirm premium template access"
+      },
+      {
+        "criterion": "Exports",
+        "direct": "Format and resolution depend on plan",
+        "shared": "Check watermark and size limits"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What is FotoJet used for?",
+        "answerHtml": "<p>FotoJet is an online platform associated with photo editing, collage creation and graphic design.</p>"
+      },
+      {
+        "question": "Does it include premium templates?",
+        "answerHtml": "<p>Premium template access depends on the active plan and shared offer.</p>"
+      },
+      {
+        "question": "Can I use FotoJet designs commercially?",
+        "answerHtml": "<p>Check the licence for included photos, templates and assets before commercial use.</p>"
+      }
+    ]
+  }
+}

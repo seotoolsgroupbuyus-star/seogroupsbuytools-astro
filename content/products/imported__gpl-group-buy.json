@@ -1,0 +1,97 @@
+{
+  "route": "/tools/gpl/",
+  "title": "GPL Group Buy",
+  "description": "Review GPL group buy access for WordPress themes and plugins. Confirm source authenticity, update availability, licence terms and security before installing.",
+  "html": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>GPL Group Buy — WordPress Themes & Plugin Resources</title><meta name=\"description\" content=\"Review GPL group buy access for WordPress themes and plugins. Confirm source authenticity, update availability, licence terms and security before installing.\"><link rel=\"canonical\" href=\"https://seogroupsbuytools.com/gpl-group-buy/\"><meta name=\"robots\" content=\"index, follow\"><link rel=\"stylesheet\" href=\"/assets/style.css\"></head><body><header class=\"site-header\"><div class=\"container header-inner\"><a href=\"/\" class=\"logo\"><img src=\"/assets/images/logo-header.png\" alt=\"SEO Group Buy Tools\" class=\"logo-img\" width=\"180\" height=\"40\"></a><nav class=\"main-nav\" aria-label=\"Primary\"><ul class=\"nav-menu\"><li><a href=\"/\">Home</a></li><li><a href=\"/seo-tools/\">SEO Tools</a></li><li><a href=\"/design-tools/\">Design Tools</a></li><li><a href=\"/pricing/\">Pricing</a></li><li><a href=\"https://pay.seogroupsbuytools.com\">Get Started</a></li></ul></nav></div></header><section class=\"page-header-section page-header-section--tool product-hero\"><div class=\"container product-hero-grid\"><div class=\"product-hero-media\"><div class=\"product-hero-image-card\"><img src=\"/assets/images/tools/gpl-group-buy-logo.png\" alt=\"GPL Resources logo\" class=\"product-hero-image\"></div></div><div class=\"product-hero-details\"><nav class=\"product-hero-breadcrumb\" aria-label=\"Breadcrumb\"><a href=\"/\">Home</a><span class=\"sep\">/</span><a href=\"/tools/\">Marketing Tools</a><span class=\"sep\">/</span><span>GPL Group Buy</span></nav><h1>GPL Group Buy</h1><p class=\"product-hero-tagline\">Review GPL resource access for WordPress themes and plugins, and verify update and licence conditions before use.</p><div class=\"product-hero-price-row\"><span class=\"product-hero-price\">$5<span>/mo</span></span></div><div class=\"product-hero-cta\"><a href=\"https://pay.seogroupsbuytools.com\" class=\"btn btn-success btn-lg product-buy-btn\">Buy Now</a><a href=\"/pricing/\" class=\"btn btn-outline btn-lg\">View Pricing</a></div></div></div></section><div class=\"container\"><div class=\"content-layout\"><main class=\"main-content content-article\" role=\"main\"></main></div></div><footer class=\"site-footer\"><div class=\"container\"><p>SEO Group Buy Tools</p></div></footer></body></html>",
+  "slug": "gpl",
+  "seoTitle": "GPL Group Buy — WordPress Themes & Plugin Resources",
+  "seoDescription": "Review GPL group buy access for WordPress themes and plugins. Confirm source authenticity, update availability, licence terms and security before installing.",
+  "originalPageTitle": "GPL Group Buy",
+  "originalSeoTitle": "GPL Group Buy — WordPress Themes & Plugin Resources",
+  "originalSeoDescription": "Review GPL group buy access for WordPress themes and plugins. Confirm source authenticity, update availability, licence terms and security before installing.",
+  "productHero": {
+    "name": "GPL Group Buy",
+    "description": "Review GPL resource access for WordPress themes and plugins, and verify update and licence conditions before use.",
+    "price": "$5",
+    "image": "/assets/images/tools/gpl-group-buy-logo.png",
+    "imageAlt": "GPL Resources logo",
+    "buttonLabel": "Buy Now",
+    "buttonUrl": "https://pay.seogroupsbuytools.com"
+  },
+  "productData": {
+    "itemName": "GPL Resources",
+    "offerType": "Group Buy",
+    "overview": [
+      "GPL resource listings generally refer to WordPress themes or plugins distributed under the GNU General Public License. The exact products, versions and update process included in a group-buy offer must be confirmed before download.",
+      "A GPL label does not prove that a package is safe, current or unmodified. Obtain files from a trusted source, scan them, check developer updates and review each plugin's licence and support conditions before installing it on a live website."
+    ],
+    "workflows": [
+      {
+        "title": "Identify the package",
+        "summary": "Ask support for the current theme or plugin catalogue and the source of each file."
+      },
+      {
+        "title": "Check versions and updates",
+        "summary": "Compare supplied versions with the developer's latest release."
+      },
+      {
+        "title": "Test in staging",
+        "summary": "Install packages on a staging site, scan files and check compatibility before production."
+      },
+      {
+        "title": "Maintain safe updates",
+        "summary": "Keep backups, record versions and monitor developer security notices."
+      }
+    ],
+    "fairUseLimits": "The listing does not identify a specific theme/plugin catalogue, update cadence or support scope. Confirm every package, source, version and refund condition; shared downloads may have limits.",
+    "bestFit": [
+      "WordPress developers who can verify package sources",
+      "Site owners testing GPL-licensed themes or plugins in staging"
+    ],
+    "whenToSkip": [
+      "You need official developer support or guaranteed updates",
+      "You cannot verify the package source or file integrity"
+    ],
+    "buyingCheck": [
+      "Request the exact package list and source provenance",
+      "Verify the licence and compare versions with developer releases",
+      "Scan files and test on staging before production"
+    ],
+    "whyBuyHighlights": [
+      "GPL refers to licence terms, not automatic package safety",
+      "Package source and update cadence need verification",
+      "Staging tests and backups are essential"
+    ],
+    "comparisonRows": [
+      {
+        "criterion": "Resource scope",
+        "direct": "Specific themes/plugins and vendor releases",
+        "shared": "Confirm exact packages supplied"
+      },
+      {
+        "criterion": "Updates",
+        "direct": "Developer and distributor dependent",
+        "shared": "Ask for update frequency"
+      },
+      {
+        "criterion": "Security",
+        "direct": "Depends on file provenance and maintenance",
+        "shared": "Scan and test before use"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What does GPL mean?",
+        "answerHtml": "<p>GPL refers to the GNU General Public License, a family of free-software licences.</p>"
+      },
+      {
+        "question": "Does GPL guarantee a safe plugin?",
+        "answerHtml": "<p>No. Verify file provenance, integrity, update status and compatibility.</p>"
+      },
+      {
+        "question": "Does GPL access include official developer support?",
+        "answerHtml": "<p>Do not assume official developer support is included. Confirm support terms.</p>"
+      }
+    ]
+  }
+}
