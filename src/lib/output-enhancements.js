@@ -7,6 +7,7 @@ import { buildHomeToolFinder } from './home-tool-finder.js';
 import { buildSavingsCalculator } from './home-savings-calculator.js';
 import { buildHomeAccessTrust } from './home-access-trust.js';
 import { replaceWhyChooseUs } from './home-why-choose-us.js';
+import { replaceHomeCategories } from './home-tool-categories.js';
 import { loadCatalog, loadSettings, monogramDataUri, parseNumericPrice, formatDailyCost } from './catalog.js';
 import { buildProductFaqSchema, buildProductMainHtml, buildProductSidebarHtml } from './product-sections.js';
 
@@ -661,6 +662,7 @@ export function enhanceOutput(html, page, settingsInput = {}) {
   if (page.route === '/') {
     html = replaceHomepageHero(html);
     html = replaceWhyChooseUs(html);
+    html = replaceHomeCategories(html, catalog);
     const feedStart = html.indexOf('<section class="section tools-catalog-intro">');
     const pricingStart = html.indexOf('<section class="pricing-section"');
     if (feedStart >= 0 && pricingStart > feedStart) {
