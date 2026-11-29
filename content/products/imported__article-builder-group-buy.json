@@ -13,8 +13,8 @@
     "name": "Article Builder Group Buy",
     "description": "Review Article Builder shared access for assisted article drafting, topic-based content production and editorial workflows.",
     "price": "$5",
-    "image": "",
-    "imageAlt": "Article Builder logo",
+    "image": "/assets/images/tools/article-builder-local.svg",
+    "imageAlt": "Article Builder brand mark",
     "buttonLabel": "Buy Now",
     "buttonUrl": "https://pay.seogroupsbuytools.com",
     "features": [
