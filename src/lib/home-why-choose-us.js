@@ -1,4 +1,3 @@
-import { uiIcon } from './home-ui-icons.js';
 // Homepage Why Choose Us redesign. The approved headline is retained from
 // original site content, while outdated/unverified claims are not reintroduced.
 // Copy is editable at content/home-why-choose-us.json.
@@ -6,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const esc = input => String(input ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-const svg = name => uiIcon(name,68);
+const svg = name => { if(!['price','access','support'].includes(name)) throw new Error('Unexpected Why Choose Us icon '+name); return `<img class="sgbt-why-new__local-icon" src="/assets/icons/home-${name}.svg" width="68" height="68" alt="" aria-hidden="true" loading="lazy" decoding="async">`; };
 export function buildWhyChooseUsSection() {
   const data=JSON.parse(fs.readFileSync(path.resolve(process.cwd(),'content/home-why-choose-us.json'),'utf8'));
   if(data.cards?.length!==3 || data.actions?.length!==2)throw new Error('Why Choose Us expects three cards and two CTAs');
