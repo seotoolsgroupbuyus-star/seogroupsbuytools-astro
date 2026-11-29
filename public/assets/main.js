@@ -269,5 +269,26 @@
       });
     });
   }
+
+  // Homepage 3-step guide scroll entrance; content is always visible if JS
+  // is disabled, IntersectionObserver is unavailable, or motion is reduced.
+  const processSection = document.getElementById('how-group-buy-works');
+  if (processSection && 'IntersectionObserver' in window &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const parts = processSection.querySelectorAll(
+      '.sgbt-hiw__heading, .sgbt-hiw__step, .sgbt-hiw__actions'
+    );
+    const observer = new IntersectionObserver(function (entries, activeObserver) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('sgbt-hiw--visible');
+          activeObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px 40px 0px' });
+    parts.forEach(function (part) { observer.observe(part); });
+    processSection.classList.add('sgbt-hiw--motion');
+  }
+
 })();
 
