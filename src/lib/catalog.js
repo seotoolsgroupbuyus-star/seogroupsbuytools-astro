@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { cleanRoute } from './clean-routes.js';
 
 const CATEGORY_META = {
   'seo-tools': { label: 'SEO Tools', short: 'SEO', hub: '/seo-tools/' },
@@ -89,8 +90,9 @@ export function loadCatalog(settingsInput) {
     .filter(name => name.endsWith('.json'))
     .map(name => {
       const data = JSON.parse(fs.readFileSync(path.join(dir, name), 'utf8'));
-      const route = data.route || '/';
-      const seg = route.replace(/^\/|\/$/g, '').split('/')[0] || 'tools';
+      const oldRoute = data.route || '/';
+      const route = cleanRoute(oldRoute, true);
+      const seg = oldRoute.replace(/^\/|\/$/g, '').split('/')[0] || 'tools';
       const cat = CATEGORY_META[seg] || CATEGORY_META.tools;
       const hero = data.productHero || {};
       const fullTitle = String(hero.name || data.title || name).trim();
@@ -130,7 +132,7 @@ export function loadCatalog(settingsInput) {
         recommendedPlanId: recPlan?.id || 'pro',
         recommendedPlanName: recPlan?.name || 'Pro',
         recommendedPlanPrice: recPlan?.price || '$15',
-        flagship: FLAGSHIP_ROUTES.has(route),
+        flagship: FLAGSHIP_ROUTES.has(oldRoute),
         planEligibility:
           seg === 'seo-tools' && !/ahrefs/i.test(shortName) && priceNum <= 5
             ? ['basic', 'pro', 'agency']
