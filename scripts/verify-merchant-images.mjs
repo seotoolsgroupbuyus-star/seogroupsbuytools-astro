@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
+import { cleanRoute } from '../src/lib/clean-routes.js';
 
 const slugs = [
   'ad-ecommerce-group-buy',
@@ -16,9 +17,9 @@ const slugs = [
   'animoto-group-buy',
 ];
 for (const slug of slugs) {
-  const route = '/tools/' + slug + '/';
+  const route = cleanRoute('/tools/' + slug + '/', true);
   const page = JSON.parse(fs.readFileSync('content/products/imported__' + slug + '.json', 'utf8'));
-  const output = path.join('dist', 'tools', slug, 'index.html');
+  const output = path.join('dist', route.slice(1), 'index.html');
   assert.ok(fs.existsSync(output), 'Missing generated page: ' + route);
   const html = fs.readFileSync(output, 'utf8');
   const blocks = [...html.matchAll(/<script\s+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)]
