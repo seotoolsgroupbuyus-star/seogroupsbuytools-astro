@@ -1,40 +1,69 @@
-// Canonical root-slug URL migration. Imported HTML snapshots remain unchanged.
+// Canonical root-slug URL migration. Imported CMS HTML snapshots stay immutable.
 import fs from 'node:fs';
 import path from 'node:path';
 
-const mappings = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), 'migration/clean-route-map.json'), 'utf8'));
+const root = process.cwd();
+const mappings = JSON.parse(fs.readFileSync(path.join(root, 'migration/clean-route-map.json'), 'utf8'));
+const routeRecords = JSON.parse(fs.readFileSync(path.join(root, 'migration/url-map.json'), 'utf8'));
 export const redirects = new Map(mappings.map(({from,to}) => [from,to]));
+const publishedRoutes = new Set(routeRecords.map(x => x.route));
+
+function routePath(value) {
+  if (!value || value === '/') return '/';
+  return '/' + String(value).replace(/^\/+|\/+$/g,'') + '/';
+}
 export function cleanRoute(route, isProduct = false) {
   if (typeof route !== 'string' || route === '/' || route === '/404/') return route;
-  const normalized = '/' + route.replace(/^\/+|\/+$/g, '') + '/';
+  const normalized = routePath(route);
   if (redirects.has(normalized)) return redirects.get(normalized);
   const slug = normalized.split('/').filter(Boolean).at(-1);
-  if (!slug) return '/';
-  // Unknown CMS products added later use the same root-level naming convention.
   const finalSlug = isProduct && !slug.endsWith('-group-buy') ? slug + '-group-buy' : slug;
   return '/' + finalSlug + '/';
 }
 function rewriteTarget(url, oldRoute, site) {
   if (!url || /^(?:#|mailto:|tel:|javascript:|data:|\/\/)/i.test(url)) return url;
+  const absoluteInput = /^https?:\/\//i.test(url);
   let parsed;
   try { parsed = new URL(url, site + oldRoute); } catch { return url; }
   if (parsed.origin !== site) return url;
-  const normalized = parsed.pathname === '/' ? '/' : '/' + parsed.pathname.replace(/^\/+|\/+$/g, '') + '/';
-  const target = redirects.get(normalized);
+  const rawPath = routePath(parsed.pathname);
+  let target = redirects.get(rawPath) || (publishedRoutes.has(rawPath) ? rawPath : null);
+  if (!target && !url.startsWith('/') && !absoluteInput) {
+    // Imported pages often contain root-relative-looking links without the
+    // leading slash (e.g. "seo-tools/ahrefs/"). Resolve these from site root.
+    const rootUrl = new URL(url.replace(/^\.\//, ''), site + '/');
+    const candidate = routePath(rootUrl.pathname);
+    target = redirects.get(candidate) || (publishedRoutes.has(candidate) ? candidate : null);
+  }
   if (!target) return url;
   return target + parsed.search + parsed.hash;
 }
 export function rewriteInternalUrls(html, oldRoute, site = 'https://seogroupsbuytools.com') {
-  // Rewrite only URL-bearing attributes. Never replace body prose or raw JS/CSS.
+  // Only rewrite URL-bearing attributes, never body prose or inline scripts.
   html = html.replace(/\b(href|action)=(["'])(.*?)\2/gi,
     (all,key,quote,value) => key + '=' + quote + rewriteTarget(value,oldRoute,site) + quote);
   html = html.replace(/(<meta\s+[^>]*(?:property|name)=["'](?:og:url|twitter:url)["'][^>]*\bcontent=)(["'])(.*?)\2/gi,
     (all,prefix,quote,value) => prefix + quote + rewriteTarget(value,oldRoute,site) + quote);
-  // The canonical is based on the new route even when the source has an override.
   const route = cleanRoute(oldRoute);
   html = html.replace(/(<link\s+rel=["']canonical["']\s+href=)(["'])(.*?)\2/i,
     (all,prefix,quote) => prefix + quote + site + route + quote);
   html = html.replace(/(<meta\s+property=["']og:url["']\s+content=)(["'])(.*?)\2/i,
     (all,prefix,quote) => prefix + quote + site + route + quote);
+  html = html.replace(/(<script\s+type=["']application\/ld\+json["'][^>]*>)([\s\S]*?)(<\/script>)/gi, (all,open,json,close) => {
+    try {
+      const visit = value => {
+        if (typeof value === 'string') {
+          if (value.startsWith(site + '/') || value.startsWith('/')) return rewriteTarget(value, oldRoute, site);
+          return value;
+        }
+        if (Array.isArray(value)) return value.map(visit);
+        if (value && typeof value === 'object') {
+          for (const key of Object.keys(value)) value[key] = visit(value[key]);
+        }
+        return value;
+      };
+      return open + JSON.stringify(visit(JSON.parse(json))).replace(/</g,'\\u003c') + close;
+    } catch { return all; }
+  });
   return html;
 }
