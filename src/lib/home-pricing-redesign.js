@@ -1,11 +1,7 @@
+import { uiIcon } from './home-ui-icons.js';
 // Homepage-only premium pricing redesign. The /pricing/ page keeps its
 // existing comparison layout. Plan prices, names and checkout URLs come from CMS.
 const esc = s => String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-const icons={
- basic:'<path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/>',
- pro:'<path d="M5 15c0-6 5-11 12-12 1 7-4 12-10 12L5 19l-1-4 4-1"/><path d="M13 7l4 4M4 20l4-4"/>',
- agency:'<circle cx="12" cy="7" r="3"/><path d="M5 19v-2a7 7 0 0 1 14 0v2M4 7h2m12 0h2"/>'
-};
 const summary={
  basic:['Core SEO tool selection','Browser extension where supported','Email support'],
  pro:['SEO and design tool selection','Extension and cloud access where supported','Priority support as specified in plan'],
@@ -23,7 +19,7 @@ export function redesignHomepagePricing(html,settings) {
    return `<article class="sgbt-pricing__card sgbt-pricing__card--${id}${popular?' sgbt-pricing__card--popular':''}" style="--pricing-index:${i}">
      ${popular?'<div class="sgbt-pricing__popular-badge">♛ POPULAR PLAN</div>':''}
      <div class="sgbt-pricing__top">
-       <span class="sgbt-pricing__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[id]}</svg></span>
+       <span class="sgbt-pricing__icon">${uiIcon(id,32)}</span>
        <div><div class="sgbt-pricing__name"><h3>${esc(plan.name)}</h3><span>${esc(plan.badge||'Plan')}</span></div>
        <div class="sgbt-pricing__price"><strong>${esc(plan.price)}</strong><span>${esc(plan.period||'/month')}</span></div></div>
      </div>
