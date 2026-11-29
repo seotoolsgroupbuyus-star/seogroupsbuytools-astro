@@ -803,6 +803,15 @@ export function enhanceOutput(html, page, settingsInput = {}) {
   // Final pass to guarantee all newly injected checkout CTAs align with paymentBaseUrl
   html = rewritePaymentAnchors(html, settings);
 
+  // Homepage-only animation layer: no changes to content, approved section
+  // structure, payments, or any secondary routes.
+  if (page.route === '/') {
+    if (!html.includes('/assets/home-motion.css'))
+      html = html.replace('</head>', '<link rel="stylesheet" href="/assets/home-motion.css">\n</head>');
+    if (!html.includes('/assets/home-motion.js'))
+      html = html.replace('</body>', '<script defer src="/assets/home-motion.js"></script>\n</body>');
+  }
+
   // Strict Product + FAQPage JSON-LD matching visible product page fields (strip non-rich-result schema bloat)
   if (!page.productHero) return html;
   html = html.replace(/<script\s+type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>\s*/gi, '');
