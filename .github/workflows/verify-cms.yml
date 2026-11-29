@@ -34,6 +34,8 @@ jobs:
         run: node scripts/verify-build-output.mjs apply
       - name: Build static website including temporary blog
         run: npm run build
+      - name: Verify approved homepage guide layout and original article preservation
+        run: node scripts/verify-home-guide-redesign.mjs
       - name: Verify homepage pricing redesign with CMS plans and unchanged detail page
         run: node scripts/verify-home-pricing-redesign.mjs
       - name: Verify redesigned Browse Tools cards, prices, filters and product URLs
