@@ -5,7 +5,7 @@ import path from 'node:path';
 
 const esc = value => String(value ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 
-const pictogram = name => { if(!['seo','writing','advertising','design','ecommerce','keywords','backlinks','more'].includes(name)) throw new Error('Unexpected Tool Category icon '+name); return `<img class="sgbt-categories__local-icon" src="/assets/icons/home-${name}.svg" width="28" height="28" alt="" aria-hidden="true" loading="lazy" decoding="async">`; };
+const pictogram = name => { if(!['seo','writing','advertising','design','ecommerce','keywords','backlinks','more'].includes(name)) throw new Error('Unexpected Tool Category icon '+name); return `<span class="sgbt-categories__local-icon" style="-webkit-mask-image:url(/assets/icons/home-${name}.svg);mask-image:url(/assets/icons/home-${name}.svg)" aria-hidden="true"></span>`; };
 
 export function buildHomeCategories(catalog) {
   const data=JSON.parse(fs.readFileSync(path.resolve(process.cwd(),'content/home-tool-categories.json'),'utf8'));
