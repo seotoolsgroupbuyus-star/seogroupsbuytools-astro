@@ -5,6 +5,7 @@ import { buildHowItWorksSection } from './home-how-it-works.js';
 import { buildOfficialPriceComparison } from './home-official-comparison.js';
 import { buildHomeToolFinder } from './home-tool-finder.js';
 import { buildSavingsCalculator } from './home-savings-calculator.js';
+import { buildHomeAccessTrust } from './home-access-trust.js';
 import { loadCatalog, loadSettings, monogramDataUri, parseNumericPrice, formatDailyCost } from './catalog.js';
 import { buildProductFaqSchema, buildProductMainHtml, buildProductSidebarHtml } from './product-sections.js';
 
@@ -715,6 +716,16 @@ export function enhanceOutput(html, page, settingsInput = {}) {
       throw new Error('Savings calculator homepage insertion point unavailable');
     }
     html = html.slice(0,guideStart) + buildSavingsCalculator(catalog) + html.slice(guideStart);
+  }
+
+  // Approved Section 5: five-card access, usage and refund transparency.
+  // Additive homepage-only section. Original CMS page text remains untouched.
+  if (page.route === '/' && !html.includes('id="access-security-and-refunds"')) {
+    const guideStart = html.indexOf('<section class="section section-alt" id="guide">');
+    if (guideStart < 0 || !html.includes('id="savings-calculator"')) {
+      throw new Error('Access transparency section insertion point unavailable');
+    }
+    html = html.slice(0,guideStart) + buildHomeAccessTrust(settings) + html.slice(guideStart);
   }
 
   // Upgrade Product / Tool pages into 2-column buy-box layout
