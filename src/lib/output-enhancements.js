@@ -2,6 +2,7 @@ import { existsSync } from 'node:fs';
 import { cleanRoute, redirects as legacyToCanonical } from './clean-routes.js';
 import { replaceHomepageHero } from './toolcookies-hero.js';
 import { buildHowItWorksSection } from './home-how-it-works.js';
+import { buildOfficialPriceComparison } from './home-official-comparison.js';
 import { loadCatalog, loadSettings, monogramDataUri, parseNumericPrice, formatDailyCost } from './catalog.js';
 import { buildProductFaqSchema, buildProductMainHtml, buildProductSidebarHtml } from './product-sections.js';
 
@@ -684,6 +685,14 @@ export function enhanceOutput(html, page, settingsInput = {}) {
     const guideStart = html.indexOf('<section class="section section-alt" id="guide">');
     if (guideStart < 0) throw new Error('Cannot locate homepage guide insertion point');
     html = html.slice(0, guideStart) + buildHowItWorksSection() + html.slice(guideStart);
+  }
+
+  // Approved Section 2: compare published vendor monthly prices with current CMS tool prices.
+  // It follows the three-step guide and precedes the existing long-form homepage guide.
+  if (page.route === '/' && !html.includes('id="official-subscription-comparison"')) {
+    const guideStart = html.indexOf('<section class="section section-alt" id="guide">');
+    if (guideStart < 0 || !html.includes('id="how-group-buy-works"')) throw new Error('Comparison insertion point unavailable');
+    html = html.slice(0, guideStart) + buildOfficialPriceComparison(catalog) + html.slice(guideStart);
   }
 
   // Upgrade Product / Tool pages into 2-column buy-box layout
