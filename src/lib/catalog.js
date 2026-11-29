@@ -64,7 +64,10 @@ export function normalizeCardPrice(name, rawPrice) {
   if (/ahrefs/i.test(String(name || ''))) return '$20';
   const match = String(rawPrice || '').match(/([\d]+(?:\.\d{1,2})?)/);
   const amount = match ? parseFloat(match[1]) : 5;
-  return '(numPrice) {
+  return String.fromCharCode(36) + Math.max(5, amount).toString();
+}
+
+export function formatDailyCost(numPrice) {
   if (!Number.isFinite(numPrice) || numPrice <= 0) return '$0.17/day';
   return '$' + (numPrice / 30).toFixed(2) + '/day';
 }
