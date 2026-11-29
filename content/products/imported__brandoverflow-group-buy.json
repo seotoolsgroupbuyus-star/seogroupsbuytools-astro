@@ -13,8 +13,8 @@
     "name": "BrandOverflow Group Buy",
     "description": "Review BrandOverflow shared access for SEO research and confirm the current feature set before ordering.",
     "price": "$5",
-    "image": "",
-    "imageAlt": "BrandOverflow logo",
+    "image": "/assets/images/tools/brandoverflow-local.svg",
+    "imageAlt": "BrandOverflow brand mark",
     "buttonLabel": "Buy Now",
     "buttonUrl": "https://pay.seogroupsbuytools.com",
     "features": [
