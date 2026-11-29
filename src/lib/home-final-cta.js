@@ -2,16 +2,11 @@
 // pricing route and unchanged original CMS article/page metadata.
 import fs from 'node:fs';
 import path from 'node:path';
+import { loadCatalog, loadSettings } from './catalog.js';
 const esc = s => String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-const logo = {
- ahrefs:'a',semrush:'◉',adobe:'A',frog:'✦'
-};
 const laptop=`<div class="sgbt-final__visual" aria-hidden="true">
 <div class="sgbt-final__orbit"></div>
-<div class="sgbt-final__tile sgbt-final__tile--ahrefs">a</div>
-<div class="sgbt-final__tile sgbt-final__tile--semrush"><span>◉</span></div>
-<div class="sgbt-final__tile sgbt-final__tile--adobe">A</div>
-<div class="sgbt-final__tile sgbt-final__tile--frog">✦</div>
+__REAL_TOOL_LOGO_TILES__
 <div class="sgbt-final__laptop">
 <div class="sgbt-final__screen"><div class="sgbt-final__screenbar"><i></i><i></i><i></i></div>
 <div class="sgbt-final__dashboard"><div class="sgbt-final__checklist"><span>✓</span><span>✓</span><span>✓</span></div><div class="sgbt-final__lines"><b></b><b></b><b></b></div><div class="sgbt-final__bars"><i></i><i></i><i></i><i></i><i></i></div></div>
@@ -25,7 +20,16 @@ export function replaceHomeFinalCta(html) {
  const wa=old.match(/<a href="([^"]+)" class="btn btn-success btn-lg"/)?.[1];
  if(!wa || !wa.startsWith('https://wa.me/'))throw new Error('Original WhatsApp CTA URL is missing');
  if(!old.includes('href="pricing/"'))throw new Error('Original pricing CTA link is missing');
- const highlights=config.highlights.map(t=>'<span><i aria-hidden="true">✓</i>'+esc(t)+'</span>').join('');
+ const catalog=loadCatalog(loadSettings());
+ const routes=['/ahrefs-group-buy/','/semrush-group-buy/','/canva-pro-group-buy/','/moz-pro-group-buy/'];
+ const positions=['ahrefs','semrush','adobe','frog'];
+ const realToolTiles=routes.map((route,i)=>{
+   const tool=catalog.find(x=>x.route===route);
+   if(!tool)throw new Error('Final CTA missing tool brand image: '+route);
+   return '<div class="sgbt-final__tile sgbt-final__tile--'+positions[i]+'"><img class="sgbt-final__brand-logo" src="'+esc(tool.image)+'" alt="" width="52" height="52" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\''+esc(tool.fallbackImage)+'\'"></div>';
+ }).join('');
+ const realLaptop=laptop.replace('__REAL_TOOL_LOGO_TILES__',realToolTiles);
+ const highlights=config.highlights.map(t=> const highlights=config.highlights.map(t=>'<span><i aria-hidden="true">✓</i>'+esc(t)+'</span>').join('');
  const redesigned=`<section class="sgbt-final" id="get-started" aria-labelledby="sgbt-final-heading">
  <div class="sgbt-final__glow" aria-hidden="true"></div>
  <div class="sgbt-final__inner">
@@ -40,7 +44,7 @@ export function replaceHomeFinalCta(html) {
  </div>
  <p class="sgbt-final__disclaimer"><span aria-hidden="true">ⓘ</span> ${esc(config.disclaimer)}</p>
  </div>
- ${laptop}
+ ${realLaptop}
  </div>
  </section>`;
  return html.slice(0,start)+redesigned+html.slice(end+10);
