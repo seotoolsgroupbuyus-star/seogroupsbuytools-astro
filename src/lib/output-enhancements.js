@@ -4,6 +4,7 @@ import { replaceHomepageHero } from './toolcookies-hero.js';
 import { buildHowItWorksSection } from './home-how-it-works.js';
 import { buildOfficialPriceComparison } from './home-official-comparison.js';
 import { buildHomeToolFinder } from './home-tool-finder.js';
+import { buildSavingsCalculator } from './home-savings-calculator.js';
 import { loadCatalog, loadSettings, monogramDataUri, parseNumericPrice, formatDailyCost } from './catalog.js';
 import { buildProductFaqSchema, buildProductMainHtml, buildProductSidebarHtml } from './product-sections.js';
 
@@ -704,6 +705,16 @@ export function enhanceOutput(html, page, settingsInput = {}) {
       throw new Error('Task picker homepage insertion point unavailable');
     }
     html = html.slice(0,guideStart) + buildHomeToolFinder(catalog) + html.slice(guideStart);
+  }
+
+  // Approved Section 4: interactive savings estimate following the job picker.
+  // Source CMS HTML and other page content remain unchanged.
+  if (page.route === '/' && !html.includes('id="savings-calculator"')) {
+    const guideStart = html.indexOf('<section class="section section-alt" id="guide">');
+    if (guideStart < 0 || !html.includes('id="which-tool-for-which-job"')) {
+      throw new Error('Savings calculator homepage insertion point unavailable');
+    }
+    html = html.slice(0,guideStart) + buildSavingsCalculator(catalog) + html.slice(guideStart);
   }
 
   // Upgrade Product / Tool pages into 2-column buy-box layout
