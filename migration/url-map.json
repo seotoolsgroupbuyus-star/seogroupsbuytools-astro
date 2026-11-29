@@ -30,7 +30,7 @@
     "content": "content/pages/pricing.json"
   },
   {
-    "route": "/pricing/combo-plans/",
+    "route": "/combo-plans/",
     "source": "pricing/combo-plans/index.html",
     "content": "content/pages/pricing__combo-plans.json"
   },
@@ -45,27 +45,27 @@
     "content": "content/pages/spy-tools.json"
   },
   {
-    "route": "/spy-tools/dropispy/",
+    "route": "/dropispy-group-buy/",
     "source": "spy-tools/dropispy/index.html",
     "content": "content/products/spy-tools__dropispy.json"
   },
   {
-    "route": "/spy-tools/anstrex/",
+    "route": "/anstrex-group-buy/",
     "source": "spy-tools/anstrex/index.html",
     "content": "content/products/spy-tools__anstrex.json"
   },
   {
-    "route": "/spy-tools/adspy/",
+    "route": "/adspy-group-buy/",
     "source": "spy-tools/adspy/index.html",
     "content": "content/products/spy-tools__adspy.json"
   },
   {
-    "route": "/spy-tools/pipiads/",
+    "route": "/pipiads-group-buy/",
     "source": "spy-tools/pipiads/index.html",
     "content": "content/products/spy-tools__pipiads.json"
   },
   {
-    "route": "/spy-tools/poweradspy/",
+    "route": "/poweradspy-group-buy/",
     "source": "spy-tools/poweradspy/index.html",
     "content": "content/products/spy-tools__poweradspy.json"
   },
@@ -75,37 +75,37 @@
     "content": "content/pages/education-tools.json"
   },
   {
-    "route": "/guides/technical-seo-audit/",
+    "route": "/technical-seo-audit/",
     "source": "guides/technical-seo-audit/index.html",
     "content": "content/pages/guides__technical-seo-audit.json"
   },
   {
-    "route": "/guides/ecommerce-product-research/",
+    "route": "/ecommerce-product-research/",
     "source": "guides/ecommerce-product-research/index.html",
     "content": "content/pages/guides__ecommerce-product-research.json"
   },
   {
-    "route": "/guides/content-optimization/",
+    "route": "/content-optimization/",
     "source": "guides/content-optimization/index.html",
     "content": "content/pages/guides__content-optimization.json"
   },
   {
-    "route": "/guides/ppc-ad-spy-research/",
+    "route": "/ppc-ad-spy-research/",
     "source": "guides/ppc-ad-spy-research/index.html",
     "content": "content/pages/guides__ppc-ad-spy-research.json"
   },
   {
-    "route": "/guides/keyword-research/",
+    "route": "/keyword-research/",
     "source": "guides/keyword-research/index.html",
     "content": "content/pages/guides__keyword-research.json"
   },
   {
-    "route": "/guides/competitor-analysis/",
+    "route": "/competitor-analysis/",
     "source": "guides/competitor-analysis/index.html",
     "content": "content/pages/guides__competitor-analysis.json"
   },
   {
-    "route": "/guides/backlink-analysis/",
+    "route": "/backlink-analysis/",
     "source": "guides/backlink-analysis/index.html",
     "content": "content/pages/guides__backlink-analysis.json"
   },
@@ -115,47 +115,47 @@
     "content": "content/pages/ecommerce-tools.json"
   },
   {
-    "route": "/ecommerce-tools/helium-10/",
+    "route": "/helium-10-group-buy/",
     "source": "ecommerce-tools/helium-10/index.html",
     "content": "content/products/ecommerce-tools__helium-10.json"
   },
   {
-    "route": "/ecommerce-tools/jungle-scout/",
+    "route": "/jungle-scout-group-buy/",
     "source": "ecommerce-tools/jungle-scout/index.html",
     "content": "content/products/ecommerce-tools__jungle-scout.json"
   },
   {
-    "route": "/ecommerce-tools/zonguru/",
+    "route": "/zonguru-group-buy/",
     "source": "ecommerce-tools/zonguru/index.html",
     "content": "content/products/ecommerce-tools__zonguru.json"
   },
   {
-    "route": "/ecommerce-tools/merch-informer/",
+    "route": "/merch-informer-group-buy/",
     "source": "ecommerce-tools/merch-informer/index.html",
     "content": "content/products/ecommerce-tools__merch-informer.json"
   },
   {
-    "route": "/compare/free-vs-group-buy/",
+    "route": "/free-vs-group-buy/",
     "source": "compare/free-vs-group-buy/index.html",
     "content": "content/pages/compare__free-vs-group-buy.json"
   },
   {
-    "route": "/compare/semrush-vs-ahrefs/",
+    "route": "/semrush-vs-ahrefs/",
     "source": "compare/semrush-vs-ahrefs/index.html",
     "content": "content/pages/compare__semrush-vs-ahrefs.json"
   },
   {
-    "route": "/compare/group-buy-vs-alternatives/",
+    "route": "/group-buy-vs-alternatives/",
     "source": "compare/group-buy-vs-alternatives/index.html",
     "content": "content/pages/compare__group-buy-vs-alternatives.json"
   },
   {
-    "route": "/compare/group-buy-vs-individual/",
+    "route": "/group-buy-vs-individual/",
     "source": "compare/group-buy-vs-individual/index.html",
     "content": "content/pages/compare__group-buy-vs-individual.json"
   },
   {
-    "route": "/compare/seo-vs-design-group-buy/",
+    "route": "/seo-vs-design-group-buy/",
     "source": "compare/seo-vs-design-group-buy/index.html",
     "content": "content/pages/compare__seo-vs-design-group-buy.json"
   },
@@ -170,27 +170,27 @@
     "content": "content/pages/design-tools.json"
   },
   {
-    "route": "/design-tools/adobe-creative-cloud/",
+    "route": "/adobe-creative-cloud-group-buy/",
     "source": "design-tools/adobe-creative-cloud/index.html",
     "content": "content/products/design-tools__adobe-creative-cloud.json"
   },
   {
-    "route": "/design-tools/stencil/",
+    "route": "/stencil-group-buy/",
     "source": "design-tools/stencil/index.html",
     "content": "content/products/design-tools__stencil.json"
   },
   {
-    "route": "/design-tools/crello/",
+    "route": "/crello-group-buy/",
     "source": "design-tools/crello/index.html",
     "content": "content/products/design-tools__crello.json"
   },
   {
-    "route": "/design-tools/picmonkey/",
+    "route": "/picmonkey-group-buy/",
     "source": "design-tools/picmonkey/index.html",
     "content": "content/products/design-tools__picmonkey.json"
   },
   {
-    "route": "/design-tools/canva-pro/",
+    "route": "/canva-pro-group-buy/",
     "source": "design-tools/canva-pro/index.html",
     "content": "content/products/design-tools__canva-pro.json"
   },
@@ -215,27 +215,27 @@
     "content": "content/pages/social-media-tools.json"
   },
   {
-    "route": "/trust/why-seo-tools-expensive/",
+    "route": "/why-seo-tools-expensive/",
     "source": "trust/why-seo-tools-expensive/index.html",
     "content": "content/pages/trust__why-seo-tools-expensive.json"
   },
   {
-    "route": "/trust/choose-provider/",
+    "route": "/choose-provider/",
     "source": "trust/choose-provider/index.html",
     "content": "content/pages/trust__choose-provider.json"
   },
   {
-    "route": "/trust/tool-downtime/",
+    "route": "/tool-downtime/",
     "source": "trust/tool-downtime/index.html",
     "content": "content/pages/trust__tool-downtime.json"
   },
   {
-    "route": "/trust/countries/",
+    "route": "/countries/",
     "source": "trust/countries/index.html",
     "content": "content/pages/trust__countries.json"
   },
   {
-    "route": "/trust/scams-to-avoid/",
+    "route": "/scams-to-avoid/",
     "source": "trust/scams-to-avoid/index.html",
     "content": "content/pages/trust__scams-to-avoid.json"
   },
@@ -245,17 +245,17 @@
     "content": "content/pages/for-agencies.json"
   },
   {
-    "route": "/trends/price-increases/",
+    "route": "/price-increases/",
     "source": "trends/price-increases/index.html",
     "content": "content/pages/trends__price-increases.json"
   },
   {
-    "route": "/trends/hardest-tools-to-get/",
+    "route": "/hardest-tools-to-get/",
     "source": "trends/hardest-tools-to-get/index.html",
     "content": "content/pages/trends__hardest-tools-to-get.json"
   },
   {
-    "route": "/trends/whats-new-2026/",
+    "route": "/whats-new-2026/",
     "source": "trends/whats-new-2026/index.html",
     "content": "content/pages/trends__whats-new-2026.json"
   },
@@ -265,22 +265,22 @@
     "content": "content/pages/ai-writing-tools.json"
   },
   {
-    "route": "/ai-writing-tools/writecream/",
+    "route": "/writecream-group-buy/",
     "source": "ai-writing-tools/writecream/index.html",
     "content": "content/products/ai-writing-tools__writecream.json"
   },
   {
-    "route": "/ai-writing-tools/wordai/",
+    "route": "/wordai-group-buy/",
     "source": "ai-writing-tools/wordai/index.html",
     "content": "content/products/ai-writing-tools__wordai.json"
   },
   {
-    "route": "/ai-writing-tools/quillbot/",
+    "route": "/quillbot-group-buy/",
     "source": "ai-writing-tools/quillbot/index.html",
     "content": "content/products/ai-writing-tools__quillbot.json"
   },
   {
-    "route": "/ai-writing-tools/copy-ai/",
+    "route": "/copy-ai-group-buy/",
     "source": "ai-writing-tools/copy-ai/index.html",
     "content": "content/products/ai-writing-tools__copy-ai.json"
   },
@@ -290,62 +290,62 @@
     "content": "content/pages/seo-tools.json"
   },
   {
-    "route": "/seo-tools/serpstat/",
+    "route": "/serpstat-group-buy/",
     "source": "seo-tools/serpstat/index.html",
     "content": "content/products/seo-tools__serpstat.json"
   },
   {
-    "route": "/seo-tools/ahrefs/",
+    "route": "/ahrefs-group-buy/",
     "source": "seo-tools/ahrefs/index.html",
     "content": "content/products/seo-tools__ahrefs.json"
   },
   {
-    "route": "/seo-tools/kwfinder/",
+    "route": "/kwfinder-group-buy/",
     "source": "seo-tools/kwfinder/index.html",
     "content": "content/products/seo-tools__kwfinder.json"
   },
   {
-    "route": "/seo-tools/ubersuggest/",
+    "route": "/ubersuggest-group-buy/",
     "source": "seo-tools/ubersuggest/index.html",
     "content": "content/products/seo-tools__ubersuggest.json"
   },
   {
-    "route": "/seo-tools/buzzsumo/",
+    "route": "/buzzsumo-group-buy/",
     "source": "seo-tools/buzzsumo/index.html",
     "content": "content/products/seo-tools__buzzsumo.json"
   },
   {
-    "route": "/seo-tools/crazy-egg/",
+    "route": "/crazy-egg-group-buy/",
     "source": "seo-tools/crazy-egg/index.html",
     "content": "content/products/seo-tools__crazy-egg.json"
   },
   {
-    "route": "/seo-tools/spyfu/",
+    "route": "/spyfu-group-buy/",
     "source": "seo-tools/spyfu/index.html",
     "content": "content/products/seo-tools__spyfu.json"
   },
   {
-    "route": "/seo-tools/semrush/",
+    "route": "/semrush-group-buy/",
     "source": "seo-tools/semrush/index.html",
     "content": "content/products/seo-tools__semrush.json"
   },
   {
-    "route": "/seo-tools/surfer-seo/",
+    "route": "/surfer-seo-group-buy/",
     "source": "seo-tools/surfer-seo/index.html",
     "content": "content/products/seo-tools__surfer-seo.json"
   },
   {
-    "route": "/seo-tools/similarweb/",
+    "route": "/similarweb-group-buy/",
     "source": "seo-tools/similarweb/index.html",
     "content": "content/products/seo-tools__similarweb.json"
   },
   {
-    "route": "/seo-tools/majestic-seo/",
+    "route": "/majestic-seo-group-buy/",
     "source": "seo-tools/majestic-seo/index.html",
     "content": "content/products/seo-tools__majestic-seo.json"
   },
   {
-    "route": "/seo-tools/moz-pro/",
+    "route": "/moz-pro-group-buy/",
     "source": "seo-tools/moz-pro/index.html",
     "content": "content/products/seo-tools__moz-pro.json"
   },
@@ -365,47 +365,47 @@
     "content": "content/pages/tools.json"
   },
   {
-    "route": "/tools/ad-ecommerce-group-buy/",
+    "route": "/ad-ecommerce-group-buy/",
     "source": "tools/ad-ecommerce-group-buy/index.html",
     "content": "content/products/imported__ad-ecommerce-group-buy.json"
   },
   {
-    "route": "/tools/adheart-me-group-buy/",
+    "route": "/adheart-me-group-buy/",
     "source": "tools/adheart-me-group-buy/index.html",
     "content": "content/products/imported__adheart-me-group-buy.json"
   },
   {
-    "route": "/tools/adobe-stock-group-buy-accounts-shared-private/",
+    "route": "/adobe-stock-group-buy/",
     "source": "tools/adobe-stock-group-buy-accounts-shared-private/index.html",
     "content": "content/products/imported__adobe-stock-group-buy-accounts-shared-private.json"
   },
   {
-    "route": "/tools/advertsuite-group-buy/",
+    "route": "/advertsuite-group-buy/",
     "source": "tools/advertsuite-group-buy/index.html",
     "content": "content/products/imported__advertsuite-group-buy.json"
   },
   {
-    "route": "/tools/ai-content-labs-group-buy/",
+    "route": "/ai-content-labs-group-buy/",
     "source": "tools/ai-content-labs-group-buy/index.html",
     "content": "content/products/imported__ai-content-labs-group-buy.json"
   },
   {
-    "route": "/tools/aiseo-ai-group-buy/",
+    "route": "/aiseo-ai-group-buy/",
     "source": "tools/aiseo-ai-group-buy/index.html",
     "content": "content/products/imported__aiseo-ai-group-buy.json"
   },
   {
-    "route": "/tools/alexa-group-buy/",
+    "route": "/alexa-group-buy/",
     "source": "tools/alexa-group-buy/index.html",
     "content": "content/products/imported__alexa-group-buy.json"
   },
   {
-    "route": "/tools/amztrackers/",
+    "route": "/amztrackers-group-buy/",
     "source": "tools/amztrackers/index.html",
     "content": "content/products/imported__amztrackers.json"
   },
   {
-    "route": "/tools/animoto-group-buy/",
+    "route": "/animoto-group-buy/",
     "source": "tools/animoto-group-buy/index.html",
     "content": "content/products/imported__animoto-group-buy.json"
   }
