@@ -1,0 +1,117 @@
+{
+  "route": "/tools/coursera/",
+  "title": "Coursera Group Buy",
+  "description": "Review Coursera group buy access for online learning and course discovery. Confirm course eligibility, certificates and account permissions before ordering.",
+  "html": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Coursera Group Buy — Online Courses & Learning</title><meta name=\"description\" content=\"Review Coursera group buy access for online learning and course discovery. Confirm course eligibility, certificates and account permissions before ordering.\"><link rel=\"canonical\" href=\"https://seogroupsbuytools.com/coursera-group-buy/\"><meta name=\"robots\" content=\"index, follow\"><meta property=\"og:type\" content=\"product\"><meta property=\"og:title\" content=\"Coursera Group Buy — Online Courses & Learning\"><meta property=\"og:description\" content=\"Review Coursera group buy access for online learning and course discovery. Confirm course eligibility, certificates and account permissions before ordering.\"><meta property=\"og:url\" content=\"https://seogroupsbuytools.com/coursera-group-buy/\"><meta property=\"og:site_name\" content=\"SEO Group Buy Tools\"><link rel=\"stylesheet\" href=\"/assets/style.css\"></head><body><header class=\"site-header\"><div class=\"container header-inner\"><a href=\"/\" class=\"logo\"><img src=\"/assets/images/logo-header.png\" alt=\"SEO Group Buy Tools\" class=\"logo-img\" width=\"180\" height=\"40\"></a><nav class=\"main-nav\" aria-label=\"Primary\"><ul class=\"nav-menu\"><li><a href=\"/\">Home</a></li><li><a href=\"/seo-tools/\">SEO Tools</a></li><li><a href=\"/design-tools/\">Design Tools</a></li><li><a href=\"/spy-tools/\">Spy Tools</a></li><li><a href=\"/ai-writing-tools/\">AI Writing</a></li><li><a href=\"/pricing/\">Pricing</a></li><li><a href=\"https://pay.seogroupsbuytools.com\" class=\"btn btn-primary nav-cta\">Get Started</a></li></ul></nav></div></header><section class=\"page-header-section page-header-section--tool product-hero\"><div class=\"container product-hero-grid\"><div class=\"product-hero-media\"><div class=\"product-hero-image-card\"><img src=\"/assets/images/tools/coursera-local.svg\" alt=\"Coursera logo\" class=\"product-hero-image\" width=\"280\" height=\"280\"></div></div><div class=\"product-hero-details\"><nav class=\"product-hero-breadcrumb\" aria-label=\"Breadcrumb\"><a href=\"/\">Home</a><span class=\"sep\">/</span><a href=\"/tools/\">Marketing Tools</a><span class=\"sep\">/</span><span>Coursera Group Buy</span></nav><span class=\"product-hero-badge\">Premium Group Buy</span><h1>Coursera Group Buy</h1><p class=\"product-hero-tagline\">Explore Coursera learning access for structured online courses and professional skill development.</p><div class=\"product-hero-price-row\"><span class=\"product-hero-price\">$5<span>/mo</span></span></div><ul class=\"product-hero-trust\"><li>Managed Shared Access</li><li>Customer Support</li><li>Plan Details Before Checkout</li></ul><div class=\"product-hero-cta\"><a href=\"https://pay.seogroupsbuytools.com\" class=\"btn btn-success btn-lg product-buy-btn\">Buy Now</a><a href=\"/pricing/\" class=\"btn btn-outline btn-lg\">View Pricing</a></div></div></div></section><div class=\"container\"><div class=\"content-layout\"><main class=\"main-content content-article\" role=\"main\"></main></div></div><footer class=\"site-footer\"><div class=\"container\"><p>SEO Group Buy Tools</p></div></footer></body></html>",
+  "slug": "coursera",
+  "seoTitle": "Coursera Group Buy — Online Courses & Learning",
+  "seoDescription": "Review Coursera group buy access for online learning and course discovery. Confirm course eligibility, certificates and account permissions before ordering.",
+  "originalPageTitle": "Coursera Group Buy",
+  "originalSeoTitle": "Coursera Group Buy — Online Courses & Learning",
+  "originalSeoDescription": "Review Coursera group buy access for online learning and course discovery. Confirm course eligibility, certificates and account permissions before ordering.",
+  "productHero": {
+    "name": "Coursera Group Buy",
+    "description": "Explore Coursera learning access for structured online courses and professional skill development.",
+    "price": "$5",
+    "image": "/assets/images/tools/coursera-local.svg",
+    "imageAlt": "Coursera logo",
+    "buttonLabel": "Buy Now",
+    "buttonUrl": "https://pay.seogroupsbuytools.com",
+    "features": [
+      "Managed shared access",
+      "Customer support",
+      "Review plan limits before ordering"
+    ]
+  },
+  "productData": {
+    "itemName": "Coursera",
+    "offerType": "Group Buy",
+    "overview": [
+      "Coursera is an online learning platform that hosts courses, guided projects, professional certificates and degree programmes from universities and organisations. The available learning experience varies by course and enrolment type.",
+      "A shared or managed access offer should not be assumed to include every paid course, graded assignment, certificate or degree. Confirm the exact course catalogue and certificate eligibility before purchasing."
+    ],
+    "workflows": [
+      {
+        "title": "Find a relevant course",
+        "summary": "Search by subject, skill level and learning outcome, then review the syllabus and instructor information."
+      },
+      {
+        "title": "Plan a learning path",
+        "summary": "Arrange courses into a practical sequence and note prerequisites, expected study time and assessment requirements."
+      },
+      {
+        "title": "Study and take notes",
+        "summary": "Work through lessons and keep your notes in a personal document rather than relying on shared account storage."
+      },
+      {
+        "title": "Verify certificate eligibility",
+        "summary": "Check whether the current access includes graded work, completion tracking and a shareable certificate for the selected course."
+      }
+    ],
+    "fairUseLimits": "Course enrolment, graded assignments, certificates, specialisations and degree programmes have separate eligibility and payment rules. Shared access may not transfer learner identity or certificate rights.",
+    "bestFit": [
+      "Learners exploring course topics before enrolling",
+      "Users who want to review course materials where access is confirmed",
+      "People building a self-directed learning plan"
+    ],
+    "whenToSkip": [
+      "You need a certificate issued in your own name",
+      "You require a verified university credential or degree credit",
+      "You need guaranteed access to a specific paid course or graded assignment"
+    ],
+    "buyingCheck": [
+      "Confirm the exact course and enrolment type included",
+      "Ask whether graded assignments and certificates are available to your own learner account",
+      "Review academic integrity and account-sharing rules before using the service"
+    ],
+    "whyBuyHighlights": [
+      "Offers structured courses across many subject areas",
+      "Useful for planning a self-directed learning pathway",
+      "Certificates and graded work require specific eligibility"
+    ],
+    "comparisonRows": [
+      {
+        "criterion": "Learning access",
+        "direct": "Individual enrolment and learner profile",
+        "shared": "Confirm the supplied course access"
+      },
+      {
+        "criterion": "Certificates",
+        "direct": "Issued subject to course rules and identity",
+        "shared": "Not guaranteed under shared access"
+      },
+      {
+        "criterion": "Course catalogue",
+        "direct": "Varies by subscription and course",
+        "shared": "Check each course before ordering"
+      },
+      {
+        "criterion": "Best fit",
+        "direct": "Formal learning with individual account",
+        "shared": "Exploration after access verification"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What is Coursera?",
+        "answerHtml": "<p>Coursera is an online learning platform offering courses, guided projects, professional certificates and degree programmes.</p>"
+      },
+      {
+        "question": "Does Coursera Group Buy include certificates?",
+        "answerHtml": "<p>Certificate eligibility depends on the course and enrolment type. Confirm that a certificate can be issued to your own learner account.</p>"
+      },
+      {
+        "question": "Can I access every paid course?",
+        "answerHtml": "<p>No. Course access varies by enrolment, subscription and institutional agreement. Verify the specific course first.</p>"
+      },
+      {
+        "question": "Can I submit graded assignments?",
+        "answerHtml": "<p>Graded work may require an individual learner identity and paid enrolment. Check the course rules before purchasing.</p>"
+      },
+      {
+        "question": "Is shared access suitable for a professional credential?",
+        "answerHtml": "<p>Do not rely on shared access for a credential that must be issued to your own verified account.</p>"
+      }
+    ]
+  }
+}
