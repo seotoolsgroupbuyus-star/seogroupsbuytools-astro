@@ -1,4 +1,3 @@
-import { uiIcon } from './home-ui-icons.js';
 // Approved category-grid redesign. Labels editable in Pages CMS JSON,
 // counts always calculated from actual published products in the CMS catalog.
 import fs from 'node:fs';
@@ -6,7 +5,7 @@ import path from 'node:path';
 
 const esc = value => String(value ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 
-const pictogram = name => uiIcon(name,28);
+const pictogram = name => { if(!['seo','writing','advertising','design','ecommerce','keywords','backlinks','more'].includes(name)) throw new Error('Unexpected Tool Category icon '+name); return `<img class="sgbt-categories__local-icon" src="/assets/icons/home-${name}.svg" width="28" height="28" alt="" aria-hidden="true" loading="lazy" decoding="async">`; };
 
 export function buildHomeCategories(catalog) {
   const data=JSON.parse(fs.readFileSync(path.resolve(process.cwd(),'content/home-tool-categories.json'),'utf8'));
