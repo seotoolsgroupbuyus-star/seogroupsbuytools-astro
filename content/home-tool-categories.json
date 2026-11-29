@@ -1,0 +1,100 @@
+{
+  "eyebrow": "TOOL CATEGORIES",
+  "titleBefore": "Explore Our",
+  "titleAccent": "Tool Categories",
+  "subtitle": "Browse SEO, design, AI writing and marketing tools by the work you want to do.",
+  "categories": [
+    {
+      "id": "seo",
+      "name": "SEO & Ranking Tools",
+      "description": "Explore keyword research, site audit, backlink and SEO tools.",
+      "icon": "seo",
+      "kind": "category",
+      "key": "seo-tools",
+      "url": "/seo-tools/"
+    },
+    {
+      "id": "writing",
+      "name": "Content & Writing Tools",
+      "description": "Create, rephrase and improve copy with AI writing tools.",
+      "icon": "writing",
+      "kind": "category",
+      "key": "ai-writing-tools",
+      "url": "/ai-writing-tools/"
+    },
+    {
+      "id": "advertising",
+      "name": "Advertising & Ad Spy Tools",
+      "description": "Research advertising creatives and competitor campaigns.",
+      "icon": "advertising",
+      "kind": "category",
+      "key": "spy-tools",
+      "url": "/spy-tools/"
+    },
+    {
+      "id": "design",
+      "name": "Design & Creative Tools",
+      "description": "Create brand graphics and marketing visuals.",
+      "icon": "design",
+      "kind": "category",
+      "key": "design-tools",
+      "url": "/design-tools/"
+    },
+    {
+      "id": "ecommerce",
+      "name": "E-commerce Research Tools",
+      "description": "Research product opportunities and marketplace performance.",
+      "icon": "ecommerce",
+      "kind": "category",
+      "key": "ecommerce-tools",
+      "url": "/ecommerce-tools/"
+    },
+    {
+      "id": "keywords",
+      "name": "Keyword Research Tools",
+      "description": "Find keyword ideas and explore ranking opportunities.",
+      "icon": "keywords",
+      "kind": "tools",
+      "keys": [
+        "semrush-group-buy",
+        "kwfinder-group-buy",
+        "ubersuggest-group-buy",
+        "moz-pro-group-buy",
+        "serpstat-group-buy"
+      ],
+      "url": "/seo-tools/"
+    },
+    {
+      "id": "backlinks",
+      "name": "Backlink Analysis Tools",
+      "description": "Review backlinks, referring domains and link profiles.",
+      "icon": "backlinks",
+      "kind": "tools",
+      "keys": [
+        "ahrefs-group-buy",
+        "majestic-seo-group-buy",
+        "moz-pro-group-buy",
+        "semrush-group-buy"
+      ],
+      "url": "/seo-tools/"
+    },
+    {
+      "id": "more",
+      "name": "More Premium Tools",
+      "description": "See our full current group buy tool catalog.",
+      "icon": "more",
+      "kind": "all",
+      "url": "/tools/"
+    }
+  ],
+  "actions": [
+    {
+      "title": "Browse All Tools",
+      "url": "/tools/"
+    },
+    {
+      "title": "View Pricing Plans",
+      "url": "/pricing/"
+    }
+  ]
+}
