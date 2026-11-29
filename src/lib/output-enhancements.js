@@ -10,7 +10,7 @@ import { replaceWhyChooseUs } from './home-why-choose-us.js';
 import { replaceHomeCategories } from './home-tool-categories.js';
 import { buildBrowseTools } from './home-browse-tools.js';
 import { redesignHomepagePricing } from './home-pricing-redesign.js';
-import { redesignHomeGuide } from './home-guide-redesign.js';
+import { replaceHomeCompactGuide } from './home-compact-guide.js';
 import { replaceHomeFinalCta } from './home-final-cta.js';
 import { loadCatalog, loadSettings, monogramDataUri, parseNumericPrice, formatDailyCost } from './catalog.js';
 import { buildProductFaqSchema, buildProductMainHtml, buildProductSidebarHtml } from './product-sections.js';
@@ -739,11 +739,17 @@ export function enhanceOutput(html, page, settingsInput = {}) {
     html = html.slice(0,guideStart) + buildHomeAccessTrust(settings) + html.slice(guideStart);
   }
 
-  // Approved homepage guide introduction; retain the complete original article.
-  if (page.route === '/') html = redesignHomeGuide(html);
+  // Concise editorial homepage guide. Full original article remains in CMS source.
+  if (page.route === '/') html = replaceHomeCompactGuide(html);
 
   // Homepage-only final CTA, with existing WhatsApp destination retained.
   if (page.route === '/') html = replaceHomeFinalCta(html);
+
+  // Only homepage header/footer visual treatments; other routes are untouched.
+  if (page.route === '/') {
+    html = html.replace('<header class="site-header">','<header class="site-header sgbt-premium-nav">');
+    html = html.replace('<footer class="site-footer">','<footer class="site-footer sgbt-premium-footer">');
+  }
 
   // Upgrade Product / Tool pages into 2-column buy-box layout
   if (page.productHero) {
