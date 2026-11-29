@@ -36,6 +36,8 @@ jobs:
         run: npm run build
       - name: Verify approved final homepage CTA, original WhatsApp link and pricing route
         run: node scripts/verify-home-final-cta.mjs
+      - name: Verify remaining homepage hero, nav and footer without approved section changes
+        run: node scripts/verify-home-finishing.mjs
       - name: Verify approved homepage guide layout and original article preservation
         run: node scripts/verify-home-guide-redesign.mjs
       - name: Verify homepage pricing redesign with CMS plans and unchanged detail page
