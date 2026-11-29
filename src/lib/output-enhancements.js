@@ -396,7 +396,10 @@ function upgradeProductBuyBox(html, page, settings, catalog) {
 
   const original = html.slice(from, stop + 10);
   const breadcrumb = original.match(/<nav class="product-hero-breadcrumb"[\s\S]*?<\/nav>/i)?.[0] || '';
-  const h1Inner = original.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1] || esc(hero.name || page.title);
+  const sourceH1 = original.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1] || esc(hero.name || page.title);
+  // Keep the visible product H1 focused on the product. The site-brand suffix
+  // remains in SEO metadata where it belongs, not as part of the page heading.
+  const h1Inner = sourceH1.replace(/\s*[|–—-]\s*(?:SEO\s+)?Group\s+Buy\s+Tools\s*$/i, '').trim();
   const tagline = original.match(/<p class="product-hero-tagline"[^>]*>([\s\S]*?)<\/p>/i)?.[1] || esc(hero.description || '');
   const ctaHtml = original.match(/<div class="product-hero-cta">([\s\S]*?)<\/div>/i)?.[1] || '';
   const firstBtn = ctaHtml.match(/<a\b[^>]*>([\s\S]*?)<\/a>/i);
@@ -521,10 +524,9 @@ function upgradeProductBuyBox(html, page, settings, catalog) {
     if (newMain) {
       updated = updated.replace(/<main\b[^>]*>[\s\S]*?<\/main>/i, newMain);
     }
-    const newSidebar = buildProductSidebarHtml(page, settings, catalog);
-    if (newSidebar) {
-      updated = updated.replace(/<aside class="sidebar">[\s\S]*?<\/aside>/i, newSidebar);
-    }
+    // Product detail pages use the full article width. Remove the generic
+    // site sidebar so product content and related-tool cards have room to breathe.
+    updated = updated.replace(/<aside class="sidebar">[\s\S]*?<\/aside>/i, '');
   } else {
     // Fallback related category tools strip if this page doesn't already have tools-grid-section
     const related = catalog.filter(c => c.category === itemMeta?.category && c.route !== page.route).slice(0, 4);
