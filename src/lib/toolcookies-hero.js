@@ -1,4 +1,6 @@
 import { loadCatalog, loadSettings } from './catalog.js';
+import fs from 'node:fs';
+import path from 'node:path';
 
 const SOURCE = `
 <div aria-hidden="true" class="hero__bg"><span class="blob blob--1"></span><span class="blob blob--2"></span></div>
@@ -10,11 +12,16 @@ const SOURCE = `
 <div aria-hidden="true" class="float float--r2" style="--d:-4.4s"><span aria-hidden="true" class="ti" style="--x:11;--y:1"></span><span><b>Helium 10</b><small>Amazon research</small></span></div>
 <div aria-hidden="true" class="float float--r3" style="--d:-5.5s"><span aria-hidden="true" class="ti" style="--x:9;--y:10"></span><span><b>Surfer SEO</b><small>Content editor</small></span></div>
 <div class="wrap hero__in">
+<div class="sgbt-hero-premium__intro"><span>✳</span> __PREMIUM_EYEBROW__</div>
 <p class="hero__kicker">Shared Tool Access <span aria-hidden="true">·</span> Plans from $5/mo <span aria-hidden="true">·</span> 7-Day Refund Policy</p>
 <h1 class="display hero__title">__DYNAMIC_TITLE__</h1>
 <p class="hero__for">Built for <span class="rot"><span style="--i:0">freelancers</span><span style="--i:1">bloggers</span><span style="--i:2">designers</span><span style="--i:3">agencies</span><span style="--i:4">marketers</span><span style="--i:5">publishers</span></span></p>
 <p class="lead hero__lead">__DYNAMIC_DESC__</p>
 <div class="hero__cta">__DYNAMIC_CTAS__</div>
+<div class="sgbt-hero-premium__showcase" aria-label="Featured tools from the catalog">
+<div class="sgbt-hero-premium__showcase-head"><div><small>THE WORKSPACE</small><strong>__PREMIUM_WORKSPACE_TITLE__</strong></div><span class="sgbt-hero-premium__live">Browse tools</span></div>
+<div class="sgbt-hero-premium__showcase-list">__PREMIUM_FEATURED_CARDS__</div>
+</div>
 <div class="hero-finder" data-hero-finder>
   <form action="/tools/" class="search" data-hero-search method="get" role="search">
     <span aria-hidden="true" class="search-icon">⌕</span>
@@ -68,6 +75,7 @@ export function replaceHomepageHero(html) {
   if (!title || !desc || !cta) return html;
 
   const settings = loadSettings();
+  const premium = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), 'content/home-premium-hero.json'), 'utf8'));
   const catalog = loadCatalog(settings).map(item => ({
     name: item.name,
     route: item.route,
@@ -108,8 +116,15 @@ export function replaceHomepageHero(html) {
     '<h1 class="display hero__title">',
     '<h1 class="display hero__title" aria-label="' + attr(plain(title)) + '">'
   )
+    .replace('__PREMIUM_EYEBROW__', attr(premium.eyebrow))
+    .replace('__PREMIUM_WORKSPACE_TITLE__', attr(premium.workspaceTitle))
+    .replace('__PREMIUM_FEATURED_CARDS__', ['/ahrefs-group-buy/', '/semrush-group-buy/', '/canva-pro-group-buy/', '/moz-pro-group-buy/'].map(route => {
+      const tool = catalog.find(t => t.route === route);
+      if (!tool) return '';
+      return '<a class="sgbt-hero-premium__product" href="' + attr(tool.route) + '"><img src="' + attr(tool.image) + '" alt="' + attr(tool.name) + ' logo" width="41" height="41" loading="eager"><span><b>' + attr(tool.name) + '</b><small>' + attr(tool.category) + '</small></span><strong>' + attr(tool.price) + '<small>/mo</small></strong></a>';
+    }).join(''))
     .replace('__DYNAMIC_TITLE__', animatedWords(title))
-    .replace('__DYNAMIC_DESC__', desc)
+    .replace('__DYNAMIC_DESC__', attr(premium.description))
     .replace('__DYNAMIC_CTAS__', buttons);
 
   const finderDataScript =
