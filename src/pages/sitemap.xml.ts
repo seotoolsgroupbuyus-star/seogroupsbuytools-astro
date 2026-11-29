@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { getTrustPages } from '../lib/trust-pages.js';
+import { cleanRoute } from '../lib/clean-routes.js';
 
 export async function GET() {
   const root = path.resolve(process.cwd(), 'content');
@@ -14,7 +15,7 @@ export async function GET() {
       if (!entry.name.endsWith('.json') || entry.name === 'settings.json') return [];
       if (file.startsWith(path.join(root, 'posts') + path.sep)) return [];
       const data = JSON.parse(fs.readFileSync(file, 'utf8'));
-      return typeof data.route === 'string' && data.route !== '/404/' ? [data.route] : [];
+      return typeof data.route === 'string' && data.route !== '/404/' ? [cleanRoute(data.route, !!data.productHero)] : [];
     });
   }
 
@@ -23,10 +24,10 @@ export async function GET() {
     ? fs
         .readdirSync(postsDir)
         .filter((name: string) => name.endsWith('.json'))
-        .map((name: string) => '/blog/' + encodeURIComponent(name.slice(0, -5)) + '/')
+        .map((name: string) => cleanRoute('/blog/' + encodeURIComponent(name.slice(0, -5)) + '/'))
     : [];
 
-  const trustRoutes = getTrustPages(settings).map(p => p.route);
+  const trustRoutes = getTrustPages(settings).map(p => cleanRoute(p.route));
 
   const allRoutes = [...new Set([...collectRoutes(root), ...postRoutes, ...trustRoutes])].sort((a, b) => {
     if (a === '/') return -1;
