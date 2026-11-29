@@ -432,5 +432,26 @@
     }
   }
 
+
+  // Five-card trust section: staggered entrance with progressive enhancement.
+  // Without JS, or with reduced motion, content remains fully visible.
+  const trustSection = document.getElementById('access-security-and-refunds');
+  if (trustSection && 'IntersectionObserver' in window &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const trustParts = trustSection.querySelectorAll(
+      '.sgbt-trust__heading, .sgbt-trust__card, .sgbt-trust__bar, .sgbt-trust__actions'
+    );
+    const trustObserver = new IntersectionObserver(function (entries, activeObserver) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('sgbt-trust--visible');
+          activeObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.06, rootMargin: '0px 0px 60px 0px' });
+    trustParts.forEach(function (part) { trustObserver.observe(part); });
+    trustSection.classList.add('sgbt-trust--motion');
+  }
+
 })();
 
