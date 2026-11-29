@@ -34,6 +34,8 @@ jobs:
         run: node scripts/verify-build-output.mjs apply
       - name: Build static website including temporary blog
         run: npm run build
+      - name: Verify approved SEO job picker content and product links
+        run: node scripts/verify-home-tool-finder.mjs
       - name: Verify official monthly prices and CMS group buy prices in homepage comparison
         run: node scripts/verify-home-price-comparison.mjs
       - name: Verify approved homepage How It Works layout and CTAs
