@@ -9,6 +9,7 @@ import { buildHomeAccessTrust } from './home-access-trust.js';
 import { replaceWhyChooseUs } from './home-why-choose-us.js';
 import { replaceHomeCategories } from './home-tool-categories.js';
 import { buildBrowseTools } from './home-browse-tools.js';
+import { redesignHomepagePricing } from './home-pricing-redesign.js';
 import { loadCatalog, loadSettings, monogramDataUri, parseNumericPrice, formatDailyCost } from './catalog.js';
 import { buildProductFaqSchema, buildProductMainHtml, buildProductSidebarHtml } from './product-sections.js';
 
@@ -686,6 +687,9 @@ export function enhanceOutput(html, page, settingsInput = {}) {
       }
     }
   }
+
+  // Homepage-only approved premium pricing visual; preserve /pricing/ page markup.
+  if (page.route === '/') html = redesignHomepagePricing(html,settings);
 
   // Approved homepage-only visual guide, after pricing and before the long guide.
   // Strictly additive: do not edit the imported homepage CMS HTML.
