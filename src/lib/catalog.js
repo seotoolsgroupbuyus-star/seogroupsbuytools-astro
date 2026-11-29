@@ -158,8 +158,6 @@ export function loadCatalog(settingsInput) {
 
   return items;
 }
- + Math.max(5, amount).toString();
-}
 
 export function formatDailyCost(numPrice) {
   if (!Number.isFinite(numPrice) || numPrice <= 0) return '$0.17/day';
