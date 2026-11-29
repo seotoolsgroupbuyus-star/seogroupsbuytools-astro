@@ -475,5 +475,25 @@
     whySection.classList.add('sgbt-why-new--motion');
   }
 
+
+  // Approved category grid: accessible scroll entrance, no hidden content without JS.
+  const homeCategories = document.getElementById('home-tool-categories');
+  if (homeCategories && 'IntersectionObserver' in window &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const parts = homeCategories.querySelectorAll(
+      '.sgbt-categories__heading, .sgbt-categories__card, .sgbt-categories__actions'
+    );
+    const observer = new IntersectionObserver(function (entries, active) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('sgbt-categories--visible');
+          active.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.05, rootMargin: '0px 0px 60px 0px' });
+    parts.forEach(function (part) { observer.observe(part); });
+    homeCategories.classList.add('sgbt-categories--motion');
+  }
+
 })();
 
