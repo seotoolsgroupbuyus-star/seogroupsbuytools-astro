@@ -3946,3 +3946,44 @@ html.js-reveal .reveal.visible {
 @media(prefers-reduced-motion:reduce){
   .sgbt-premium-footer .footer-brand a.sgbt-footer-whatsapp{transition:none!important}
 }
+
+/* Professional UI icon pass: consistent stroke and restrained icon scale.
+ * Deliberately excludes product/tool logo images. */
+.sgbt-why-new__visual,
+.sgbt-trust__visual{
+  position:relative;
+  background:linear-gradient(160deg,#f3f8ff,#effef9 85%)!important;
+  color:#0969d8;
+}
+.sgbt-why-new__visual{height:152px!important}
+.sgbt-trust__visual{height:126px!important}
+.sgbt-why-new__visual .sgbt-ui-icon,
+.sgbt-trust__visual .sgbt-ui-icon{
+  width:64px!important;height:64px!important;
+  stroke-width:1.8!important;
+  filter:none!important;
+  transform:none;
+}
+.sgbt-why-new__card:hover .sgbt-why-new__visual .sgbt-ui-icon{transform:translateY(-3px)}
+.sgbt-trust__card:hover .sgbt-trust__visual .sgbt-ui-icon{transform:translateY(-3px)}
+.sgbt-categories__icon{
+  width:72px!important;height:72px!important;
+  border-radius:18px!important;
+  background:#eef5ff!important;
+}
+.sgbt-categories__icon .sgbt-ui-icon{width:34px!important;height:34px!important;stroke-width:1.8!important;filter:none!important}
+.sgbt-categories__card:hover .sgbt-categories__icon .sgbt-ui-icon{transform:translateY(-2px)!important}
+.sgbt-hiw__icon{width:98px!important;height:98px!important;border-radius:22px!important;padding:22px!important;background:#f3f8ff!important;box-shadow:none!important}
+.sgbt-hiw__icon .sgbt-ui-icon{display:block;width:53px!important;height:53px!important;color:#0c65e9;stroke-width:1.8!important}
+.sgbt-pricing__icon{width:66px!important;height:66px!important;flex-basis:66px!important;border-radius:18px!important;background:#eaf4ff!important}
+.sgbt-pricing__icon .sgbt-ui-icon{width:34px!important;height:34px!important;stroke-width:1.8!important}
+.sgbt-pricing__card--pro .sgbt-pricing__icon{background:#135eea!important;color:#fff}
+.sgbt-pricing__card--agency .sgbt-pricing__icon{background:#f1efff!important;color:#5844bc}
+.sgbt-picker__task-icon .sgbt-ui-icon{width:24px!important;height:24px!important;stroke-width:1.8!important}
+.sgbt-trust__fact-icon .sgbt-ui-icon{width:21px!important;height:21px!important;stroke-width:1.8!important}
+.sgbt-browse__tab .sgbt-ui-icon{width:18px!important;height:18px!important;stroke-width:1.9!important;flex-shrink:0}
+.sgbt-ui-icon{vertical-align:middle;overflow:visible}
+@media(prefers-reduced-motion:reduce){
+ .sgbt-why-new__visual .sgbt-ui-icon,.sgbt-trust__visual .sgbt-ui-icon,
+ .sgbt-categories__icon .sgbt-ui-icon{transition:none!important;transform:none!important}
+}
