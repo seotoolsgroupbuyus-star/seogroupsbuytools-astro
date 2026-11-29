@@ -43,31 +43,7 @@
     });
   });
 
-  // Scroll reveal — cards only (never hide whole sections)
-  const revealElements = document.querySelectorAll(
-    '.cat-card, .tool-card, .feature-card, .pricing-card'
-  );
-
-  if ('IntersectionObserver' in window && revealElements.length) {
-    document.documentElement.classList.add('js-reveal');
-
-    revealElements.forEach(function (el) {
-      el.classList.add('reveal');
-    });
-
-    const observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.08, rootMargin: '0px 0px 0px 0px' });
-
-    revealElements.forEach(function (el) {
-      observer.observe(el);
-    });
-  }
+  // Cards remain visible immediately; do not gate page content on scroll observers.
 
   // Category filter on homepage tools grid
   const catButtons = document.querySelectorAll('.hero-cat-filter button');
