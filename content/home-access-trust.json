@@ -1,0 +1,69 @@
+{
+  "eyebrow": "ACCESS & SUPPORT",
+  "title": "Security, Access & Refund Transparency",
+  "subtitle": "Know how shared tool access works, what limits apply and where to get help before you order.",
+  "cards": [
+    {
+      "id": "privacy",
+      "title": "Shared Account Privacy",
+      "description": "Avoid uploading sensitive client data or confidential information to shared tool accounts.",
+      "icon": "shield",
+      "url": "/privacy-policy/",
+      "linkText": "Privacy details"
+    },
+    {
+      "id": "access",
+      "title": "Access Setup",
+      "description": "Access methods depend on the tool and plan. Some tools use a browser extension, remote desktop or team invitation.",
+      "icon": "bolt",
+      "url": "/how-it-works/",
+      "linkText": "How access works"
+    },
+    {
+      "id": "devices",
+      "title": "Device & Usage Limits",
+      "description": "Device compatibility, concurrent sessions and tool credits vary. Review limits before subscribing.",
+      "icon": "devices",
+      "url": "/usage-limits/",
+      "linkText": "Review usage limits"
+    },
+    {
+      "id": "refund",
+      "title": "Refund Terms",
+      "description": "New-subscription refund requests have conditions and time limits. Read the full policy before checkout.",
+      "icon": "refund",
+      "url": "/refund-policy/",
+      "linkText": "Read refund policy"
+    },
+    {
+      "id": "help",
+      "title": "Need Help?",
+      "description": "Contact our support team for tool access, setup or account questions.",
+      "icon": "headset",
+      "url": "/contact/",
+      "linkText": "Contact support"
+    }
+  ],
+  "bar": [
+    {
+      "label": "Access methods",
+      "detail": "Tool-specific setup",
+      "icon": "key"
+    },
+    {
+      "label": "Usage limits",
+      "detail": "Review before ordering",
+      "icon": "sliders"
+    },
+    {
+      "label": "Refunds",
+      "detail": "Policy conditions apply",
+      "icon": "refresh"
+    },
+    {
+      "label": "Support",
+      "detail": "Contact options available",
+      "icon": "chat"
+    }
+  ]
+}
