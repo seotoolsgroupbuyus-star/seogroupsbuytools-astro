@@ -3892,3 +3892,57 @@ html.js-reveal .reveal.visible {
 .sgbt-premium-footer .footer-brand a.btn:has(.sgbt-whatsapp-icon){display:inline-flex;align-items:center;justify-content:center;gap:9px;color:#fff!important;font-weight:700;background:linear-gradient(110deg,#0b75f0,#03a9db);border-radius:13px;padding:11px 17px;text-decoration:none}
 .sgbt-premium-footer .footer-brand .sgbt-whatsapp-icon{display:inline-block;width:20px;height:20px;flex:0 0 20px;fill:currentColor}
 @media(max-width:560px){.sgbt-final__whatsapp .sgbt-whatsapp-icon{width:23px;height:23px;flex-basis:23px}}
+
+/* Footer WhatsApp: distinct compact button, never a stretched logo/pill. */
+.sgbt-premium-footer .footer-brand a.sgbt-footer-whatsapp,
+.sgbt-premium-footer .footer-brand a.btn.sgbt-footer-whatsapp{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:10px!important;
+  width:fit-content!important;
+  max-width:100%!important;
+  min-width:213px;
+  min-height:48px!important;
+  height:auto!important;
+  padding:11px 18px!important;
+  margin-top:0!important;
+  border:1px solid rgba(255,255,255,.2)!important;
+  border-radius:12px!important;
+  background:#11a95e!important;
+  background-image:none!important;
+  color:#fff!important;
+  box-shadow:0 5px 14px rgba(0,0,0,.18)!important;
+  text-decoration:none!important;
+  font-size:14px!important;
+  line-height:1.3!important;
+  letter-spacing:0!important;
+  font-weight:700!important;
+  text-align:center!important;
+  white-space:nowrap;
+  vertical-align:middle;
+  transform:none;
+  transition:background-color .2s ease,box-shadow .2s ease,transform .2s ease!important;
+}
+.sgbt-premium-footer .footer-brand a.sgbt-footer-whatsapp:hover{
+  background:#078b4a!important;color:#fff!important;
+  transform:translateY(-2px);
+  box-shadow:0 7px 16px rgba(0,0,0,.2)!important;
+}
+.sgbt-premium-footer .footer-brand a.sgbt-footer-whatsapp .sgbt-whatsapp-icon{
+  display:block!important;
+  width:20px!important;height:20px!important;min-width:20px!important;
+  flex:0 0 20px!important;
+  color:#fff!important;fill:currentColor!important;
+  margin:0!important;padding:0!important;
+}
+.sgbt-premium-footer .footer-brand a.sgbt-footer-whatsapp .sgbt-whatsapp-icon path{fill:currentColor!important}
+@media(max-width:360px){
+  .sgbt-premium-footer .footer-brand a.sgbt-footer-whatsapp{
+    min-width:0!important;width:100%!important;
+    white-space:normal;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .sgbt-premium-footer .footer-brand a.sgbt-footer-whatsapp{transition:none!important}
+}
