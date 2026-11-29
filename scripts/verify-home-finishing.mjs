@@ -32,4 +32,16 @@ assert.ok(home.includes('class="sgbt-final" id="get-started"'),'Approved final C
 assert.ok(original.html.includes('<section class="section section-alt" id="guide">'),'CMS long content source altered');
 const css=fs.readFileSync('dist/assets/tc-hero.css','utf8');
 assert.ok(css.includes('.sgbt-hero-premium__showcase'),'Premium hero styling missing');
+
+const heroSource=fs.readFileSync('src/lib/toolcookies-hero.js','utf8');
+assert.ok(!heroSource.includes('class="float float--l1"')&&!heroSource.includes('class="float float--r1"'),'Heading-obscuring float cards still in hero source');
+assert.ok(!home.includes('class="float float--l1"')&&!home.includes('class="float float--r1"'),'Overlapping float cards still render');
+assert.ok(home.includes('href="/assets/home-motion.css"')&&home.includes('src="/assets/home-motion.js"'),'Homepage animation assets missing');
+const motionStyles=fs.readFileSync('dist/assets/home-motion.css','utf8');
+const motionJS=fs.readFileSync('dist/assets/home-motion.js','utf8');
+assert.ok(motionStyles.includes('.sgbt-hero-premium__showcase')&&motionStyles.includes('.sgbt-pricing__card:hover'),'Premium workspace and pricing motion CSS missing');
+assert.ok(motionJS.includes('IntersectionObserver')&&motionJS.includes('Element.prototype.animate'),'Staggered native animation system missing');
+assert.ok(motionJS.includes('prefers-reduced-motion')&&motionStyles.includes('prefers-reduced-motion'),'Reduced motion preference ignored');
+assert.ok(!motionJS.includes('gsap')&&!motionJS.includes('jquery'),'Animation must remain dependency-free');
+
 console.log('Remaining homepage hero/navigation/footer verified, all approved sections still present.');
