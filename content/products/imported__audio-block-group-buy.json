@@ -13,8 +13,8 @@
     "name": "AudioBlocks Group Buy",
     "description": "Review AudioBlocks access for royalty-free music, sound effects and audio assets for video and creative projects.",
     "price": "$5",
-    "image": "",
-    "imageAlt": "AudioBlocks logo",
+    "image": "/assets/images/tools/audioblocks-local.svg",
+    "imageAlt": "AudioBlocks brand mark",
     "buttonLabel": "Buy Now",
     "buttonUrl": "https://pay.seogroupsbuytools.com",
     "features": [
