@@ -34,6 +34,8 @@ jobs:
         run: node scripts/verify-build-output.mjs apply
       - name: Build static website including temporary blog
         run: npm run build
+      - name: Verify approved brand logo and favicon on generated pages
+        run: node scripts/verify-brand-logo.mjs
       - name: Verify clean canonical URLs, sitemap, and migrated internal links
         run: node scripts/verify-clean-routes.mjs
       - name: Verify permanent redirects and Pages 404 handling
