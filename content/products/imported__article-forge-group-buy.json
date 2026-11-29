@@ -13,8 +13,8 @@
     "name": "Article Forge Group Buy",
     "description": "Explore Article Forge shared access for automated article drafts, topic development and content-production support.",
     "price": "$5",
-    "image": "",
-    "imageAlt": "Article Forge logo",
+    "image": "/assets/images/tools/article-forge-local.svg",
+    "imageAlt": "Article Forge brand mark",
     "buttonLabel": "Buy Now",
     "buttonUrl": "https://pay.seogroupsbuytools.com",
     "features": [
