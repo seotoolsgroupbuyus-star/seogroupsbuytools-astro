@@ -33,7 +33,7 @@ const shapes = {
   check:'<path d="m20 6-11 11-5-5"/>',
   info:'<circle cx="12" cy="12" r="10"/><path d="M12 11v6m0-10h.01"/>'
 };
-const aliases={price:'tag',access:'access',support:'support',seo:'search',writing:'file',advertising:'megaphone',design:'palette',ecommerce:'shopping',keywords:'search',backlinks:'link',basic:'wallet',pro:'rocket',agency:'users'};
+const aliases={price:'tag',access:'access',support:'support',seo:'search',writing:'file',write:'file',headset:'support',advertising:'megaphone',design:'palette',ecommerce:'shopping',keywords:'search',backlinks:'link',basic:'wallet',pro:'rocket',agency:'users'};
 export const iconBody=(name)=>{
   const key=aliases[name]||name;
   if(!shapes[key])throw new Error('Unknown non-product UI icon '+name);
