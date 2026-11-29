@@ -34,6 +34,8 @@ jobs:
         run: node scripts/verify-build-output.mjs apply
       - name: Build static website including temporary blog
         run: npm run build
+      - name: Verify approved access and refund transparency section
+        run: node scripts/verify-home-access-trust.mjs
       - name: Verify interactive savings calculator, CMS prices and controls
         run: node scripts/verify-home-savings-calculator.mjs
       - name: Verify approved SEO job picker content and product links
