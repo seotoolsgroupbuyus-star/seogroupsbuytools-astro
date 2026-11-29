@@ -241,9 +241,9 @@
         "originalUrl": "terms/"
       }
     ],
-    "headerLogo": "/assets/images/logo-header.png",
+    "headerLogo": "/assets/images/seo-group-buy-tools-logo.svg",
     "originalHeaderLogo": "/assets/images/logo-header.png",
-    "footerLogo": "/assets/images/logo-header.png",
+    "footerLogo": "/assets/images/seo-group-buy-tools-logo.svg",
     "originalFooterLogo": "/assets/images/logo-header.png",
     "footerText": "Affordable access to 50+ premium SEO, design, and marketing tools. Save 80-96% on individual subscriptions.",
     "originalFooterText": "Affordable access to 50+ premium SEO, design, and marketing tools. Save 80-96% on individual subscriptions."
@@ -335,13 +335,38 @@
     }
   ],
   "trustPages": [
-    { "label": "How It Works", "route": "/how-it-works/" },
-    { "label": "Usage Limits", "route": "/usage-limits/" },
-    { "label": "Refund Policy", "route": "/refund-policy/" },
-    { "label": "About Us", "route": "/about/" },
-    { "label": "Contact", "route": "/contact/" },
-    { "label": "Privacy Policy", "route": "/privacy-policy/" },
-    { "label": "Terms", "route": "/terms/" },
-    { "label": "DMCA", "route": "/dmca/" }
-  ]
+    {
+      "label": "How It Works",
+      "route": "/how-it-works/"
+    },
+    {
+      "label": "Usage Limits",
+      "route": "/usage-limits/"
+    },
+    {
+      "label": "Refund Policy",
+      "route": "/refund-policy/"
+    },
+    {
+      "label": "About Us",
+      "route": "/about/"
+    },
+    {
+      "label": "Contact",
+      "route": "/contact/"
+    },
+    {
+      "label": "Privacy Policy",
+      "route": "/privacy-policy/"
+    },
+    {
+      "label": "Terms",
+      "route": "/terms/"
+    },
+    {
+      "label": "DMCA",
+      "route": "/dmca/"
+    }
+  ],
+  "faviconUrl": "/assets/images/seo-group-buy-tools-mark.svg"
 }
