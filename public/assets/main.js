@@ -518,5 +518,26 @@
     browseSection.classList.add('sgbt-browse--motion');
   }
 
+
+  // Approved homepage pricing section motion. Cards remain visible if JavaScript
+  // is disabled or when the customer prefers reduced motion.
+  const pricingSection = document.querySelector('.sgbt-pricing');
+  if (pricingSection && 'IntersectionObserver' in window &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const pricingParts = pricingSection.querySelectorAll(
+      '.sgbt-pricing__heading, .sgbt-pricing__card, .sgbt-pricing__actions'
+    );
+    const pricingObserver = new IntersectionObserver(function (entries, active) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('sgbt-pricing--visible');
+          active.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.05, rootMargin: '0px 0px 60px 0px' });
+    pricingParts.forEach(function (part) { pricingObserver.observe(part); });
+    pricingSection.classList.add('sgbt-pricing--motion');
+  }
+
 })();
 
