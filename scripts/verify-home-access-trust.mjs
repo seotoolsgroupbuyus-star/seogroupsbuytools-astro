@@ -23,7 +23,7 @@ for(const fact of data.bar){
 for(const prohibited of [/10,000\+/,/4\.9\/5/,/99\.9%/,/24-hour refund/i,/100% uptime/i,/risk-free/i,/guaranteed refund/i,/24\/7 support/i]){
  assert.ok(!prohibited.test(sec),'Unsubstantiated marketing claim found: '+prohibited);
 }
-assert.ok(sec.includes('refund policy') && sec.includes('usage limits'),'Policy and access caveats missing');
+assert.ok(sec.includes('href="/refund-policy/"') && sec.includes('href="/usage-limits/"'),'Policy and access caveats missing');
 assert.ok(sec.includes('href="/tools/"') && sec.includes('href="/pricing/"'),'Main CTAs missing');
 const css=fs.readFileSync('dist/assets/style.css','utf8');
 const js=fs.readFileSync('dist/assets/main.js','utf8');
