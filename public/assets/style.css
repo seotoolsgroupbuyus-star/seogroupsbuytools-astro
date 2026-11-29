@@ -86,19 +86,14 @@ a:hover { color: var(--primary-dark); }
   padding: 0 24px;
 }
 
-/* Scroll reveal — content visible by default; animate only with JS */
-.reveal {
-  opacity: 1;
-  transform: none;
-}
-html.js-reveal .reveal {
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.5s ease, transform 0.5s ease;
-}
+/* Content visibility: never hide cards while waiting for scroll observers. */
+.reveal,
+html.js-reveal .reveal,
 html.js-reveal .reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+  transition: none !important;
 }
 
 /* ============= HEADER ============= */
