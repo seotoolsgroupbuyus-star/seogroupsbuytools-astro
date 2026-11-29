@@ -13,8 +13,8 @@
     "name": "BuzzStream Group Buy",
     "description": "Organise link-building outreach, prospect research and campaign follow-ups with BuzzStream shared access.",
     "price": "$5",
-    "image": "",
-    "imageAlt": "BuzzStream logo",
+    "image": "/assets/images/tools/buzzstream-local.svg",
+    "imageAlt": "BuzzStream brand mark",
     "buttonLabel": "Buy Now",
     "buttonUrl": "https://pay.seogroupsbuytools.com",
     "features": [
