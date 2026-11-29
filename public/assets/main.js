@@ -453,5 +453,27 @@
     trustSection.classList.add('sgbt-trust--motion');
   }
 
+
+  // Why Choose Us: reveal newly styled cards as they enter the viewport.
+  // With scripting disabled or reduced-motion enabled, cards remain visible.
+  const whySection = document.getElementById('sgbt-why');
+  if (whySection && whySection.classList.contains('sgbt-why-new') &&
+      'IntersectionObserver' in window &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const whyParts = whySection.querySelectorAll(
+      '.sgbt-why-new__heading, .sgbt-why-new__card, .sgbt-why-new__actions'
+    );
+    const whyObserver = new IntersectionObserver(function (entries, observer) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('sgbt-why-new--visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.06, rootMargin: '0px 0px 60px 0px' });
+    whyParts.forEach(function (part) { whyObserver.observe(part); });
+    whySection.classList.add('sgbt-why-new--motion');
+  }
+
 })();
 
