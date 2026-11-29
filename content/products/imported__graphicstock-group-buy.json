@@ -1,0 +1,97 @@
+{
+  "route": "/design-tools/graphicstock/",
+  "title": "GraphicStock Group Buy",
+  "description": "Explore GraphicStock group buy for stock graphics and design assets. Confirm current Storyblocks availability, asset formats and licensing before ordering.",
+  "html": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>GraphicStock Group Buy — Stock Graphics & Design Assets</title><meta name=\"description\" content=\"Explore GraphicStock group buy for stock graphics and design assets. Confirm current Storyblocks availability, asset formats and licensing before ordering.\"><link rel=\"canonical\" href=\"https://seogroupsbuytools.com/graphicstock-group-buy/\"><meta name=\"robots\" content=\"index, follow\"><link rel=\"stylesheet\" href=\"/assets/style.css\"></head><body><header class=\"site-header\"><div class=\"container header-inner\"><a href=\"/\" class=\"logo\"><img src=\"/assets/images/logo-header.png\" alt=\"SEO Group Buy Tools\" class=\"logo-img\" width=\"180\" height=\"40\"></a><nav class=\"main-nav\" aria-label=\"Primary\"><ul class=\"nav-menu\"><li><a href=\"/\">Home</a></li><li><a href=\"/design-tools/\">Design Tools</a></li><li><a href=\"/pricing/\">Pricing</a></li><li><a href=\"https://pay.seogroupsbuytools.com\">Get Started</a></li></ul></nav></div></header><section class=\"page-header-section page-header-section--tool product-hero\"><div class=\"container product-hero-grid\"><div class=\"product-hero-media\"><div class=\"product-hero-image-card\"><img src=\"/assets/images/tools/graphicstock-group-buy-affordable-stock-logo.png\" alt=\"GraphicStock logo\" class=\"product-hero-image\"></div></div><div class=\"product-hero-details\"><nav class=\"product-hero-breadcrumb\" aria-label=\"Breadcrumb\"><a href=\"/\">Home</a><span class=\"sep\">/</span><a href=\"/design-tools/\">Design Tools</a><span class=\"sep\">/</span><span>GraphicStock Group Buy</span></nav><h1>GraphicStock Group Buy</h1><p class=\"product-hero-tagline\">Explore GraphicStock stock graphics and design resources through the current Storyblocks library, subject to plan availability.</p><div class=\"product-hero-price-row\"><span class=\"product-hero-price\">$5<span>/mo</span></span></div><div class=\"product-hero-cta\"><a href=\"https://pay.seogroupsbuytools.com\" class=\"btn btn-success btn-lg product-buy-btn\">Buy Now</a><a href=\"/pricing/\" class=\"btn btn-outline btn-lg\">View Pricing</a></div></div></div></section><div class=\"container\"><div class=\"content-layout\"><main class=\"main-content content-article\" role=\"main\"></main></div></div><footer class=\"site-footer\"><div class=\"container\"><p>SEO Group Buy Tools</p></div></footer></body></html>",
+  "slug": "graphicstock",
+  "seoTitle": "GraphicStock Group Buy — Stock Graphics & Design Assets",
+  "seoDescription": "Explore GraphicStock group buy for stock graphics and design assets. Confirm current Storyblocks availability, asset formats and licensing before ordering.",
+  "originalPageTitle": "GraphicStock Group Buy",
+  "originalSeoTitle": "GraphicStock Group Buy — Stock Graphics & Design Assets",
+  "originalSeoDescription": "Explore GraphicStock group buy for stock graphics and design assets. Confirm current Storyblocks availability, asset formats and licensing before ordering.",
+  "productHero": {
+    "name": "GraphicStock Group Buy",
+    "description": "Explore GraphicStock stock graphics and design resources through the current Storyblocks library, subject to plan availability.",
+    "price": "$5",
+    "image": "/assets/images/tools/graphicstock-group-buy-affordable-stock-logo.png",
+    "imageAlt": "GraphicStock logo",
+    "buttonLabel": "Buy Now",
+    "buttonUrl": "https://pay.seogroupsbuytools.com"
+  },
+  "productData": {
+    "itemName": "GraphicStock",
+    "offerType": "Group Buy",
+    "overview": [
+      "GraphicStock was a stock-graphics library brand that later became part of the Storyblocks family of creative resources. The current service and catalogue may be presented under Storyblocks, so customers should confirm the actual product and library supplied by this listing.",
+      "Stock assets are governed by licence terms. A shared login does not automatically provide each member with an individual commercial licence, and legacy GraphicStock listings may not map directly to every current Storyblocks plan."
+    ],
+    "workflows": [
+      {
+        "title": "Confirm the current library",
+        "summary": "Ask whether this offer provides legacy GraphicStock content or access through the current Storyblocks service."
+      },
+      {
+        "title": "Search design assets",
+        "summary": "Find graphics that fit the project and record the original asset title and format."
+      },
+      {
+        "title": "Check compatibility",
+        "summary": "Verify that the downloaded format works with your design software and output requirements."
+      },
+      {
+        "title": "Review licensing",
+        "summary": "Confirm that the licence covers your intended use, client work and distribution."
+      }
+    ],
+    "fairUseLimits": "GraphicStock was unified into the Storyblocks brand. Current catalogue access, downloads and licence coverage depend on the active Storyblocks product and subscription.",
+    "bestFit": [
+      "Designers researching stock graphics",
+      "Creators who can verify the current catalogue and licence"
+    ],
+    "whenToSkip": [
+      "You need guaranteed access to the old GraphicStock catalogue",
+      "You need individual commercial rights without confirmation"
+    ],
+    "buyingCheck": [
+      "Confirm whether access is through Storyblocks or a legacy catalogue",
+      "Check asset formats and download allowances",
+      "Read current licence terms before commercial use"
+    ],
+    "whyBuyHighlights": [
+      "Legacy stock-graphics brand now associated with Storyblocks",
+      "Current access should be verified before purchase",
+      "Licensing and redistribution terms remain important"
+    ],
+    "comparisonRows": [
+      {
+        "criterion": "Brand status",
+        "direct": "GraphicStock unified under Storyblocks",
+        "shared": "Verify current product destination"
+      },
+      {
+        "criterion": "Asset library",
+        "direct": "Catalogue depends on current service",
+        "shared": "Confirm graphics coverage"
+      },
+      {
+        "criterion": "Licensing",
+        "direct": "Storyblocks licence terms apply where supplied",
+        "shared": "Check coverage for intended project"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What was GraphicStock?",
+        "answerHtml": "<p>GraphicStock was a stock-graphics library brand that became part of the Storyblocks family.</p>"
+      },
+      {
+        "question": "Is GraphicStock still a separate service?",
+        "answerHtml": "<p>Storyblocks unified GraphicStock with its other stock-media brands. Confirm the current access supplied by the offer.</p>"
+      },
+      {
+        "question": "Can I use assets commercially?",
+        "answerHtml": "<p>Commercial use depends on the current Storyblocks licence and subscription.</p>"
+      }
+    ]
+  }
+}
