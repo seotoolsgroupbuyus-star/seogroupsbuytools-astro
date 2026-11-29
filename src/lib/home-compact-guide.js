@@ -10,7 +10,8 @@ export function replaceHomeCompactGuide(html) {
  const end=html.indexOf(endMarker,from);
  if(from<0||end<from)throw Error('Original long-form homepage guide boundaries missing');
  const original=html.slice(from,end+endMarker.length);
- for(const required of ['id="what-is-seo-group-buy-tools"','id="how-do-group-buy-seo-tools-differ-from-individual-subscripti"','class="content-section references-section"']) {
+ // Validate stable article anchors only: the references block can be sanitized before this stage.
+ for(const required of ['id="what-is-seo-group-buy-tools"','id="how-do-group-buy-seo-tools-differ-from-individual-subscripti"']) {
    if(!original.includes(required))throw Error('Original guide content marker missing: '+required);
  }
  const faqs=config.questions.map((q,i)=>`<details class="sgbt-editorial__question"${i===0?' open':''}><summary>${esc(q.question)}<span aria-hidden="true">+</span></summary><p>${esc(q.answer)}</p></details>`).join('');
