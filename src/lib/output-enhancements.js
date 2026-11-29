@@ -11,6 +11,7 @@ import { replaceHomeCategories } from './home-tool-categories.js';
 import { buildBrowseTools } from './home-browse-tools.js';
 import { redesignHomepagePricing } from './home-pricing-redesign.js';
 import { redesignHomeGuide } from './home-guide-redesign.js';
+import { replaceHomeFinalCta } from './home-final-cta.js';
 import { loadCatalog, loadSettings, monogramDataUri, parseNumericPrice, formatDailyCost } from './catalog.js';
 import { buildProductFaqSchema, buildProductMainHtml, buildProductSidebarHtml } from './product-sections.js';
 
@@ -740,6 +741,9 @@ export function enhanceOutput(html, page, settingsInput = {}) {
 
   // Approved homepage guide introduction; retain the complete original article.
   if (page.route === '/') html = redesignHomeGuide(html);
+
+  // Homepage-only final CTA, with existing WhatsApp destination retained.
+  if (page.route === '/') html = replaceHomeFinalCta(html);
 
   // Upgrade Product / Tool pages into 2-column buy-box layout
   if (page.productHero) {
