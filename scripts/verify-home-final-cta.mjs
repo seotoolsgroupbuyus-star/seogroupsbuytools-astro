@@ -13,6 +13,10 @@ assert.equal((homepage.match(/class="sgbt-final" id="get-started"/g)||[]).length
 assert.ok(cta.includes(config.title)&&cta.includes(config.description),'Approved CMS CTA copy missing');
 assert.ok(cta.includes(originalWa.replace(/&/g,'&amp;'))||cta.includes(originalWa),'Original WhatsApp URL changed');
 assert.ok(cta.includes('href="/pricing/"'),'Existing pricing route missing');
+assert.ok(cta.includes('class="sgbt-whatsapp-icon"') && cta.includes('viewBox="0 0 24 24"'),'Final CTA real WhatsApp SVG missing');
+const footer=homepage.match(/<footer class="site-footer sgbt-premium-footer">[\s\S]*?<\/footer>/)?.[0];
+assert.ok(footer?.includes('class="sgbt-whatsapp-icon"') && footer.includes('Chat on WhatsApp'),'Footer WhatsApp SVG missing');
+assert.ok(!footer.includes('💬 Chat on WhatsApp'),'Footer emoji still rendered');
 for(const label of config.highlights)assert.ok(cta.includes(label),'Highlight missing: '+label);
 assert.ok(!cta.includes('10,000+')&&!cta.includes('24/7 support')&&!cta.includes('money-back guarantee'),'Old unsupported promotional claims leaked');
 assert.ok(homepage.includes('class="site-footer"'),'Original footer missing');
