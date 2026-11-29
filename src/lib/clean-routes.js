@@ -6,7 +6,16 @@ const root = process.cwd();
 const mappings = JSON.parse(fs.readFileSync(path.join(root, 'migration/clean-route-map.json'), 'utf8'));
 const routeRecords = JSON.parse(fs.readFileSync(path.join(root, 'migration/url-map.json'), 'utf8'));
 export const redirects = new Map(mappings.map(({from,to}) => [from,to]));
+// CMS blog entries also move from /blog/post-name/ to /post-name/.
+const postDir = path.join(root, 'content/posts');
+if (fs.existsSync(postDir)) {
+  for (const file of fs.readdirSync(postDir).filter(x => x.endsWith('.json'))) {
+    const slug = file.slice(0,-5);
+    redirects.set('/blog/' + slug + '/', '/' + slug + '/');
+  }
+}
 const publishedRoutes = new Set(routeRecords.map(x => x.route));
+for (const [from,to] of redirects) if (from.startsWith('/blog/')) publishedRoutes.add(to);
 
 function routePath(value) {
   if (!value || value === '/') return '/';
