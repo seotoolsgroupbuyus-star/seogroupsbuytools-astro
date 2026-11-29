@@ -46,11 +46,14 @@ export async function getStaticPaths() {
     }).join('');
     directory.html = directory.html.replace('<!--PRODUCT_GRID-->', cards);
   }
+  const usedRoutes = new Set();
   return [...all,...posts,...trustPages]
     .filter(page => typeof page.route === 'string' && typeof page.html === 'string' && page.route !== '/404/')
     .map(page => {
       const oldRoute = page.route;
       const newRoute = cleanRoute(oldRoute, !!page.productHero);
+      if (usedRoutes.has(newRoute)) throw new Error('Duplicate root slug after migration: ' + newRoute);
+      usedRoutes.add(newRoute);
       const outputPage = { ...page, route: newRoute };
       return {
         params: { slug: newRoute === '/' ? undefined : newRoute.slice(1, -1) },
