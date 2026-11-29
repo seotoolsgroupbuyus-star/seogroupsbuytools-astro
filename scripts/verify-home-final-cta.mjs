@@ -17,6 +17,9 @@ assert.ok(cta.includes('class="sgbt-whatsapp-icon"') && cta.includes('viewBox="0
 const footer=homepage.match(/<footer class="site-footer sgbt-premium-footer">[\s\S]*?<\/footer>/)?.[0];
 assert.ok(footer?.includes('class="sgbt-whatsapp-icon"') && footer.includes('Chat on WhatsApp'),'Footer WhatsApp SVG missing');
 assert.ok(!footer.includes('💬 Chat on WhatsApp'),'Footer emoji still rendered');
+assert.ok(footer.includes('class="btn btn-primary sgbt-footer-whatsapp"'),'Dedicated footer WhatsApp button class missing');
+const footerStyle=fs.readFileSync('dist/assets/style.css','utf8');
+assert.ok(footerStyle.includes('a.sgbt-footer-whatsapp'),'Footer WhatsApp dedicated CSS missing');
 for(const label of config.highlights)assert.ok(cta.includes(label),'Highlight missing: '+label);
 assert.ok(!cta.includes('10,000+')&&!cta.includes('24/7 support')&&!cta.includes('money-back guarantee'),'Old unsupported promotional claims leaked');
 assert.ok(homepage.includes('class="site-footer"'),'Original footer missing');
