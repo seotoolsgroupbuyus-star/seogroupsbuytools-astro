@@ -17,7 +17,7 @@ export function redesignHomepagePricing(html,settings) {
    if(!/^https:\/\/pay\.seogroupsbuytools\.com(?:\/|$)/.test(checkout))throw Error('Unexpected checkout domain in CMS plan '+id);
    const features=summary[id].map(text=>'<li><span aria-hidden="true">✓</span>'+esc(text)+'</li>').join('');
    return `<article class="sgbt-pricing__card sgbt-pricing__card--${id}${popular?' sgbt-pricing__card--popular':''}" style="--pricing-index:${i}">
-     ${popular?'<div class="sgbt-pricing__popular-badge">${uiIcon('crown',17)} POPULAR PLAN</div>':''}
+     ${popular?`<div class="sgbt-pricing__popular-badge">${uiIcon('crown',17)} POPULAR PLAN</div>`:''}
      <div class="sgbt-pricing__top">
        <span class="sgbt-pricing__icon">${uiIcon(id,32)}</span>
        <div><div class="sgbt-pricing__name"><h3>${esc(plan.name)}</h3><span>${esc(plan.badge||'Plan')}</span></div>
