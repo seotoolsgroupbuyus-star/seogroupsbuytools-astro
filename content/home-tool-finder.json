@@ -1,0 +1,82 @@
+{
+  "heading": "Which SEO Tool for Which Job?",
+  "subtitle": "Find tools that match your SEO, content, design and digital marketing tasks.",
+  "note": "Tool availability, account features and usage limits vary by plan. Check current access terms before ordering.",
+  "rows": [
+    {
+      "task": "Backlink Analysis",
+      "description": "Review backlinks, referring domains and link growth.",
+      "icon": "link",
+      "tools": [
+        "Ahrefs",
+        "Majestic SEO"
+      ]
+    },
+    {
+      "task": "Keyword Research",
+      "description": "Explore keywords, search volumes and ranking opportunities.",
+      "icon": "search",
+      "tools": [
+        "SEMrush",
+        "KWFinder",
+        "Ubersuggest"
+      ]
+    },
+    {
+      "task": "Content Optimization",
+      "description": "Plan and improve content with SEO research tools.",
+      "icon": "file",
+      "tools": [
+        "Surfer SEO",
+        "Moz Pro"
+      ]
+    },
+    {
+      "task": "Competitor Research",
+      "description": "Research competing websites, keywords and traffic patterns.",
+      "icon": "chart",
+      "tools": [
+        "SEMrush",
+        "SpyFu",
+        "Similarweb"
+      ]
+    },
+    {
+      "task": "Ad Intelligence",
+      "description": "Explore public advertising creatives and competitive campaigns.",
+      "icon": "megaphone",
+      "tools": [
+        "AdSpy",
+        "PowerAdSpy",
+        "PipiAds"
+      ]
+    },
+    {
+      "task": "Content Ideas",
+      "description": "Discover topics, popular content and audience interests.",
+      "icon": "bulb",
+      "tools": [
+        "BuzzSumo",
+        "SEMrush"
+      ]
+    },
+    {
+      "task": "Heatmaps & UX Checks",
+      "description": "Investigate user behavior and on-page interactions.",
+      "icon": "monitor",
+      "tools": [
+        "Crazy Egg"
+      ]
+    },
+    {
+      "task": "Writing Assistance",
+      "description": "Draft, rephrase and edit written content.",
+      "icon": "bot",
+      "tools": [
+        "QuillBot",
+        "Copy.ai",
+        "WordAI"
+      ]
+    }
+  ]
+}
