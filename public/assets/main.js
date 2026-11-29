@@ -311,5 +311,25 @@
     comparisonSection.classList.add('sgbt-pricecmp--motion');
   }
 
+
+  // Task finder: progressive-enhancement reveal, always readable without JS.
+  const taskPicker = document.getElementById('which-tool-for-which-job');
+  if (taskPicker && 'IntersectionObserver' in window &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const pickerParts = taskPicker.querySelectorAll(
+      '.sgbt-picker__heading, .sgbt-picker__table-wrap, .sgbt-picker__footer'
+    );
+    const pickerObserver = new IntersectionObserver(function (entries, observer) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('sgbt-picker--visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.05, rootMargin: '0px 0px 70px 0px' });
+    pickerParts.forEach(function (part) { pickerObserver.observe(part); });
+    taskPicker.classList.add('sgbt-picker--motion');
+  }
+
 })();
 
