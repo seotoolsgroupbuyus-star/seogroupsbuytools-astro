@@ -10,20 +10,31 @@ const dataFiles=[
  'content/home-tool-finder.json',
  'content/home-access-trust.json'
 ];
+const localIconModules=new Set(['src/lib/home-why-choose-us.js','src/lib/home-tool-categories.js']);
 const classes=['src/lib/home-why-choose-us.js','src/lib/home-tool-categories.js','src/lib/home-browse-tools.js','src/lib/home-how-it-works.js','src/lib/home-tool-finder.js','src/lib/home-access-trust.js','src/lib/home-pricing-redesign.js','src/lib/home-final-cta.js','src/lib/home-compact-guide.js','src/lib/toolcookies-hero.js'];
 let total=0;
 for(const f of dataFiles){
  const text=fs.readFileSync(f,'utf8');
  const keys=[...text.matchAll(/"icon"\s*:\s*"([^"]+)"/g)].map(m=>m[1]);
  for(const key of keys){
-   assert.ok(iconBody(key).includes('<'),'Icon body unavailable: '+key+' in '+f);
-   assert.ok(uiIcon(key).includes('class="sgbt-ui-icon"'),'SVG rendering missing: '+key);
+   if(f==='content/home-why-choose-us.json'||f==='content/home-tool-categories.json') {
+     const file='public/assets/icons/home-'+key+'.svg';
+     assert.ok(fs.existsSync(file),'Local homepage SVG asset missing: '+file);
+     const svg=fs.readFileSync(file,'utf8');
+     assert.ok(svg.includes('<svg') && svg.includes('</svg>'),'Invalid local SVG: '+file);
+   } else {
+     assert.ok(iconBody(key).includes('<'),'Icon body unavailable: '+key+' in '+f);
+     assert.ok(uiIcon(key).includes('class="sgbt-ui-icon"'),'SVG rendering missing: '+key);
+   }
    total++;
  }
 }
 for(const p of classes){
  const source=fs.readFileSync(p,'utf8');
- assert.ok(source.includes("home-ui-icons.js"),'Icon pack import missing in '+p);
+ if(localIconModules.has(p)) {
+   assert.ok(source.includes('/assets/icons/home-${name}.svg'),'Local SVG icon reference missing in '+p);
+   assert.ok(!source.includes("from './home-ui-icons.js'"),'Legacy inline UI icon still imported in '+p);
+ } else assert.ok(source.includes("home-ui-icons.js"),'Icon pack import missing in '+p);
  await import('../'+p);
 }
 const hero=fs.readFileSync('src/lib/toolcookies-hero.js','utf8');
@@ -33,4 +44,4 @@ assert.ok(!final.includes('<div class="sgbt-final__tile sgbt-final__tile--ahrefs
 assert.ok(final.includes('sgbt-final__brand-logo'),'Final CTA real brand logo assets not used');
 const browse=fs.readFileSync('src/lib/home-browse-tools.js','utf8');
 assert.ok(browse.includes('item.image'),'Existing tool logos no longer CMS driven');
-console.log('Verified '+total+' CMS UI icon keys and '+classes.length+' home modules; product logo sources unchanged.');
+console.log('Verified '+total+' CMS UI icon keys (local SVG assets for Why Choose Us and Categories) and '+classes.length+' home modules; product logo sources unchanged.');
