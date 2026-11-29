@@ -27,7 +27,7 @@ export function replaceHomeFinalCta(html) {
  const realToolTiles=routes.map((route,i)=>{
    const tool=catalog.find(x=>x.route===route);
    if(!tool)throw new Error('Final CTA missing tool brand image: '+route);
-   return '<div class="sgbt-final__tile sgbt-final__tile--'+positions[i]+'"><img class="sgbt-final__brand-logo" src="'+esc(tool.image)+'" alt="" width="52" height="52" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\''+esc(tool.fallbackImage)+'\'"></div>';
+   return '<div class="sgbt-final__tile sgbt-final__tile--'+positions[i]+'"><img class="sgbt-final__brand-logo" src="'+esc(tool.image||tool.fallbackImage)+'" alt="" width="52" height="52" loading="lazy" decoding="async"></div>';
  }).join('');
  const realLaptop=laptop.replace('__REAL_TOOL_LOGO_TILES__',realToolTiles);
  const highlights=config.highlights.map(t=>'<span><i aria-hidden="true">✓</i>'+esc(t)+'</span>').join('');
