@@ -34,6 +34,8 @@ jobs:
         run: node scripts/verify-build-output.mjs apply
       - name: Build static website including temporary blog
         run: npm run build
+      - name: Verify redesigned Browse Tools cards, prices, filters and product URLs
+        run: node scripts/verify-home-browse-tools.mjs
       - name: Verify homepage category counts, links and eight-card design
         run: node scripts/verify-home-categories.mjs
       - name: Verify redesigned Why Choose Us heading, cards and CTAs
