@@ -29,7 +29,7 @@ export function replaceHomeFinalCta(html) {
    return '<div class="sgbt-final__tile sgbt-final__tile--'+positions[i]+'"><img class="sgbt-final__brand-logo" src="'+esc(tool.image)+'" alt="" width="52" height="52" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\''+esc(tool.fallbackImage)+'\'"></div>';
  }).join('');
  const realLaptop=laptop.replace('__REAL_TOOL_LOGO_TILES__',realToolTiles);
- const highlights=config.highlights.map(t=> const highlights=config.highlights.map(t=>'<span><i aria-hidden="true">✓</i>'+esc(t)+'</span>').join('');
+ const highlights=config.highlights.map(t=>'<span><i aria-hidden="true">✓</i>'+esc(t)+'</span>').join('');
  const redesigned=`<section class="sgbt-final" id="get-started" aria-labelledby="sgbt-final-heading">
  <div class="sgbt-final__glow" aria-hidden="true"></div>
  <div class="sgbt-final__inner">
