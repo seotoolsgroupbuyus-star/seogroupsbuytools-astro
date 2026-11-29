@@ -2410,7 +2410,14 @@ html.js-reveal .reveal.visible {
 @media (max-width: 900px) { .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; } }
 @media (max-width: 500px) { .footer-grid { grid-template-columns: 1fr; } }
 
-.footer-brand .logo { margin-bottom: 20px; }
+.footer-brand .logo {
+  margin-bottom: 20px;
+  display: inline-flex;
+  background: #ffffff;
+  padding: 4px 8px;
+  border-radius: 10px;
+}
+.footer-brand .logo-img { max-width: 200px; height: 40px; }
 .footer-brand .logo-text { color: white; }
 .footer-brand p {
   font-size: 14px;
