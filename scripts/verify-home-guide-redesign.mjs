@@ -1,39 +1,23 @@
-// Post-build homepage guide redesign check: preserve original long-form
-// article structure and all key sections while adding approved overview.
+// Homepage intentionally shows concise SEO editorial content now.
+// Original full long-form guide remains in content/homepage.json unchanged.
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
-const home=fs.readFileSync('dist/index.html','utf8');
+const generated=fs.readFileSync('dist/index.html','utf8');
 const original=JSON.parse(fs.readFileSync('content/homepage.json','utf8')).html;
-const sourceGuide=original.slice(original.indexOf('<section class="section section-alt" id="guide">'));
-const contentEnd=sourceGuide.indexOf('</main> </div> </div>');
-assert.ok(contentEnd>0,'Original guide article not found');
-const sourceArticle=sourceGuide.slice(0,contentEnd);
-const start=home.indexOf('<section class="section section-alt sgbt-guide" id="guide">');
-const end=home.indexOf('</main> </div> </div>',start);
-assert.ok(start>=0 && end>start,'Approved homepage guide missing');
-const guide=home.slice(start,end);
-assert.equal((home.match(/id="guide"/g)||[]).length,1,'Duplicate guide section');
-assert.equal((guide.match(/class="sgbt-guide__step"/g)||[]).length,3,'Expected three illustrated steps');
-assert.equal((guide.match(/class="sgbt-guide__nav-item"/g)||[]).length,4,'Expected four guide navigation links');
-for(const href of ['/how-it-works/','/pricing/','/usage-limits/','/privacy-policy/','/tools/']){
- assert.ok(guide.includes('href="'+href+'"'),'Missing guide navigation: '+href);
- assert.ok(fs.existsSync('dist'+href+'index.html'),'Missing destination: '+href);
-}
-assert.ok(guide.includes('href="#what-is-seo-group-buy-tools"'),'Read Full Guide link broken');
-const expectedHeadings=[...sourceArticle.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/gi)]
-  .map(m=>m[1].replace(/<[^>]*>/g,'').trim());
-for(const heading of expectedHeadings) {
- assert.ok(guide.includes(heading),'Original guide H2 missing: '+heading);
-}
-for(const sectionId of [...sourceArticle.matchAll(/<section class="content-section" id="([^"]+)"/g)].map(x=>x[1])){
- assert.ok(guide.includes('id="'+sectionId+'"'),'Original long-form guide section removed: '+sectionId);
-}
-assert.ok(guide.includes('How do group buy SEO tools differ from individual subscriptions?'),'Comparison content missing');
-assert.ok(guide.includes('<table')&&guide.includes('Individual Subscription'),'Original comparison table missing');
-assert.ok(guide.includes('class="answer-snippet"'),'Original SEO introductory answer missing');
-assert.ok(guide.includes('role="main"'),'Original article body container missing');
+const copy=JSON.parse(fs.readFileSync('content/home-compact-guide.json','utf8'));
+const article=original.match(/<section class="section section-alt" id="guide">[\s\S]*?<\/main> <\/div> <\/div>\n<\/section>/)?.[0];
+assert.ok(article,'Full long-form original guide must remain in CMS source');
+for(const key of ['what-is-seo-group-buy-tools','how-to-get-started-with-seo-group-buy-tools','what-are-the-references-for-this-page']) assert.ok(article.includes('id="'+key+'"'),'Full CMS guide section removed: '+key);
+const guide=generated.match(/<section class="sgbt-editorial" id="guide"[\s\S]*?<\/section>/)?.[0];
+assert.ok(guide,'Short editorial homepage guide missing');
+assert.equal((generated.match(/id="guide"/g)||[]).length,1,'Duplicate guide ID');
+assert.ok(guide.includes(copy.headline),'Concise guide heading absent');
+assert.ok(guide.includes(copy.intro),'Concise guide intro absent');
+for(const p of copy.paragraphs) assert.ok(guide.includes(p.replace(/&/g,'&amp;'))||guide.includes(p),'Guide text missing');
+for(const q of copy.questions) assert.ok(guide.includes(q.question),'Guide FAQ absent: '+q.question);
+assert.ok(guide.includes('href="/how-it-works/"')&&guide.includes('href="/tools/"'),'Guide CTA destination missing');
+assert.ok(!guide.includes('what-are-the-references-for-this-page'),'Old references should not appear on homepage');
+assert.ok(!generated.includes('sgbt-guide__intro'),'Old bulky guide overview still rendered');
 const css=fs.readFileSync('dist/assets/style.css','utf8');
-const js=fs.readFileSync('dist/assets/main.js','utf8');
-assert.ok(css.includes('sgbt-guide__intro')&&css.includes('sgbt-guide__nav'),'Responsive guide CSS missing');
-assert.ok(js.includes('sgbt-guide--motion'),'Guide entrance animation missing');
-console.log('Approved guide overview verified: 3 steps, 4 nav links, preserved article H2s and comparison table.');
+assert.ok(css.includes('.sgbt-editorial__inner'),'Compact section CSS missing');
+console.log('Compact guide verified, complete long-form article retained in source data.');
