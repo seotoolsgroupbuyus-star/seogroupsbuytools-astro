@@ -704,7 +704,7 @@ export function enhanceOutput(html, page, settingsInput = {}) {
     else {
       // Preserve the matching original image filename when a longer imported
       // slug was shortened during canonical URL cleanup.
-      const oldSource = [...(Object.entries(legacyToCanonical))].find(([old, target]) => target === page.route)?.[0];
+      const oldSource = [...(legacyToCanonical.entries())].find(([old, target]) => target === page.route)?.[0];
       const oldSlug = oldSource?.split('/').filter(Boolean).at(-1);
       const originalPath = oldSlug && '/assets/images/products/' + oldSlug + '.svg';
       if (originalPath && existsSync('public' + originalPath)) schemaImage = originalPath;
