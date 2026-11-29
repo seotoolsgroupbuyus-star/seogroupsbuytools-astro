@@ -539,5 +539,25 @@
     pricingSection.classList.add('sgbt-pricing--motion');
   }
 
+
+  // Homepage guide overview entrance, progressively enhanced for motion.
+  const homeGuide = document.querySelector('.sgbt-guide');
+  if (homeGuide && 'IntersectionObserver' in window &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const guideParts = homeGuide.querySelectorAll(
+      '.sgbt-guide__heading, .sgbt-guide__main-card, .sgbt-guide__aside'
+    );
+    const guideObserver = new IntersectionObserver(function (entries, active) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('sgbt-guide--visible');
+          active.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.05, rootMargin: '0px 0px 70px 0px' });
+    guideParts.forEach(function (part) { guideObserver.observe(part); });
+    homeGuide.classList.add('sgbt-guide--motion');
+  }
+
 })();
 
