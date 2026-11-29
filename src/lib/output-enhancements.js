@@ -5,6 +5,32 @@ import { loadCatalog, loadSettings, monogramDataUri, parseNumericPrice, formatDa
 import { buildProductFaqSchema, buildProductMainHtml, buildProductSidebarHtml } from './product-sections.js';
 
 // Enhancements applied only to generated Astro HTML; immutable CMS source is kept intact.
+
+// Use editable global brand assets on every generated page, including the
+// standalone trust pages which render their own header/footer HTML shell.
+function applyBrandIdentity(html, settings) {
+  const chrome = settings.siteChrome || {};
+  const primaryLogo = String(chrome.headerLogo || '/assets/images/logo-header.png');
+  const footerLogo = String(chrome.footerLogo || primaryLogo);
+  const favicon = String(settings.faviconUrl || '').trim();
+  const putLogo = (part, url) => part.replace(/<img\b[^>]*>/gi, tag => {
+    if (!/\blogo-img\b/i.test(tag)) return tag;
+    return tag.replace(/\bsrc=(["'])[^"']*\1/i, 'src="' + escAttr(url) + '"');
+  });
+  html = html.replace(/<header\b[\s\S]*?<\/header>/gi, part => putLogo(part, primaryLogo));
+  html = html.replace(/<footer\b[\s\S]*?<\/footer>/gi, part => putLogo(part, footerLogo));
+  // Other uses of the old brand image follow the header brand setting.
+  html = html.replace(/\b(src|content)=(["'])(?:\/?assets\/images\/logo-header\.png)\2/gi,
+    (_,key,quote) => key + '=' + quote + escAttr(primaryLogo) + quote);
+  if (favicon) {
+    const iconTag = /<link\b(?=[^>]*\brel=["'](?:shortcut\s+)?icon["'])[^>]*>/i;
+    const updatedIcon = '<link rel="icon" type="image/svg+xml" href="' + escAttr(favicon) + '">';
+    html = iconTag.test(html) ? html.replace(iconTag, updatedIcon)
+      : html.replace('</head>', updatedIcon + '\n</head>');
+  }
+  return html;
+}
+
 const fixedLinks = new Map([
   ['https://seogroupsbuytools.com/amazon', '/ecommerce-tools/'],
   ['https://seogroupsbuytools.com/content', '/ai-writing-tools/'],
@@ -618,6 +644,8 @@ function renderIntentArticle(html, page) {
 export function enhanceOutput(html, page, settingsInput = {}) {
   const settings = settingsInput && settingsInput.plans ? settingsInput : { ...loadSettings(), ...settingsInput };
   const catalog = loadCatalog(settings);
+
+  html = applyBrandIdentity(html, settings);
 
   // First rewrite payment anchors so verify-payment-links contract holds everywhere
   html = rewritePaymentAnchors(html, settings);
