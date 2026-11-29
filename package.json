@@ -9,7 +9,7 @@
     "start": "astro preview --host 0.0.0.0 --port 3000",
     "preview": "astro preview --host 0.0.0.0 --port 3000",
     "audit": "node scripts/audit.mjs",
-    "prebuild": "node scripts/add-blog-redirects.mjs"
+    "prebuild": "node scripts/verify-home-source-hooks.mjs && node scripts/add-blog-redirects.mjs"
   },
   "dependencies": {
     "@astrojs/node": "^9.5.5",
