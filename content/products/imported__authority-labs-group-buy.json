@@ -13,8 +13,8 @@
     "name": "Authority Labs Group Buy",
     "description": "Track keyword rankings across search locations and monitor organic visibility with Authority Labs shared access.",
     "price": "$5",
-    "image": "",
-    "imageAlt": "Authority Labs logo",
+    "image": "/assets/images/tools/authority-labs-local.svg",
+    "imageAlt": "Authority Labs brand mark",
     "buttonLabel": "Buy Now",
     "buttonUrl": "https://pay.seogroupsbuytools.com",
     "features": [
