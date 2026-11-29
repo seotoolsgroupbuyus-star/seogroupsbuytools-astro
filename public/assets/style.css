@@ -3886,3 +3886,9 @@ html.js-reveal .reveal.visible {
 @media(max-width:900px){.sgbt-premium-nav .nav-menu{top:var(--header-h);box-shadow:0 18px 25px rgba(10,54,120,.13);background:#fff}.sgbt-editorial__inner{grid-template-columns:1fr;gap:21px}.sgbt-editorial__lead{position:static}.sgbt-editorial__panel{max-width:850px}}
 @media(max-width:600px){.sgbt-editorial{padding:59px 0}.sgbt-editorial__inner{width:calc(100% - 34px)}.sgbt-editorial__lead{padding:0}.sgbt-editorial__lead h2{font-size:38px}.sgbt-editorial__intro{font-size:16px}.sgbt-editorial__panel{padding:22px 18px;border-radius:20px}.sgbt-editorial__actions{flex-direction:column}.sgbt-editorial__actions a{width:100%}.sgbt-premium-nav .header-inner{height:70px}.sgbt-premium-nav .logo-img{height:36px;max-width:180px}}
 @media(prefers-reduced-motion:reduce){.sgbt-editorial a,.sgbt-premium-footer a{transition:none!important}}
+
+/* Actual scalable WhatsApp branding in final CTA and homepage footer. */
+.sgbt-final__whatsapp .sgbt-whatsapp-icon{display:block;width:26px;height:26px;flex:0 0 26px;color:#06233e}
+.sgbt-premium-footer .footer-brand a.btn:has(.sgbt-whatsapp-icon){display:inline-flex;align-items:center;justify-content:center;gap:9px;color:#fff!important;font-weight:700;background:linear-gradient(110deg,#0b75f0,#03a9db);border-radius:13px;padding:11px 17px;text-decoration:none}
+.sgbt-premium-footer .footer-brand .sgbt-whatsapp-icon{display:inline-block;width:20px;height:20px;flex:0 0 20px;fill:currentColor}
+@media(max-width:560px){.sgbt-final__whatsapp .sgbt-whatsapp-icon{width:23px;height:23px;flex-basis:23px}}
