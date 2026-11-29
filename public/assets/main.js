@@ -331,5 +331,106 @@
     taskPicker.classList.add('sgbt-picker--motion');
   }
 
+
+  // Approved Savings Calculator. All calculations use the visible per-tool
+  // monthly rates; durations are multiplication, not annual discounts.
+  const savingsSection = document.getElementById('savings-calculator');
+  if (savingsSection) {
+    const tools = Array.from(savingsSection.querySelectorAll('.sgbt-savings__tool'));
+    const durations = Array.from(savingsSection.querySelectorAll('[data-savings-months]'));
+    const display = {
+      official: savingsSection.querySelector('[data-savings-official]'),
+      shared: savingsSection.querySelector('[data-savings-shared]'),
+      amount: savingsSection.querySelector('[data-savings-amount]'),
+      percent: savingsSection.querySelector('[data-savings-percent]'),
+      period: savingsSection.querySelector('[data-savings-period]')
+    };
+    let months = 1;
+    const formatUsd = function (cents) {
+      return new Intl.NumberFormat('en-US', {
+        style: 'currency', currency: 'USD',
+        minimumFractionDigits: 2, maximumFractionDigits: 2
+      }).format(cents / 100);
+    };
+    const moneyCents = function (input) {
+      const n = Number(input);
+      return Number.isFinite(n) && n > 0 ? Math.round(n * 100) : 0;
+    };
+    const update = function () {
+      let officialCents = 0;
+      let sharedCents = 0;
+      let selected = 0;
+      tools.forEach(function (tool) {
+        const input = tool.querySelector('.sgbt-savings__check');
+        if (!input || !input.checked) return;
+        selected += 1;
+        officialCents += moneyCents(tool.dataset.official);
+        sharedCents += moneyCents(tool.dataset.shared);
+      });
+      const officialTotal = officialCents * months;
+      const sharedTotal = sharedCents * months;
+      const difference = officialTotal - sharedTotal;
+      const savingsPct = officialTotal > 0 ?
+        Math.round(100 * difference / officialTotal) : 0;
+      display.official.textContent = formatUsd(officialTotal);
+      display.shared.textContent = formatUsd(sharedTotal);
+      display.amount.textContent = formatUsd(difference);
+      display.percent.textContent = savingsPct + '%';
+      display.period.textContent =
+        'For ' + months + ' month' + (months === 1 ? '' : 's') +
+        ' · ' + selected + ' selected tool' + (selected === 1 ? '' : 's');
+    };
+    tools.forEach(function (tool) {
+      const input = tool.querySelector('.sgbt-savings__check');
+      if (input) input.addEventListener('change', update);
+    });
+    durations.forEach(function (button) {
+      button.addEventListener('click', function () {
+        const count = Number(button.dataset.savingsMonths);
+        if (![1, 3, 6, 12].includes(count)) return;
+        months = count;
+        durations.forEach(function (other) {
+          const active = other === button;
+          other.classList.toggle('is-active', active);
+          other.setAttribute('aria-pressed', String(active));
+        });
+        update();
+      });
+    });
+    const reset = savingsSection.querySelector('[data-savings-reset]');
+    if (reset) reset.addEventListener('click', function () {
+      tools.forEach(function (tool, index) {
+        const input = tool.querySelector('.sgbt-savings__check');
+        if (input) input.checked = index < 3;
+      });
+      months = 1;
+      durations.forEach(function (button) {
+        const active = button.dataset.savingsMonths === '1';
+        button.classList.toggle('is-active', active);
+        button.setAttribute('aria-pressed', String(active));
+      });
+      update();
+    });
+    update();
+
+    // Visible without JS, IntersectionObserver or motion support.
+    if ('IntersectionObserver' in window &&
+        !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const parts = savingsSection.querySelectorAll(
+        '.sgbt-savings__heading, .sgbt-savings__selector, .sgbt-savings__result'
+      );
+      const observer = new IntersectionObserver(function (entries, active) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('sgbt-savings--visible');
+            active.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.04, rootMargin: '0px 0px 70px 0px' });
+      parts.forEach(function (part) { observer.observe(part); });
+      savingsSection.classList.add('sgbt-savings--motion');
+    }
+  }
+
 })();
 
