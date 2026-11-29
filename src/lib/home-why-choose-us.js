@@ -43,7 +43,7 @@ export function buildWhyChooseUsSection() {
   </section>`;
 }
 export function replaceWhyChooseUs(html) {
-  const old=/<section\s+id="sgbt-why"\b[^>]*>[\s\S]*?<\/section>/i;
+  const old=/<section\b(?=[^>]*\bid="sgbt-why")([^>]*)>[\s\S]*?<\/section>/i;
   if(!old.test(html)) throw new Error('Existing Why Choose Us source section was not found');
   return html.replace(old,buildWhyChooseUsSection());
 }
