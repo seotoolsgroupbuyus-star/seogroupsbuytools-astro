@@ -758,7 +758,13 @@ export function enhanceOutput(html, page, settingsInput = {}) {
         'Affordable access to 50+ premium SEO, design, and marketing tools. Save 80-96% on individual subscriptions.',
         'Explore ' + catalog.length + ' SEO, design, AI and marketing tool listings. Review current prices and access terms on each tool page.'
       );
-      html = html.slice(0, footerStart) + cleanedFooter + html.slice(footerEnd + 9);
+      // Reuse the real, inline WhatsApp logo already present in the floating action button.
+      // Emoji rendering differs across devices and was displaying a colored chat square.
+      const originalWhatsappSvg = html.match(/<div class="whatsapp-float">[\s\S]*?(<svg[^>]*>[\s\S]*?<\/svg>)/)?.[1];
+      const footerWithIcon = originalWhatsappSvg
+        ? cleanedFooter.replace('💬 Chat on WhatsApp', originalWhatsappSvg.replace('<svg ', '<svg class="sgbt-whatsapp-icon" ') + ' Chat on WhatsApp')
+        : cleanedFooter;
+      html = html.slice(0, footerStart) + footerWithIcon + html.slice(footerEnd + 9);
     }
   }
 
