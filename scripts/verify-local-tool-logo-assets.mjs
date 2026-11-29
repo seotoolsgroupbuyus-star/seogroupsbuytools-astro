@@ -22,7 +22,7 @@ const lib=fs.readFileSync(path.join(root,'src/lib/catalog.js'),'utf8');
 assert.ok(lib.includes('const image = isLocalPng ? rawImage : fallbackSvg'),'Catalog no longer prioritizes local tool logos');
 const icons=fs.readFileSync(path.join(root,'src/lib/home-ui-icons.js'),'utf8');
 assert.ok(icons.includes('const shapes = {')&&icons.includes('export const uiIcon'),'Homepage non-product icon library not embedded');
-assert.ok(!/https?:\\/\\//.test(icons),'External SVG icon dependency introduced');
+assert.ok(!icons.includes('http://')&&!icons.includes('https://'),'External SVG icon dependency introduced');
 const cta=fs.readFileSync(path.join(root,'src/lib/home-final-cta.js'),'utf8');
 assert.ok(cta.includes('sgbt-final__brand-logo')&&cta.includes('tool.image'),'CTA not using locally sourced CMS brand logos');
 if(errors.length){
