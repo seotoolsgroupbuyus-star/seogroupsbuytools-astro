@@ -13,8 +13,8 @@
     "name": "Content Samurai Group Buy",
     "description": "Plan and produce marketing videos from scripts with Content Samurai shared access, subject to current product availability.",
     "price": "$5",
-    "image": "",
-    "imageAlt": "Content Samurai logo",
+    "image": "/assets/images/tools/content-samurai-local.svg",
+    "imageAlt": "Content Samurai brand mark",
     "buttonLabel": "Buy Now",
     "buttonUrl": "https://pay.seogroupsbuytools.com",
     "features": [
