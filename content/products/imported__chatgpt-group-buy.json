@@ -13,8 +13,8 @@
     "name": "ChatGPT Group Buy",
     "description": "Use ChatGPT shared access for writing, brainstorming, explanations and everyday AI-assisted work.",
     "price": "$5",
-    "image": "/assets/images/hero-logos/chatgpt.png",
-    "imageAlt": "ChatGPT logo",
+    "image": "/assets/images/tools/openai-com.png",
+    "imageAlt": "ChatGPT / OpenAI logo",
     "buttonLabel": "Buy Now",
     "buttonUrl": "https://pay.seogroupsbuytools.com",
     "features": [
