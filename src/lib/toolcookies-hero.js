@@ -1,3 +1,4 @@
+import { uiIcon } from './home-ui-icons.js';
 import { loadCatalog, loadSettings } from './catalog.js';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -18,7 +19,7 @@ const SOURCE = `
 </div>
 <div class="hero-finder" data-hero-finder>
   <form action="/tools/" class="search" data-hero-search method="get" role="search">
-    <span aria-hidden="true" class="search-icon">⌕</span>
+    <span aria-hidden="true" class="search-icon">__SEARCH_UI_ICON__</span>
     <input aria-label="Find a tool and matching plan" autocomplete="off" data-search-input name="q" placeholder="Find your tool (e.g., SEMrush, Ahrefs, Canva Pro, Helium 10)…" type="search"/>
     <button class="search__submit" type="submit">Find Plan →</button>
     <div class="sres sres--drop" data-search-results hidden></div>
@@ -110,6 +111,7 @@ export function replaceHomepageHero(html) {
     '<h1 class="display hero__title">',
     '<h1 class="display hero__title" aria-label="' + attr(plain(title)) + '">'
   )
+    .replace('__SEARCH_UI_ICON__', uiIcon('search',22))
     .replace('__PREMIUM_EYEBROW__', attr(premium.eyebrow))
     .replace('__PREMIUM_WORKSPACE_TITLE__', attr(premium.workspaceTitle))
     .replace('__PREMIUM_FEATURED_CARDS__', ['/ahrefs-group-buy/', '/semrush-group-buy/', '/canva-pro-group-buy/', '/moz-pro-group-buy/'].map(route => {
