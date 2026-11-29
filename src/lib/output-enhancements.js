@@ -13,7 +13,7 @@ import { redesignHomepagePricing } from './home-pricing-redesign.js';
 import { replaceHomeCompactGuide } from './home-compact-guide.js';
 import { replaceHomeFinalCta } from './home-final-cta.js';
 import { loadCatalog, loadSettings, monogramDataUri, parseNumericPrice, formatDailyCost } from './catalog.js';
-import { buildProductFaqSchema, buildProductMainHtml, buildProductSidebarHtml } from './product-sections.js';
+import { buildProductFaqSchema, buildProductMainHtml } from './product-sections.js';
 
 // Enhancements applied only to generated Astro HTML; immutable CMS source is kept intact.
 
