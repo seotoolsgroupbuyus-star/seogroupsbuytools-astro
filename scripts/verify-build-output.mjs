@@ -32,10 +32,10 @@ if (mode==='apply') {
 } else if(mode==='check') {
   const checks=[
     ['dist/index.html','CMS HOME HERO VALIDATION'],
-    ['dist/seo-tools/ahrefs/index.html','$12345'],
-    ['dist/seo-tools/ahrefs/index.html','CMS EDITED AHREFS'],
-    ['dist/seo-tools/ahrefs/index.html','https://pay.seogroupsbuytools.com'],
-    ['dist/seo-tools/ahrefs/index.html','CMS BUY BUTTON VALIDATION'],
+    ['dist/ahrefs-group-buy/index.html','$12345'],
+    ['dist/ahrefs-group-buy/index.html','CMS EDITED AHREFS'],
+    ['dist/ahrefs-group-buy/index.html','https://pay.seogroupsbuytools.com'],
+    ['dist/ahrefs-group-buy/index.html','CMS BUY BUTTON VALIDATION'],
     ['dist/pricing/index.html','$54321'],
     ['dist/faq/index.html','CMS FAQ VALIDATION'],
     ['dist/index.html','CMS FOOTER VALIDATION']
@@ -44,12 +44,12 @@ if (mode==='apply') {
     assert.ok(fs.existsSync(file),'Missing generated page: '+file);
     assert.ok(fs.readFileSync(file,'utf8').includes(needle),'CMS edit not reflected in '+file+': '+needle);
   }
-  const productHtml=fs.readFileSync('dist/seo-tools/ahrefs/index.html','utf8');
+  const productHtml=fs.readFileSync('dist/ahrefs-group-buy/index.html','utf8');
   const schemas=[...productHtml.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)].map(match=>JSON.parse(match[1]));
   const schema=schemas.find(data=>data['@type']==='Product');
   assert.ok(schema,'Product structured data was not generated after a CMS edit');
   assert.equal(schema.name,'CMS EDITED AHREFS','Product schema must use updated CMS name');
   assert.equal(schema.offers?.price,'12345','Product schema must use updated CMS price');
-  assert.equal(schema.url,'https://seogroupsbuytools.com/seo-tools/ahrefs/');
+  assert.equal(schema.url,'https://seogroupsbuytools.com/ahrefs-group-buy/');
   console.log('CMS save -> Astro HTML and product schema checks passed.');
 } else throw new Error('Usage: node scripts/verify-build-output.mjs apply|check');
