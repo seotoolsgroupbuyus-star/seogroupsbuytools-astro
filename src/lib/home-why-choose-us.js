@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const esc = input => String(input ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-const svg = name => { if(!['price','access','support'].includes(name)) throw new Error('Unexpected Why Choose Us icon '+name); return `<img class="sgbt-why-new__local-icon" src="/assets/icons/home-${name}.svg" width="68" height="68" alt="" aria-hidden="true" loading="lazy" decoding="async">`; };
+const svg = name => { if(!['price','access','support'].includes(name)) throw new Error('Unexpected Why Choose Us icon '+name); return `<span class="sgbt-why-new__local-icon" style="-webkit-mask-image:url(/assets/icons/home-${name}.svg);mask-image:url(/assets/icons/home-${name}.svg)" aria-hidden="true"></span>`; };
 export function buildWhyChooseUsSection() {
   const data=JSON.parse(fs.readFileSync(path.resolve(process.cwd(),'content/home-why-choose-us.json'),'utf8'));
   if(data.cards?.length!==3 || data.actions?.length!==2)throw new Error('Why Choose Us expects three cards and two CTAs');
