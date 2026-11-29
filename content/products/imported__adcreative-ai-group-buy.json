@@ -11,8 +11,8 @@
     "name": "AdCreative.ai Group Buy",
     "description": "Managed shared access to selected AdCreative.ai tools for ad creative concepts, copy variations and campaign assets from $5/month.",
     "price": "$5",
-    "image": "",
-    "imageAlt": "AdCreative.ai",
+    "image": "/assets/images/tools/adcreative-ai.svg",
+    "imageAlt": "AdCreative.ai brand mark",
     "buttonLabel": "Buy Now",
     "buttonUrl": "https://pay.seogroupsbuytools.com",
     "features": [
@@ -48,8 +48,8 @@
     "originalName": "AdCreative.ai Group Buy",
     "originalDescription": "Managed shared access to selected AdCreative.ai tools for ad creative concepts, copy variations and campaign assets from $5/month.",
     "originalPrice": "$5",
-    "originalImage": "",
-    "originalImageAlt": "AdCreative.ai",
+    "originalImage": "/assets/images/tools/adcreative-ai.svg",
+    "originalImageAlt": "AdCreative.ai brand mark",
     "originalButtonLabel": "Buy Now",
     "originalButtonUrl": "https://pay.seogroupsbuytools.com"
   },
