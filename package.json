@@ -8,7 +8,8 @@
     "build": "astro build && node scripts/minify-static-assets.mjs",
     "start": "astro preview --host 0.0.0.0 --port 3000",
     "preview": "astro preview --host 0.0.0.0 --port 3000",
-    "audit": "node scripts/audit.mjs"
+    "audit": "node scripts/audit.mjs",
+    "prebuild": "node scripts/add-blog-redirects.mjs"
   },
   "dependencies": {
     "@astrojs/node": "^9.5.5",
