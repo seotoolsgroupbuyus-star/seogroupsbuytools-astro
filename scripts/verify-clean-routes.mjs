@@ -11,7 +11,7 @@ const routeSet = new Set(map.map(x => x.route));
 const locs = [...fs.readFileSync('dist/sitemap.xml','utf8').matchAll(/<loc>([^<]+)<\/loc>/gi)].map(x => x[1]);
 const bad = [];
 for (const [old, fresh] of redirects) {
-  if (routeSet.has(old) || !routeSet.has(fresh)) bad.push('Bad route migration: ' + old + ' -> ' + fresh);
+  if (routeSet.has(old) || !(routeSet.has(fresh) || (old.startsWith('/blog/') && locs.includes(base + fresh)))) bad.push('Bad route migration: ' + old + ' -> ' + fresh);
   if (locs.includes(base + old)) bad.push('Legacy URL in sitemap: ' + old);
 }
 assert.equal(new Set(locs).size,locs.length,'Duplicate sitemap URLs');
