@@ -47,13 +47,6 @@ export function buildProductMainHtml(page, settings, catalog) {
   const priceNum = parseNumericPrice(rawPrice);
   const dailyCost = formatDailyCost(priceNum);
 
-  // A product may carry a fully reviewed, CMS-editable long-form article.
-  // It replaces rather than duplicates the generic article template.
-  // The buy box, sidebar, product schema and existing SEO metadata stay intact.
-  if (typeof data.articleHtml === 'string' && data.articleHtml.trim()) {
-    return '<main class="main-content content-article pdp-article pdp-article--custom" role="main">' + data.articleHtml + '</main>';
-  }
-
   const itemMeta = catalog.find(c => c.route === page.route);
   const categoryLabel = itemMeta?.categoryLabel || 'Marketing Tools';
   const categoryHub = itemMeta?.categoryHub || '/tools/';
@@ -146,6 +139,13 @@ export function buildProductMainHtml(page, settings, catalog) {
         </div>
       </section>`
     : '';
+
+  // Custom CMS articles must also receive the generated Related Tools cards.
+  // Keep the article body unchanged; append only the shared related-tools section.
+  if (typeof data.articleHtml === 'string' && data.articleHtml.trim()) {
+    return '<main class="main-content content-article pdp-article pdp-article--custom" role="main">' +
+      data.articleHtml + relatedHtml + '</main>';
+  }
 
   return `<main class="main-content content-article pdp-article" role="main">
     <section class="content-section" id="what-is">
