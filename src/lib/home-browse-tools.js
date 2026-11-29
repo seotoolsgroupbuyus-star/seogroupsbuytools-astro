@@ -1,18 +1,11 @@
+import { uiIcon } from './home-ui-icons.js';
 // Approved Browse Our Group Buy Tools redesign.
 // All names, image paths, prices and routes come from current CMS product catalog.
 import fs from 'node:fs';
 import path from 'node:path';
 
 const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-const symbols={
-grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
-search:'<circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5"/>',
-write:'<path d="m4 17 1-5L17 2l5 5-12 12-5 1ZM14 5l5 5M4 22h17"/>',
-megaphone:'<path d="M4 10h4l10-5v14L8 14H4ZM8 14l2 6h4l-3-5M20 9l2-2M20 15l2 2"/>',
-palette:'<path d="M12 3a9 9 0 0 0 0 18h1a2 2 0 0 0 2-2c0-1.5-1.5-2.5-.5-3.5C16 14 21 16 21 11a9 9 0 0 0-9-8Z"/><path d="M7 10h.01M11 7h.01M16 8h.01M7 15h.01"/>',
-layers:'<path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/>'
-};
-const symbol=k=>'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+symbols[k]+'</svg>';
+const symbol = name => uiIcon(name,19);
 export function buildBrowseTools(catalog,settings={}) {
  const cfg=JSON.parse(fs.readFileSync(path.resolve(process.cwd(),'content/home-browse-tools.json'),'utf8'));
  const featured=new Set(cfg.featuredRoutes);
