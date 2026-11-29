@@ -1,0 +1,43 @@
+{
+  "updated": "2026-11-29",
+  "currency": "USD",
+  "billing": "Monthly subscriptions; not annual-billing equivalents",
+  "sourcesNote": "Vendor list prices checked 29 November 2026. Prices may vary by country, tax, offers or plan changes. Direct subscriptions and shared access are different products with different features and quotas.",
+  "items": [
+    {
+      "tool": "Ahrefs",
+      "catalogRoute": "/ahrefs-group-buy/",
+      "officialPlan": "Ahrefs Lite",
+      "officialMonthly": 129,
+      "officialSource": "https://ahrefs.com/pricing"
+    },
+    {
+      "tool": "SEMrush",
+      "catalogRoute": "/semrush-group-buy/",
+      "officialPlan": "SEO Toolkit Pro",
+      "officialMonthly": 139.95,
+      "officialSource": "https://www.semrush.com/kb/1547-seo-toolkit-pricing-and-plans"
+    },
+    {
+      "tool": "Moz Pro",
+      "catalogRoute": "/moz-pro-group-buy/",
+      "officialPlan": "Moz Pro Standard",
+      "officialMonthly": 99,
+      "officialSource": "https://moz.com/products/pro/pricing"
+    },
+    {
+      "tool": "Canva Pro",
+      "catalogRoute": "/canva-pro-group-buy/",
+      "officialPlan": "Canva Pro",
+      "officialMonthly": 15,
+      "officialSource": "https://www.canva.com/pricing/"
+    },
+    {
+      "tool": "SpyFu",
+      "catalogRoute": "/spyfu-group-buy/",
+      "officialPlan": "SpyFu Basic",
+      "officialMonthly": 39,
+      "officialSource": "https://www.spyfu.com/mainpurchase/?page=default"
+    }
+  ]
+}
