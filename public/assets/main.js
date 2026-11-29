@@ -152,7 +152,7 @@
         const cardPlan = card.getAttribute('data-plan') || '';
         const cardName = card.getAttribute('data-name') || '';
 
-        const matchCat = activeCat === 'all' || cardCat === activeCat;
+        const matchCat = activeCat === 'all' || cardCat === activeCat || (activeCat === 'more' && (cardCat === 'tools' || cardCat === 'ecommerce-tools'));
         const matchPlan =
           activePlan === 'all' ||
           (activePlan === 'budget' && cardPlan === 'budget') ||
@@ -171,7 +171,7 @@
       if (toggleBtn) {
         toggleBtn.hidden = hasActiveFilter;
         toggleBtn.setAttribute('data-expanded', expanded ? 'true' : 'false');
-        toggleBtn.textContent = expanded ? 'Show 12 Flagship Tools' : 'Show All ' + cards.length + ' Tools';
+        toggleBtn.textContent = expanded ? 'Show 8 Featured Tools' : 'Show All ' + cards.length + ' Tools';
       }
     }
 
@@ -181,6 +181,7 @@
           t.classList.remove('is-active');
         });
         tab.classList.add('is-active');
+        catTabs.forEach(function (t) { t.setAttribute('aria-pressed', String(t === tab)); });
         activeCat = tab.getAttribute('data-catalog-cat') || 'all';
         applyCatalogFilter();
       });
@@ -216,6 +217,7 @@
         if (planSelect) planSelect.value = 'all';
         catTabs.forEach(function (t, idx) {
           t.classList.toggle('is-active', idx === 0);
+          t.setAttribute('aria-pressed', String(idx === 0));
         });
         applyCatalogFilter();
       });
