@@ -3,6 +3,7 @@ import { cleanRoute, redirects as legacyToCanonical } from './clean-routes.js';
 import { replaceHomepageHero } from './toolcookies-hero.js';
 import { buildHowItWorksSection } from './home-how-it-works.js';
 import { buildOfficialPriceComparison } from './home-official-comparison.js';
+import { buildHomeToolFinder } from './home-tool-finder.js';
 import { loadCatalog, loadSettings, monogramDataUri, parseNumericPrice, formatDailyCost } from './catalog.js';
 import { buildProductFaqSchema, buildProductMainHtml, buildProductSidebarHtml } from './product-sections.js';
 
@@ -693,6 +694,16 @@ export function enhanceOutput(html, page, settingsInput = {}) {
     const guideStart = html.indexOf('<section class="section section-alt" id="guide">');
     if (guideStart < 0 || !html.includes('id="how-group-buy-works"')) throw new Error('Comparison insertion point unavailable');
     html = html.slice(0, guideStart) + buildOfficialPriceComparison(catalog) + html.slice(guideStart);
+  }
+
+  // Approved Section 3: task-driven tool quick picker, after price comparison.
+  // Uses existing CMS catalog routes; no unverified plan entitlements.
+  if (page.route === '/' && !html.includes('id="which-tool-for-which-job"')) {
+    const guideStart = html.indexOf('<section class="section section-alt" id="guide">');
+    if (guideStart < 0 || !html.includes('id="official-subscription-comparison"')) {
+      throw new Error('Task picker homepage insertion point unavailable');
+    }
+    html = html.slice(0,guideStart) + buildHomeToolFinder(catalog) + html.slice(guideStart);
   }
 
   // Upgrade Product / Tool pages into 2-column buy-box layout
