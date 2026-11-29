@@ -44,13 +44,13 @@ jobs:
         run: node scripts/verify-build-output.mjs check
       - name: Verify blog output, metadata and featured image
         run: |
-          test -f dist/blog/cms-test/index.html
+          test -f dist/cms-test/index.html
           test -f dist/404.html
-          grep -q 'CMS BLOG RENDER VALIDATION' dist/blog/cms-test/index.html
-          grep -q 'CMS Blog SEO Title' dist/blog/cms-test/index.html
-          grep -q 'CMS Blog SEO Description' dist/blog/cms-test/index.html
-          grep -q '/assets/images/logo-header.png' dist/blog/cms-test/index.html
-          grep -q 'https://seogroupsbuytools.com/cms-custom-article/' dist/blog/cms-test/index.html
-          grep -q 'noindex,follow' dist/blog/cms-test/index.html
-          grep -q '/assets/images/cms-social-blog.png' dist/blog/cms-test/index.html
+          grep -q 'CMS BLOG RENDER VALIDATION' dist/cms-test/index.html
+          grep -q 'CMS Blog SEO Title' dist/cms-test/index.html
+          grep -q 'CMS Blog SEO Description' dist/cms-test/index.html
+          grep -q '/assets/images/logo-header.png' dist/cms-test/index.html
+          grep -q 'https://seogroupsbuytools.com/cms-custom-article/' dist/cms-test/index.html
+          grep -q 'noindex,follow' dist/cms-test/index.html
+          grep -q '/assets/images/cms-social-blog.png' dist/cms-test/index.html
           rm content/posts/cms-test.json
