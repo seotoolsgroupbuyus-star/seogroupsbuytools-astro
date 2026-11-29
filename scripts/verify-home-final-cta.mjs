@@ -22,7 +22,7 @@ const footerStyle=fs.readFileSync('dist/assets/style.css','utf8');
 assert.ok(footerStyle.includes('a.sgbt-footer-whatsapp'),'Footer WhatsApp dedicated CSS missing');
 for(const label of config.highlights)assert.ok(cta.includes(label),'Highlight missing: '+label);
 assert.ok(!cta.includes('10,000+')&&!cta.includes('24/7 support')&&!cta.includes('money-back guarantee'),'Old unsupported promotional claims leaked');
-assert.ok(homepage.includes('class="site-footer"'),'Original footer missing');
+assert.ok(homepage.includes('class="site-footer sgbt-premium-footer"'),'Original footer missing');
 const css=fs.readFileSync('dist/assets/style.css','utf8');
 assert.ok(css.includes('.sgbt-final__laptop')&&css.includes('.sgbt-final__visual')&&css.includes('max-width:560px'),'Responsive CSS visual missing');
 console.log('Approved final CTA verified, original WhatsApp & pricing preserved, no unsupported promotional claims.');
