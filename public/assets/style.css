@@ -3653,6 +3653,11 @@ html.js-reveal .reveal.visible {
 .sgbt-browse__get span{font-size:20px;font-weight:500;line-height:1}
 .sgbt-browse__details{align-self:flex-start;color:#0b4cbd!important;text-decoration:none!important;font-size:12px;font-weight:700;margin-top:11px}
 .sgbt-browse__details:hover{text-decoration:underline!important}
+/* Entire tool card opens its product page. Existing payment and detail links stay clickable above the overlay. */
+.sgbt-browse__identity::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;cursor:pointer}
+.sgbt-browse__identity:focus-visible::after{outline:3px solid #0a52ef;outline-offset:3px}
+.sgbt-browse__get,.sgbt-browse__details{position:relative;z-index:2}
+
 .sgbt-browse__actions{display:flex;gap:17px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:36px}
 .sgbt-browse__primary,.sgbt-browse__secondary,.sgbt-browse__show{display:inline-flex;align-items:center;justify-content:center;gap:16px;min-height:53px;padding:11px 24px;border-radius:28px;font-size:15px;font-weight:800;text-decoration:none!important;cursor:pointer;transition:transform .25s,background .25s,box-shadow .25s}
 .sgbt-browse__primary{background:#0752ed;color:#fff!important;border:1.5px solid #0752ed}
