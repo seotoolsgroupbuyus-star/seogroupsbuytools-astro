@@ -749,6 +749,17 @@ export function enhanceOutput(html, page, settingsInput = {}) {
   if (page.route === '/') {
     html = html.replace('<header class="site-header">','<header class="site-header sgbt-premium-nav">');
     html = html.replace('<footer class="site-footer">','<footer class="site-footer sgbt-premium-footer">');
+    // Remove dated, unverified footer savings claims without changing any links.
+    const footerStart = html.indexOf('<footer class="site-footer sgbt-premium-footer">');
+    const footerEnd = html.indexOf('</footer>', footerStart);
+    if (footerStart >= 0 && footerEnd > footerStart) {
+      const originalFooter = html.slice(footerStart, footerEnd + 9);
+      const cleanedFooter = originalFooter.replace(
+        'Affordable access to 50+ premium SEO, design, and marketing tools. Save 80-96% on individual subscriptions.',
+        'Explore ' + catalog.length + ' SEO, design, AI and marketing tool listings. Review current prices and access terms on each tool page.'
+      );
+      html = html.slice(0, footerStart) + cleanedFooter + html.slice(footerEnd + 9);
+    }
   }
 
   // Upgrade Product / Tool pages into 2-column buy-box layout
