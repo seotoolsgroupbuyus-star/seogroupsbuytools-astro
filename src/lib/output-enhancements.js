@@ -1,4 +1,5 @@
 import { existsSync } from 'node:fs';
+import { cleanRoute, redirects as legacyToCanonical } from './clean-routes.js';
 import { replaceHomepageHero } from './toolcookies-hero.js';
 import { loadCatalog, loadSettings, monogramDataUri, parseNumericPrice, formatDailyCost } from './catalog.js';
 import { buildProductFaqSchema, buildProductMainHtml, buildProductSidebarHtml } from './product-sections.js';
@@ -92,7 +93,7 @@ const architectureBridges = {
   },
 };
 function addArchitectureBridges(html, route) {
-  const bridge=architectureBridges[route];
+  const bridge = architectureBridges[route] || Object.entries(architectureBridges).find(([old]) => cleanRoute(old) === route)?.[1];
   if (!bridge || !/<main\b/i.test(html)) return html;
   const list=bridge.links.map(([href,label])=>'<li><a href="'+escAttr(href)+'">'+esc(label)+'</a></li>').join('');
   const section='<section class="content-section architecture-related" aria-label="Related articles">'
@@ -136,7 +137,7 @@ const workflowGuideProducts = {
 };
 
 function addWorkflowProductLinks(html, route) {
-  const destinations = workflowGuideProducts[route];
+  const destinations = workflowGuideProducts[route] || Object.entries(workflowGuideProducts).find(([old]) => cleanRoute(old) === route)?.[1];
   if (!destinations || !html.includes('</main>')) return html;
   const links = destinations.map(([href, label]) =>
     `<li><a href="${escAttr(href)}">${esc(label)}</a></li>`).join('');
@@ -654,7 +655,7 @@ export function enhanceOutput(html, page, settingsInput = {}) {
   }
 
   // Repair legacy unresolved links
-  if (linkSources.has(page.route)) {
+  if (linkSources.has(page.route) || [...linkSources].some(old => cleanRoute(old) === page.route)) {
     html = html.replace(/(<a\b[^>]*\bhref=")([^"]+)(")/gi, (full, before, url, after) => {
       const target = fixedLinks.get(url);
       return target ? before + target + after : full;
@@ -700,6 +701,14 @@ export function enhanceOutput(html, page, settingsInput = {}) {
     const slug = page.route.split('/').filter(Boolean).at(-1);
     const assetPath = '/assets/images/products/' + slug + '.svg';
     if (slug && existsSync('public' + assetPath)) schemaImage = assetPath;
+    else {
+      // Preserve the matching original image filename when a longer imported
+      // slug was shortened during canonical URL cleanup.
+      const oldSource = [...(Object.entries(legacyToCanonical))].find(([old, target]) => target === page.route)?.[0];
+      const oldSlug = oldSource?.split('/').filter(Boolean).at(-1);
+      const originalPath = oldSlug && '/assets/images/products/' + oldSlug + '.svg';
+      if (originalPath && existsSync('public' + originalPath)) schemaImage = originalPath;
+    }
   }
   if (schemaImage.startsWith('/') || /^https:\/\//i.test(schemaImage)) {
     try { product.image = [new URL(schemaImage, site + page.route).href]; } catch {}
