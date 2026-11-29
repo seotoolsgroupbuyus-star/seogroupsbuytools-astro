@@ -13,8 +13,8 @@
     "name": "Blaster Online Group Buy",
     "description": "Review Blaster Online shared access and confirm the exact SEO or marketing functions included in the current offer.",
     "price": "$5",
-    "image": "",
-    "imageAlt": "Blaster Online logo",
+    "image": "/assets/images/tools/blaster-online-local.svg",
+    "imageAlt": "Blaster Online brand mark",
     "buttonLabel": "Buy Now",
     "buttonUrl": "https://pay.seogroupsbuytools.com",
     "features": [
