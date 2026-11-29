@@ -1,5 +1,6 @@
 ---
 import renderPage from '../lib/render.js';
+import { cleanRoute, rewriteInternalUrls } from '../lib/clean-routes.js';
 import { enhanceOutput } from '../lib/output-enhancements.js';
 import renderBlog from '../lib/blog.js';
 import { getTrustPages } from '../lib/trust-pages.js';
@@ -47,13 +48,17 @@ export async function getStaticPaths() {
   }
   return [...all,...posts,...trustPages]
     .filter(page => typeof page.route === 'string' && typeof page.html === 'string' && page.route !== '/404/')
-    .map(page => ({
-      params: { slug: page.route === '/' ? undefined : page.route.replace(/^\/|\/$/g, '') },
-      props: { page, settings }
-    }));
-}
-const { page, settings } = Astro.props;
-const renderedHtml = enhanceOutput(renderPage(page,settings),page,settings);
+    .map(page => {
+      const oldRoute = page.route;
+      const newRoute = cleanRoute(oldRoute, !!page.productHero);
+      const outputPage = { ...page, route: newRoute };
+      return {
+        params: { slug: newRoute === '/' ? undefined : newRoute.replace(/^\\/|\\/$/g, '') },
+        props: { page: outputPage, settings, oldRoute }
+      };
+    });}
+const { page, settings, oldRoute } = Astro.props;
+const renderedHtml = rewriteInternalUrls(enhanceOutput(renderPage(page,settings),page,settings), oldRoute);
 
 ---
 <Fragment set:html={renderedHtml} />
