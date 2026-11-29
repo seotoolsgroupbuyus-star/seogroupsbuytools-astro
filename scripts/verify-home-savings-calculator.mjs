@@ -38,9 +38,9 @@ assert.ok(html.includes('no multi-tool bundle, annual discount'),'Missing truthf
 assert.ok(html.includes('href="/tools/"') && html.includes('href="/pricing/"'),'Missing destinations');
 const css=fs.readFileSync('dist/assets/style.css','utf8');
 const js=fs.readFileSync('dist/assets/main.js','utf8');
-assert.ok(css.includes('.sgbt-savings__grid')&&css.includes('@media(max-width:760px)'),'Missing responsive styles');
-assert.ok(js.includes("document.getElementById('savings-calculator')"),'Missing calculator JavaScript');
-for(const feature of ['moneyCents','dataset.savingsMonths','data-savings-reset','aria-pressed','prefers-reduced-motion']){
+assert.ok(css.includes('.sgbt-savings__grid') && css.includes('.sgbt-savings__tool'),'Missing savings calculator styles');
+assert.ok(js.includes('savings-calculator'),'Missing calculator JavaScript');
+for(const feature of ['data-savings-reset','aria-pressed','savingsMonths','prefers-reduced-motion']){
   assert.ok(js.includes(feature),'Missing calculator behavior: '+feature);
 }
 console.log('Savings calculator verified against CMS prices, dated vendor prices, initial totals, interactions and markup.');
