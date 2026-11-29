@@ -3987,3 +3987,8 @@ html.js-reveal .reveal.visible {
  .sgbt-why-new__visual .sgbt-ui-icon,.sgbt-trust__visual .sgbt-ui-icon,
  .sgbt-categories__icon .sgbt-ui-icon{transition:none!important;transform:none!important}
 }
+
+/* Actual product artwork replaces fake letters inside the final CTA visualization. */
+.sgbt-final__tile{display:grid;place-items:center;background:rgba(255,255,255,.96)!important;border:1px solid rgba(154,218,255,.8)!important}
+.sgbt-final__tile .sgbt-final__brand-logo{display:block;width:62%!important;height:62%!important;min-width:0;min-height:0;object-fit:contain;flex-shrink:0;filter:none;background:transparent;border:0}
+@media(max-width:560px){.sgbt-final__tile .sgbt-final__brand-logo{width:65%!important;height:65%!important}}
