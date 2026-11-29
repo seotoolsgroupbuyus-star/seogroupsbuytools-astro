@@ -764,7 +764,15 @@ export function enhanceOutput(html, page, settingsInput = {}) {
       const footerWithIcon = originalWhatsappSvg
         ? cleanedFooter.replace('💬 Chat on WhatsApp', originalWhatsappSvg.replace('<svg ', '<svg class="sgbt-whatsapp-icon" ') + ' Chat on WhatsApp')
         : cleanedFooter;
-      html = html.slice(0, footerStart) + footerWithIcon + html.slice(footerEnd + 9);
+      // Dedicated class avoids global .btn and footer-link rules shrinking the control.
+      const polishedFooter = footerWithIcon.replace(
+        /(<a\s+href="https:\/\/wa\.me\/[^"]+"\s+class="btn btn-primary")(?=\s)/,
+        '$1'
+      ).replace(
+        'class="btn btn-primary" target="_blank" rel="noopener"><svg class="sgbt-whatsapp-icon"',
+        'class="btn btn-primary sgbt-footer-whatsapp" target="_blank" rel="noopener"><svg class="sgbt-whatsapp-icon"'
+      );
+      html = html.slice(0, footerStart) + polishedFooter + html.slice(footerEnd + 9);
     }
   }
 
