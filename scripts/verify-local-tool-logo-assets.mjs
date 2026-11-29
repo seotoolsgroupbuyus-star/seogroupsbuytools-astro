@@ -11,7 +11,7 @@ for(const file of productFiles){
  const product=JSON.parse(fs.readFileSync(path.join(dir,file),'utf8'));
  const image=String(product.productHero?.image||'').trim();
  if(!image.startsWith('/assets/images/')){errors.push(file+' => missing/non-local image: '+image);continue;}
- if(/^(?:https?:)?\\/\\//i.test(image)){errors.push(file+' => external image URL: '+image);continue;}
+ if(image.startsWith('http://')||image.startsWith('https://')||image.startsWith('//')){errors.push(file+' => external image URL: '+image);continue;}
  if(image.includes('..')||image.includes('?')){errors.push(file+' => unsafe path: '+image);continue;}
  const local=path.join(root,'public',image.slice(1));
  if(!fs.existsSync(local)||!fs.statSync(local).isFile()){errors.push(file+' => file missing: '+local);continue;}
