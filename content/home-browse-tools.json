@@ -1,0 +1,49 @@
+{
+  "eyebrow": "POPULAR TOOLS",
+  "titleStart": "Browse Our",
+  "titleAccent": "Group Buy Tools",
+  "subtitle": "Explore SEO, design, AI writing and advertising tools with clear monthly shared-access prices.",
+  "featuredRoutes": [
+    "/ahrefs-group-buy/",
+    "/semrush-group-buy/",
+    "/moz-pro-group-buy/",
+    "/canva-pro-group-buy/",
+    "/spyfu-group-buy/",
+    "/surfer-seo-group-buy/",
+    "/quillbot-group-buy/",
+    "/adspy-group-buy/"
+  ],
+  "filters": [
+    {
+      "key": "all",
+      "label": "All Tools",
+      "icon": "grid"
+    },
+    {
+      "key": "seo-tools",
+      "label": "SEO Tools",
+      "icon": "search"
+    },
+    {
+      "key": "ai-writing-tools",
+      "label": "Content Tools",
+      "icon": "write"
+    },
+    {
+      "key": "spy-tools",
+      "label": "Ad Tools",
+      "icon": "megaphone"
+    },
+    {
+      "key": "design-tools",
+      "label": "Design Tools",
+      "icon": "palette"
+    },
+    {
+      "key": "more",
+      "label": "More",
+      "icon": "layers"
+    }
+  ],
+  "footerNote": "Access features and usage limits vary by tool and plan. Review the tool details before purchase."
+}
