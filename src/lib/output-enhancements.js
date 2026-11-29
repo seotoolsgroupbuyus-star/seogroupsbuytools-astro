@@ -743,7 +743,18 @@ export function enhanceOutput(html, page, settingsInput = {}) {
   if (page.route === '/') html = replaceHomeCompactGuide(html);
 
   // Homepage-only final CTA, with existing WhatsApp destination retained.
-  if (page.route === '/') html = replaceHomeFinalCta(html);
+  if (page.route === '/') {
+    html = replaceHomeFinalCta(html);
+    // Keep Why Choose Us as the second-last homepage section, immediately
+    // before the final CTA. Move the existing rendered block unchanged.
+    const whyMatch = html.match(/<section\b[^>]*\bid="sgbt-why"[^>]*>[\s\S]*?<\/section>/i);
+    const finalStart = html.indexOf('<section class="sgbt-final"');
+    if (!whyMatch || finalStart < 0) throw new Error('Unable to reorder homepage Why Choose Us and final CTA');
+    const whySection = whyMatch[0];
+    html = html.replace(whySection, '');
+    const insertionPoint = html.indexOf('<section class="sgbt-final"');
+    html = html.slice(0, insertionPoint) + whySection + '\n' + html.slice(insertionPoint);
+  }
 
   // Only homepage header/footer visual treatments; other routes are untouched.
   if (page.route === '/') {
