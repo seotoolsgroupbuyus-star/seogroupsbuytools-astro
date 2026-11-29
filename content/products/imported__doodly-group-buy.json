@@ -1,0 +1,117 @@
+{
+  "route": "/design-tools/doodly/",
+  "title": "Doodly Group Buy",
+  "description": "Explore Doodly group buy for whiteboard-style explainer videos. Confirm included assets, export quality and commercial-use terms before ordering.",
+  "html": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Doodly Group Buy — Whiteboard Animation Video Maker</title><meta name=\"description\" content=\"Explore Doodly group buy for whiteboard-style explainer videos. Confirm included assets, export quality and commercial-use terms before ordering.\"><link rel=\"canonical\" href=\"https://seogroupsbuytools.com/doodly-group-buy/\"><meta name=\"robots\" content=\"index, follow\"><meta property=\"og:type\" content=\"product\"><meta property=\"og:title\" content=\"Doodly Group Buy — Whiteboard Animation Video Maker\"><meta property=\"og:description\" content=\"Explore Doodly group buy for whiteboard-style explainer videos. Confirm included assets, export quality and commercial-use terms before ordering.\"><meta property=\"og:url\" content=\"https://seogroupsbuytools.com/doodly-group-buy/\"><meta property=\"og:site_name\" content=\"SEO Group Buy Tools\"><link rel=\"stylesheet\" href=\"/assets/style.css\"></head><body><header class=\"site-header\"><div class=\"container header-inner\"><a href=\"/\" class=\"logo\"><img src=\"/assets/images/logo-header.png\" alt=\"SEO Group Buy Tools\" class=\"logo-img\" width=\"180\" height=\"40\"></a><nav class=\"main-nav\" aria-label=\"Primary\"><ul class=\"nav-menu\"><li><a href=\"/\">Home</a></li><li><a href=\"/seo-tools/\">SEO Tools</a></li><li><a href=\"/design-tools/\">Design Tools</a></li><li><a href=\"/spy-tools/\">Spy Tools</a></li><li><a href=\"/ai-writing-tools/\">AI Writing</a></li><li><a href=\"/pricing/\">Pricing</a></li><li><a href=\"https://pay.seogroupsbuytools.com\" class=\"btn btn-primary nav-cta\">Get Started</a></li></ul></nav></div></header><section class=\"page-header-section page-header-section--tool product-hero\"><div class=\"container product-hero-grid\"><div class=\"product-hero-media\"><div class=\"product-hero-image-card\"><img src=\"/assets/images/tools/doodly-local.svg\" alt=\"Doodly logo\" class=\"product-hero-image\" width=\"280\" height=\"280\"></div></div><div class=\"product-hero-details\"><nav class=\"product-hero-breadcrumb\" aria-label=\"Breadcrumb\"><a href=\"/\">Home</a><span class=\"sep\">/</span><a href=\"/design-tools/\">Design Tools</a><span class=\"sep\">/</span><span>Doodly Group Buy</span></nav><span class=\"product-hero-badge\">Premium Group Buy</span><h1>Doodly Group Buy</h1><p class=\"product-hero-tagline\">Build whiteboard-style explainer videos with Doodly shared access for presentations and marketing content.</p><div class=\"product-hero-price-row\"><span class=\"product-hero-price\">$5<span>/mo</span></span></div><ul class=\"product-hero-trust\"><li>Managed Shared Access</li><li>Customer Support</li><li>Plan Details Before Checkout</li></ul><div class=\"product-hero-cta\"><a href=\"https://pay.seogroupsbuytools.com\" class=\"btn btn-success btn-lg product-buy-btn\">Buy Now</a><a href=\"/pricing/\" class=\"btn btn-outline btn-lg\">View Pricing</a></div></div></div></section><div class=\"container\"><div class=\"content-layout\"><main class=\"main-content content-article\" role=\"main\"></main></div></div><footer class=\"site-footer\"><div class=\"container\"><p>SEO Group Buy Tools</p></div></footer></body></html>",
+  "slug": "doodly",
+  "seoTitle": "Doodly Group Buy — Whiteboard Animation Video Maker",
+  "seoDescription": "Explore Doodly group buy for whiteboard-style explainer videos. Confirm included assets, export quality and commercial-use terms before ordering.",
+  "originalPageTitle": "Doodly Group Buy",
+  "originalSeoTitle": "Doodly Group Buy — Whiteboard Animation Video Maker",
+  "originalSeoDescription": "Explore Doodly group buy for whiteboard-style explainer videos. Confirm included assets, export quality and commercial-use terms before ordering.",
+  "productHero": {
+    "name": "Doodly Group Buy",
+    "description": "Build whiteboard-style explainer videos with Doodly shared access for presentations and marketing content.",
+    "price": "$5",
+    "image": "/assets/images/tools/doodly-local.svg",
+    "imageAlt": "Doodly logo",
+    "buttonLabel": "Buy Now",
+    "buttonUrl": "https://pay.seogroupsbuytools.com",
+    "features": [
+      "Managed shared access",
+      "Customer support",
+      "Review plan limits before ordering"
+    ]
+  },
+  "productData": {
+    "itemName": "Doodly",
+    "offerType": "Group Buy",
+    "overview": [
+      "Doodly is a whiteboard animation tool designed to create explainer videos using illustrated scenes, hand-drawn effects, characters and voiceover. It is often used for simple educational, promotional and presentation content.",
+      "The final result depends on script quality, pacing and asset selection. Check which characters, props, music and export options are included in the active plan, and verify the licence before using videos for clients or paid advertising."
+    ],
+    "workflows": [
+      {
+        "title": "Storyboard the explanation",
+        "summary": "Write a concise script and divide it into scenes so each drawing supports one clear point."
+      },
+      {
+        "title": "Build illustrated scenes",
+        "summary": "Choose relevant characters, props and backgrounds, keeping visual consistency across the sequence."
+      },
+      {
+        "title": "Add narration and timing",
+        "summary": "Record or import voiceover, align drawing animations with the narration and adjust scene duration."
+      },
+      {
+        "title": "Export and review",
+        "summary": "Check resolution, audio levels and visual pacing, then verify asset rights before publishing."
+      }
+    ],
+    "fairUseLimits": "Included characters, props, hand styles, music, export quality and commercial-use permissions depend on the current Doodly plan. Shared access may restrict downloads and private project storage.",
+    "bestFit": [
+      "Educators making simple explainer videos",
+      "Marketers creating illustrated product or process explainers",
+      "Creators who prefer a template-based whiteboard animation workflow"
+    ],
+    "whenToSkip": [
+      "You need realistic 3D animation or advanced compositing",
+      "Your project requires custom character rigs and precise motion control",
+      "You need exclusive assets or private team project permissions"
+    ],
+    "buyingCheck": [
+      "Confirm available characters, props and music assets",
+      "Check export resolution, watermark and video length limits",
+      "Review commercial-use rights for included artwork and audio"
+    ],
+    "whyBuyHighlights": [
+      "Focused on whiteboard-style explainer videos",
+      "Combines illustrated scenes with narration and timing",
+      "Best for simple visual explanations rather than advanced animation"
+    ],
+    "comparisonRows": [
+      {
+        "criterion": "Video style",
+        "direct": "Whiteboard and illustrated explainer scenes",
+        "shared": "Shared access to available templates and assets"
+      },
+      {
+        "criterion": "Editing control",
+        "direct": "Template-driven scene and timing controls",
+        "shared": "Confirm current tool limits"
+      },
+      {
+        "criterion": "Asset licensing",
+        "direct": "Vendor plan and asset terms",
+        "shared": "Check commercial rights for each asset"
+      },
+      {
+        "criterion": "Best fit",
+        "direct": "Regular explainer production",
+        "shared": "Simple non-sensitive video projects"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What is Doodly used for?",
+        "answerHtml": "<p>Doodly is a whiteboard animation tool for creating illustrated explainer and presentation videos.</p>"
+      },
+      {
+        "question": "Can I add my own voiceover?",
+        "answerHtml": "<p>Voiceover options depend on the active version and plan. Confirm supported audio import and recording features.</p>"
+      },
+      {
+        "question": "Are all characters and props included?",
+        "answerHtml": "<p>The included asset library varies by plan. Check which characters, props and scenes are available.</p>"
+      },
+      {
+        "question": "Can I use Doodly videos commercially?",
+        "answerHtml": "<p>Commercial use depends on the plan and asset licences. Verify rights before using videos in client work or advertising.</p>"
+      },
+      {
+        "question": "Does it make 3D animations?",
+        "answerHtml": "<p>Doodly is designed for whiteboard-style illustrated animation, not full 3D character animation.</p>"
+      }
+    ]
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "route": "/tools/crunchyroll/",
+  "title": "Crunchyroll Group Buy",
+  "description": "Review Crunchyroll group buy access for anime streaming. Confirm supported regions, account rules, catalogue availability and simultaneous-stream limits.",
+  "html": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Crunchyroll Group Buy — Anime Streaming Access</title><meta name=\"description\" content=\"Review Crunchyroll group buy access for anime streaming. Confirm supported regions, account rules, catalogue availability and simultaneous-stream limits.\"><link rel=\"canonical\" href=\"https://seogroupsbuytools.com/crunchyroll-group-buy/\"><meta name=\"robots\" content=\"index, follow\"><meta property=\"og:type\" content=\"product\"><meta property=\"og:title\" content=\"Crunchyroll Group Buy — Anime Streaming Access\"><meta property=\"og:description\" content=\"Review Crunchyroll group buy access for anime streaming. Confirm supported regions, account rules, catalogue availability and simultaneous-stream limits.\"><meta property=\"og:url\" content=\"https://seogroupsbuytools.com/crunchyroll-group-buy/\"><meta property=\"og:site_name\" content=\"SEO Group Buy Tools\"><link rel=\"stylesheet\" href=\"/assets/style.css\"></head><body><header class=\"site-header\"><div class=\"container header-inner\"><a href=\"/\" class=\"logo\"><img src=\"/assets/images/logo-header.png\" alt=\"SEO Group Buy Tools\" class=\"logo-img\" width=\"180\" height=\"40\"></a><nav class=\"main-nav\" aria-label=\"Primary\"><ul class=\"nav-menu\"><li><a href=\"/\">Home</a></li><li><a href=\"/seo-tools/\">SEO Tools</a></li><li><a href=\"/design-tools/\">Design Tools</a></li><li><a href=\"/spy-tools/\">Spy Tools</a></li><li><a href=\"/ai-writing-tools/\">AI Writing</a></li><li><a href=\"/pricing/\">Pricing</a></li><li><a href=\"https://pay.seogroupsbuytools.com\" class=\"btn btn-primary nav-cta\">Get Started</a></li></ul></nav></div></header><section class=\"page-header-section page-header-section--tool product-hero\"><div class=\"container product-hero-grid\"><div class=\"product-hero-media\"><div class=\"product-hero-image-card\"><img src=\"/assets/images/tools/crunchyroll-group-buy-logo.png\" alt=\"Crunchyroll logo\" class=\"product-hero-image\" width=\"280\" height=\"280\"></div></div><div class=\"product-hero-details\"><nav class=\"product-hero-breadcrumb\" aria-label=\"Breadcrumb\"><a href=\"/\">Home</a><span class=\"sep\">/</span><a href=\"/tools/\">Marketing Tools</a><span class=\"sep\">/</span><span>Crunchyroll Group Buy</span></nav><span class=\"product-hero-badge\">Premium Group Buy</span><h1>Crunchyroll Group Buy</h1><p class=\"product-hero-tagline\">Explore Crunchyroll shared access for anime streaming and a catalogue of series and films.</p><div class=\"product-hero-price-row\"><span class=\"product-hero-price\">$5<span>/mo</span></span></div><ul class=\"product-hero-trust\"><li>Managed Shared Access</li><li>Customer Support</li><li>Plan Details Before Checkout</li></ul><div class=\"product-hero-cta\"><a href=\"https://pay.seogroupsbuytools.com\" class=\"btn btn-success btn-lg product-buy-btn\">Buy Now</a><a href=\"/pricing/\" class=\"btn btn-outline btn-lg\">View Pricing</a></div></div></div></section><div class=\"container\"><div class=\"content-layout\"><main class=\"main-content content-article\" role=\"main\"></main></div></div><footer class=\"site-footer\"><div class=\"container\"><p>SEO Group Buy Tools</p></div></footer></body></html>",
+  "slug": "crunchyroll",
+  "seoTitle": "Crunchyroll Group Buy — Anime Streaming Access",
+  "seoDescription": "Review Crunchyroll group buy access for anime streaming. Confirm supported regions, account rules, catalogue availability and simultaneous-stream limits.",
+  "originalPageTitle": "Crunchyroll Group Buy",
+  "originalSeoTitle": "Crunchyroll Group Buy — Anime Streaming Access",
+  "originalSeoDescription": "Review Crunchyroll group buy access for anime streaming. Confirm supported regions, account rules, catalogue availability and simultaneous-stream limits.",
+  "productHero": {
+    "name": "Crunchyroll Group Buy",
+    "description": "Explore Crunchyroll shared access for anime streaming and a catalogue of series and films.",
+    "price": "$5",
+    "image": "/assets/images/tools/crunchyroll-group-buy-logo.png",
+    "imageAlt": "Crunchyroll logo",
+    "buttonLabel": "Buy Now",
+    "buttonUrl": "https://pay.seogroupsbuytools.com",
+    "features": [
+      "Managed shared access",
+      "Customer support",
+      "Review plan limits before ordering"
+    ]
+  },
+  "productData": {
+    "itemName": "Crunchyroll",
+    "offerType": "Group Buy",
+    "overview": [
+      "Crunchyroll is a streaming service focused on anime series and films, with catalogue availability that can vary by country and licensing rights. Viewers use it to follow seasonal releases, discover older series and watch supported titles on compatible devices.",
+      "A shared account may have profile, simultaneous-stream and region restrictions. Confirm the current access method and do not assume that every title, language track or premium feature is available in every location."
+    ],
+    "workflows": [
+      {
+        "title": "Check catalogue availability",
+        "summary": "Search for the series or film you want and verify that it is available in your region before subscribing."
+      },
+      {
+        "title": "Set viewing preferences",
+        "summary": "Review supported subtitles, audio languages and playback settings for the titles you plan to watch."
+      },
+      {
+        "title": "Use a compatible device",
+        "summary": "Confirm that the supplied access method works with your television, browser or mobile device."
+      },
+      {
+        "title": "Respect account limits",
+        "summary": "Follow the provider's profile, concurrent-stream and account-sharing rules and avoid changing shared account settings."
+      }
+    ],
+    "fairUseLimits": "Regional catalogue rights, video quality, offline downloads, profile options and simultaneous streams depend on the current subscription tier. Shared access may have concurrent-use and device restrictions.",
+    "bestFit": [
+      "Anime viewers checking a specific regional catalogue",
+      "Users who can follow shared profile and device rules",
+      "Viewers who do not require private watch history"
+    ],
+    "whenToSkip": [
+      "You need a private account and individual watch profile",
+      "Your favourite title is unavailable in your region",
+      "You require guaranteed simultaneous playback across several devices"
+    ],
+    "buyingCheck": [
+      "Confirm catalogue availability for your country",
+      "Check supported devices, stream quality and concurrent-use limits",
+      "Review account-sharing and regional terms before ordering"
+    ],
+    "whyBuyHighlights": [
+      "Focused anime catalogue across supported regions",
+      "Useful for checking seasonal and back-catalogue titles",
+      "Playback and availability depend on region and plan"
+    ],
+    "comparisonRows": [
+      {
+        "criterion": "Catalogue",
+        "direct": "Region- and licence-dependent titles",
+        "shared": "Confirm title availability before purchase"
+      },
+      {
+        "criterion": "Profiles",
+        "direct": "Personal profile and watch history",
+        "shared": "Shared profiles may be visible to others"
+      },
+      {
+        "criterion": "Playback",
+        "direct": "Plan-specific streams and device support",
+        "shared": "Concurrent-use limits may apply"
+      },
+      {
+        "criterion": "Best fit",
+        "direct": "Private ongoing viewing",
+        "shared": "Occasional viewing after compatibility checks"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What is Crunchyroll?",
+        "answerHtml": "<p>Crunchyroll is a streaming service focused on anime series and films.</p>"
+      },
+      {
+        "question": "Are all anime titles available worldwide?",
+        "answerHtml": "<p>No. Streaming rights and catalogue availability vary by region and title.</p>"
+      },
+      {
+        "question": "Can I watch on multiple devices?",
+        "answerHtml": "<p>Device support and simultaneous streams depend on the plan and shared-account rules.</p>"
+      },
+      {
+        "question": "Will I have a private watch profile?",
+        "answerHtml": "<p>Do not assume a private profile or watch history in a shared account. Confirm the supplied setup.</p>"
+      },
+      {
+        "question": "Can I download episodes offline?",
+        "answerHtml": "<p>Offline downloads depend on the subscription tier, device and current account permissions.</p>"
+      }
+    ]
+  }
+}
