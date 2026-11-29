@@ -290,5 +290,26 @@
     processSection.classList.add('sgbt-hiw--motion');
   }
 
+
+  // Approved price comparison: one-time scroll entrance without concealing
+  // table content when JavaScript, observers or reduced-motion handling fail.
+  const comparisonSection = document.getElementById('official-subscription-comparison');
+  if (comparisonSection && 'IntersectionObserver' in window &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const comparisonParts = comparisonSection.querySelectorAll(
+      '.sgbt-pricecmp__heading, .sgbt-pricecmp__table-scroll, .sgbt-pricecmp__bottom'
+    );
+    const comparisonObserver = new IntersectionObserver(function (entries, observer) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('sgbt-pricecmp--visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.05, rootMargin: '0px 0px 70px 0px' });
+    comparisonParts.forEach(function (part) { comparisonObserver.observe(part); });
+    comparisonSection.classList.add('sgbt-pricecmp--motion');
+  }
+
 })();
 
