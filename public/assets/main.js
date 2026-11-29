@@ -497,5 +497,26 @@
     homeCategories.classList.add('sgbt-categories--motion');
   }
 
+
+  // Approved featured catalog scroll reveal, with content always visible
+  // without scripting/IntersectionObserver or when reduced-motion is enabled.
+  const browseSection = document.querySelector('.sgbt-browse[data-curated-catalog]');
+  if (browseSection && 'IntersectionObserver' in window &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const browseParts = browseSection.querySelectorAll(
+      '.sgbt-browse__heading, .sgbt-browse__card, .sgbt-browse__actions'
+    );
+    const browseObserver = new IntersectionObserver(function (entries, active) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('sgbt-browse--visible');
+          active.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.04, rootMargin: '0px 0px 70px 0px' });
+    browseParts.forEach(function (part) { browseObserver.observe(part); });
+    browseSection.classList.add('sgbt-browse--motion');
+  }
+
 })();
 
