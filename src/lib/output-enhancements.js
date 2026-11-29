@@ -10,6 +10,7 @@ import { replaceWhyChooseUs } from './home-why-choose-us.js';
 import { replaceHomeCategories } from './home-tool-categories.js';
 import { buildBrowseTools } from './home-browse-tools.js';
 import { redesignHomepagePricing } from './home-pricing-redesign.js';
+import { redesignHomeGuide } from './home-guide-redesign.js';
 import { loadCatalog, loadSettings, monogramDataUri, parseNumericPrice, formatDailyCost } from './catalog.js';
 import { buildProductFaqSchema, buildProductMainHtml, buildProductSidebarHtml } from './product-sections.js';
 
@@ -736,6 +737,9 @@ export function enhanceOutput(html, page, settingsInput = {}) {
     }
     html = html.slice(0,guideStart) + buildHomeAccessTrust(settings) + html.slice(guideStart);
   }
+
+  // Approved homepage guide introduction; retain the complete original article.
+  if (page.route === '/') html = redesignHomeGuide(html);
 
   // Upgrade Product / Tool pages into 2-column buy-box layout
   if (page.productHero) {
