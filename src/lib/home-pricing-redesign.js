@@ -2,27 +2,25 @@ import { uiIcon } from './home-ui-icons.js';
 // Homepage-only premium pricing redesign. The /pricing/ page keeps its
 // existing comparison layout. Plan prices, names and checkout URLs come from CMS.
 const esc = s => String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-const summary={
- basic:['Core SEO tool selection','Browser extension where supported','Email support'],
- pro:['SEO and design tool selection','Extension and cloud access where supported','Priority support as specified in plan'],
- agency:['Broader tool selection','Team options where supported','Review tool-specific access terms']
-};
 export function redesignHomepagePricing(html,settings) {
  const plans=Array.isArray(settings.plans)?settings.plans:[];
- if(plans.length!==3 || !['basic','pro','agency'].every(id=>plans.some(p=>p.id===id)))throw Error('Expected CMS Basic, Pro and Agency pricing plans');
- const cards=['basic','pro','agency'].map((id,i)=>{
-   const plan=plans.find(p=>p.id===id),popular=!!plan.popular;
+ if(plans.length!==6 || !['essential','creative','writing','growth','ahrefs','ultimate'].every(id=>plans.some(p=>p.id===id)))throw Error('Expected six source-matched CMS plans');
+ const cards=plans.map((plan,i)=>{
+   const id=plan.id,popular=!!plan.popular;
    const base=String(settings.paymentBaseUrl||'https://pay.seogroupsbuytools.com').replace(/\/$/,'');
    const checkout=plan.checkoutUrl||base;
    if(!/^https:\/\/pay\.seogroupsbuytools\.com(?:\/|$)/.test(checkout))throw Error('Unexpected checkout domain in CMS plan '+id);
-   const features=summary[id].map(text=>'<li><span aria-hidden="true">✓</span>'+esc(text)+'</li>').join('');
+   const featured=(plan.features||[]).map(text=>'<li><span aria-hidden="true">✓</span>'+esc(text)+'</li>').join('');
+   const tools=(plan.includedTools||[]).map(tool=>'<li>'+esc(tool)+'</li>').join('');
+   const features=featured + '<li class="sgbt-pricing__included-toggle"><details><summary>View all '+(plan.includedTools||[]).length+' included tools</summary><ul class="sgbt-plan-tool-list">'+tools+'</ul></details></li>';
    return `<article class="sgbt-pricing__card sgbt-pricing__card--${id}${popular?' sgbt-pricing__card--popular':''}" style="--pricing-index:${i}">
      ${popular?`<div class="sgbt-pricing__popular-badge">${uiIcon('crown',17)} POPULAR PLAN</div>`:''}
      <div class="sgbt-pricing__top">
-       <span class="sgbt-pricing__icon">${uiIcon(id,32)}</span>
+       <span class="sgbt-pricing__icon">${uiIcon(id==='ahrefs'?'crown':id==='creative'?'palette':id==='writing'?'pen-tool':id==='ultimate'?'layers':id==='growth'?'rocket':'search',32)}</span>
        <div><div class="sgbt-pricing__name"><h3>${esc(plan.name)}</h3><span>${esc(plan.badge||'Plan')}</span></div>
        <div class="sgbt-pricing__price"><strong>${esc(plan.price)}</strong><span>${esc(plan.period||'/month')}</span></div></div>
      </div>
+     <p class="sgbt-pricing__description">${esc(plan.difference||"")}</p>
      <ul class="sgbt-pricing__features">${features}</ul>
      <a href="${esc(checkout)}" class="sgbt-pricing__choose" target="_blank" rel="noopener">Choose ${esc(plan.name)} <span aria-hidden="true">→</span></a>
    </article>`;
@@ -39,8 +37,8 @@ export function redesignHomepagePricing(html,settings) {
        <h2 id="sgbt-pricing-heading">Group Buy SEO Tools <em>Pricing &amp; Plans</em></h2>
        <p>Choose a plan that fits your workflow. Review included tools and access terms before ordering.</p>
      </div>
-     <div class="sgbt-pricing__grid">${cards}</div>
-     <p class="sgbt-pricing__note">ⓘ Features and tool availability depend on plan. Verify access details before payment.</p>
+     <div class="sgbt-pricing__grid sgbt-pricing__grid--six">${cards}</div>
+     <p class="sgbt-pricing__note">ⓘ Included-tool lists match the sister site. Actual access methods, trial eligibility and billing terms must be confirmed in our payment portal before ordering.</p>
      <div class="sgbt-pricing__actions"><a href="/tools/" class="sgbt-pricing__primary">Explore All Tools <span aria-hidden="true">→</span></a><a href="#pricing-comparison" class="sgbt-pricing__secondary">Compare Features <span aria-hidden="true">→</span></a></div>
    `;
  // Keep the existing detailed plan comparison, CMS content and policy note.
