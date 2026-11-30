@@ -113,5 +113,8 @@
         "answerHtml": "<p>It can assist with drafting, but search performance depends on relevance, accuracy, originality and how well the page satisfies the query.</p>"
       }
     ]
-  }
+  },
+  "contentGroups": [],
+  "editorContent": [],
+  "sections": []
 }
