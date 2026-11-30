@@ -4054,3 +4054,24 @@ html.js-reveal .reveal.visible {
 @media(max-width:990px){.sgbt-pricing__grid--six{grid-template-columns:repeat(2,minmax(0,1fr));max-width:none;margin-top:36px;gap:21px}}
 @media(max-width:640px){.sgbt-pricing__grid--six{grid-template-columns:1fr;max-width:450px;gap:23px;margin-left:auto;margin-right:auto}.sgbt-pricing__grid--six .sgbt-pricing__card{height:410px;min-height:410px}.sgbt-pricing__face{padding:20px 17px 17px}.sgbt-pricing__grid--six .sgbt-pricing__name h3{font-size:22px}}
 @media(prefers-reduced-motion:reduce){.sgbt-pricing__flip-inner{transition:none}}
+
+/* Final compact plan cards — reverse face is the complete, scrollable CMS tool list. */
+.sgbt-pricing__grid--six{gap:16px}
+.sgbt-pricing__grid--six .sgbt-pricing__card{height:386px;min-height:386px;border-radius:16px;isolation:isolate}
+.sgbt-pricing__grid--six .sgbt-pricing__face{padding:19px 18px 16px;border-radius:15px}
+.sgbt-pricing__grid--six .sgbt-pricing__name h3{font-size:clamp(18px,1.65vw,22px);font-weight:750}
+.sgbt-pricing__grid--six .sgbt-pricing__price strong{font-size:clamp(29px,2.6vw,36px)}
+.sgbt-pricing__grid--six .sgbt-pricing__top{gap:10px;padding-bottom:10px}
+.sgbt-pricing__grid--six .sgbt-pricing__icon{width:42px!important;height:42px!important;flex-basis:42px!important}
+.sgbt-pricing__grid--six .sgbt-pricing__features{gap:9px;padding:12px 0}
+.sgbt-pricing__grid--six .sgbt-pricing__features li{font-size:12.5px;line-height:1.45}
+.sgbt-pricing__grid--six .sgbt-pricing__description{margin-top:10px}
+.sgbt-pricing__grid--six .sgbt-pricing__back{background:#fff}
+.sgbt-pricing__back-hint{font-size:11px;color:#58708e;margin:10px 0 0;line-height:1.35}
+.sgbt-pricing__back .sgbt-plan-tool-list{columns:2;column-gap:12px;flex:1;overflow-y:auto!important;overflow-x:hidden!important;max-height:none!important;padding:4px 0!important;margin:7px 0 0!important}
+.sgbt-pricing__back .sgbt-plan-tool-list li{break-inside:avoid;padding:5px 4px!important;font-size:11.5px;line-height:1.35}
+.sgbt-pricing__card.is-flipped .sgbt-pricing__front{visibility:hidden}
+.sgbt-pricing__card:not(.is-flipped) .sgbt-pricing__back{visibility:hidden}
+.sgbt-pricing__card.is-flipped .sgbt-pricing__back{visibility:visible}
+.sgbt-pricing__grid--six .sgbt-pricing__card.is-flipped .sgbt-pricing__flip-inner{transform:rotateY(180deg)}
+@media(max-width:640px){.sgbt-pricing__grid--six .sgbt-pricing__card{height:390px;min-height:390px}.sgbt-pricing__back .sgbt-plan-tool-list{columns:2}}
