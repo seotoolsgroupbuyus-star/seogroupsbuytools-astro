@@ -61,7 +61,7 @@ export async function getStaticPaths() {
       };
     });}
 const { page, settings, oldRoute } = Astro.props;
-const renderedHtml = rewriteInternalUrls(enhanceOutput(renderPage(page,settings),page,settings), oldRoute);
+const renderedHtml = rewriteInternalUrls(enhanceOutput(renderPage(page,settings),page,settings), oldRoute, settings.siteUrl, page.route);
 
 ---
 <Fragment set:html={renderedHtml} />
