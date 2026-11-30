@@ -32,7 +32,7 @@ export function buildOfficialPriceComparison(catalog) {
   <div class="sgbt-pricecmp__inner">
     <div class="sgbt-pricecmp__heading">
       <p class="sgbt-pricecmp__eyebrow"><span aria-hidden="true"></span> PRICE COMPARISON</p>
-      <h2 id="sgbt-pricecmp-title">Group Buy vs <em>Official Subscription</em></h2>
+      <h2 id="sgbt-pricecmp-title">Group Buy SEO Tool Prices vs <em>Official Subscriptions</em></h2>
       <p>Compare monthly subscription prices and shared-access terms before choosing a tool.</p>
     </div>
     <div class="sgbt-pricecmp__table-scroll" role="region" aria-label="Tool subscription pricing comparison" tabindex="0">
