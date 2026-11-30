@@ -113,5 +113,8 @@
         "answerHtml": "<p>File tools and upload limits depend on the available plan and current account permissions. Check before planning a file-based workflow.</p>"
       }
     ]
-  }
+  },
+  "contentGroups": [],
+  "editorContent": [],
+  "sections": []
 }
