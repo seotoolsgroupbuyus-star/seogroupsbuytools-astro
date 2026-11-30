@@ -113,5 +113,8 @@
         "answerHtml": "<p>It may help with defined reporting tasks, but agencies should confirm client separation, user permissions and export limits.</p>"
       }
     ]
-  }
+  },
+  "contentGroups": [],
+  "editorContent": [],
+  "sections": []
 }
