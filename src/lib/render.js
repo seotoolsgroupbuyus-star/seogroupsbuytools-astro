@@ -139,7 +139,8 @@ export function renderPage(page,settings={}) {
     }
     ops.push({source,at,edit});
   };
-  if(typeof page.title==='string' && page.originalPageTitle!==undefined && page.title!==page.originalPageTitle) {
+  // SEO title and on-page H1 are separate: metadata-only edits must never rename an approved heading.
+  if(typeof page.title==='string' && page.originalPageTitle!==undefined && page.title!==page.originalPageTitle && page.title!==page.seoTitle) {
     const source=page.html.match(/<h1\b[^>]*>[\s\S]*?<\/h1>/i)?.[0];
     if(source)add(source,page.html.indexOf(source),s=>innerReplace(s,page.title));
   }
