@@ -34,7 +34,7 @@ export function redesignHomepagePricing(html,settings) {
            <div><strong>${esc(plan.name)}</strong><span>${total} included tools</span></div>
            <button type="button" class="sgbt-pricing__back-button" data-plan-show-front aria-label="Back to ${esc(plan.name)} price and details">← Back</button>
          </div>
-         <ul class="sgbt-plan-tool-list">${tools}</ul>
+         <p class="sgbt-pricing__back-hint">Complete list of ${total} tools · Scroll to see every tool</p><ul class="sgbt-plan-tool-list" aria-label="All ${total} tools included in ${esc(plan.name)}">${tools}</ul>
          <p class="sgbt-pricing__back-note">Check current access and usage limits before ordering.</p>
        </div>
      </div>
