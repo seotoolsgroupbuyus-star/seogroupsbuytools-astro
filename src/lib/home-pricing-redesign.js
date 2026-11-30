@@ -33,7 +33,7 @@ export function redesignHomepagePricing(html,settings) {
      <div class="sgbt-plan-accent" aria-hidden="true"></div><header class="sgbt-source-plan-head">
        <div class="sgbt-source-plan-name"><span class="sgbt-plan-eyebrow">${esc(plan.badge||label)}</span><h3>${esc(plan.name)}</h3><p>${esc(label)}</p></div>
      </header>
-     <div class="sgbt-source-plan-price"><strong>${esc(plan.price)}</strong><span>${esc(plan.period||'/month')}</span></div>
+     <div class="sgbt-source-plan-price"><strong>${esc(plan.price)}</strong><span>${esc(plan.period||'/month')}</span></div>\n     ${plan.introOffer?`<p class="sgbt-plan-intro-offer">${esc(plan.introOffer)}</p>`:'' }
      <p class="sgbt-pricing__description">${esc(plan.difference||'')}</p>
      <ul class="sgbt-pricing__features">${features}</ul>
      <details class="sgbt-source-included" data-plan-included>
