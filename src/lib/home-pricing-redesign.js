@@ -36,7 +36,7 @@ export function redesignHomepagePricing(html,settings) {
    <div class="container sgbt-pricing__inner">
      <div class="sgbt-pricing__heading">
        <p class="sgbt-pricing__eyebrow"><span aria-hidden="true"></span> PRICING PLANS</p>
-       <h2 id="sgbt-pricing-heading">Simple, <em>Transparent Pricing</em></h2>
+       <h2 id="sgbt-pricing-heading">Group Buy SEO Tools <em>Pricing &amp; Plans</em></h2>
        <p>Choose a plan that fits your workflow. Review included tools and access terms before ordering.</p>
      </div>
      <div class="sgbt-pricing__grid">${cards}</div>
