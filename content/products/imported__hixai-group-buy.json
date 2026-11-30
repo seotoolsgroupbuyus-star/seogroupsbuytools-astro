@@ -113,5 +113,8 @@
         "answerHtml": "<p>No. Verify claims, sources and technical details before publishing any AI-generated text.</p>"
       }
     ]
-  }
+  },
+  "contentGroups": [],
+  "editorContent": [],
+  "sections": []
 }
