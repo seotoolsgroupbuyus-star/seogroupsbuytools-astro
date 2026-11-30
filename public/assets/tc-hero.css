@@ -126,3 +126,90 @@
 @media(max-width:780px){.tc-hero{padding:57px 18px 60px;min-height:0}.tc-hero .wrap.hero__in{display:flex;flex-direction:column;text-align:center;gap:0}.tc-hero .sgbt-hero-premium__intro{align-self:center;margin:0 auto 16px}.tc-hero .hero__kicker{align-self:center}.tc-hero .hero__title{margin:12px auto 15px}.tc-hero .lead.hero__lead{margin:auto}.tc-hero .hero__cta{justify-content:center;margin:23px auto}.tc-hero .sgbt-hero-premium__showcase{width:100%;max-width:560px;margin:19px auto}.tc-hero .hero-finder{width:100%;margin:20px auto}.tc-hero .hero__trust{justify-content:center}}
 @media(max-width:430px){.tc-hero .hero__title{font-size:38px}.tc-hero .sgbt-hero-premium__showcase{border-radius:22px}.tc-hero .sgbt-hero-premium__showcase-head strong{font-size:20px}.tc-hero .sgbt-hero-premium__product{padding:8px}.tc-hero .hero__cta{gap:9px}.tc-hero .btn{padding:0 17px}}
 @media(prefers-reduced-motion:reduce){.tc-hero .sgbt-hero-premium__product{transition:none}}
+
+
+/* Hero readability pass: coherent navy / royal-blue / teal palette.
+   All selectors are scoped to homepage hero so other pages retain their styling. */
+#home-hero.tc-hero {
+  --hero-ink:#102449;
+  --hero-muted:#314563;
+  --hero-blue:#1559d6;
+  --hero-teal:#087b71;
+  --hero-border:#c4d7ee;
+  color:var(--hero-ink);
+  background:radial-gradient(ellipse at 88% 19%,rgba(178,222,248,.55),transparent 41%),
+    radial-gradient(ellipse at 5% 87%,rgba(204,241,233,.55),transparent 40%),
+    linear-gradient(125deg,#f2f7ff 0%,#fff 51%,#edf7f7 100%);
+}
+#home-hero.tc-hero .sgbt-hero-premium__intro{
+  background:#e9f7f4;border-color:#a9d8d1;color:#075b54;
+}
+#home-hero.tc-hero .sgbt-hero-premium__intro span{color:#087b71}
+#home-hero.tc-hero .hero__kicker{color:#234b86;font-weight:750}
+#home-hero.tc-hero .hero__kicker span{color:#3f638f}
+#home-hero.tc-hero .hero__title,
+#home-hero.tc-hero .hero__title .w {color:#102449}
+#home-hero.tc-hero .hero__title em,
+#home-hero.tc-hero .hero__title em .w,
+#home-hero.tc-hero .hero__title .hero-highlight,
+#home-hero.tc-hero .hero__title .hero-highlight .w{color:#1559d6}
+#home-hero.tc-hero .hero__for{color:#304563}
+#home-hero.tc-hero .rot{color:#1559d6}
+#home-hero.tc-hero .lead.hero__lead{
+  color:#314563;font-weight:500;line-height:1.65;opacity:1
+}
+#home-hero.tc-hero .btn--brand,
+#home-hero.tc-hero .search__submit,
+#home-hero.tc-hero .finder-btn--primary{
+  background:#1559d6;color:#fff;border-color:#1559d6
+}
+#home-hero.tc-hero .btn--brand:hover,
+#home-hero.tc-hero .search__submit:hover,
+#home-hero.tc-hero .finder-btn--primary:hover{background:#0e45ad;color:#fff}
+#home-hero.tc-hero .btn--ghost{
+  background:#fff;border:1.5px solid #7da7e3;color:#124aab
+}
+#home-hero.tc-hero .btn--ghost:hover{background:#eaf2ff;color:#103f94}
+#home-hero.tc-hero .sgbt-hero-premium__showcase{
+  background:rgba(255,255,255,.96);border-color:#c8d9ef;
+  box-shadow:0 25px 60px rgba(25,68,127,.16)
+}
+#home-hero.tc-hero .sgbt-hero-premium__showcase-head small{color:#086e67}
+#home-hero.tc-hero .sgbt-hero-premium__showcase-head strong{color:#102449}
+#home-hero.tc-hero .sgbt-hero-premium__live{background:#ddf5ec;color:#086346}
+#home-hero.tc-hero .sgbt-hero-premium__product{
+  background:#f8fbff;border-color:#d6e3f2
+}
+#home-hero.tc-hero .sgbt-hero-premium__product>span b{color:#142b4d}
+#home-hero.tc-hero .sgbt-hero-premium__product>span small{color:#415878}
+#home-hero.tc-hero .sgbt-hero-premium__product>strong{color:#086c58}
+#home-hero.tc-hero .search{
+  background:#fff;border-color:#a8c0e1;box-shadow:0 12px 32px rgba(25,68,127,.13)
+}
+#home-hero.tc-hero .search-icon{color:#235ca9}
+#home-hero.tc-hero .search input,
+#home-hero.tc-hero .search input::placeholder{color:#243b5d;opacity:1}
+#home-hero.tc-hero .hero-finder__label,
+#home-hero.tc-hero .hero__trust{color:#304563}
+#home-hero.tc-hero .finder-chip{
+  background:#fff;border-color:#afc8e7;color:#164a98
+}
+#home-hero.tc-hero .finder-chip:hover{background:#eaf2ff;border-color:#1559d6}
+#home-hero.tc-hero .trust-check{color:#087b71}
+#home-hero.tc-hero .finder-card{background:#fff;border-color:#b8cde8}
+#home-hero.tc-hero .finder-card__meta,
+#home-hero.tc-hero .finder-card__info p{color:#304563}
+#home-hero.tc-hero .finder-card__info strong{color:#102449}
+#home-hero.tc-hero .finder-btn--ghost{color:#174679;background:#eff5fc}
+#home-hero.tc-hero a:focus-visible,
+#home-hero.tc-hero button:focus-visible,
+#home-hero.tc-hero input:focus-visible{
+  outline:3px solid #086e67;outline-offset:3px
+}
+@media(max-width:780px){
+  #home-hero.tc-hero .hero__title{color:#102449}
+  #home-hero.tc-hero .lead.hero__lead{font-size:16px;line-height:1.65}
+}
+@media(prefers-reduced-motion:reduce){
+  #home-hero.tc-hero .hero__title .w{opacity:1;transform:none}
+}
