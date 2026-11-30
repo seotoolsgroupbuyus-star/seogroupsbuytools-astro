@@ -113,5 +113,8 @@
         "answerHtml": "<p>Do not use a shared workspace for sensitive or confidential research material.</p>"
       }
     ]
-  }
+  },
+  "contentGroups": [],
+  "editorContent": [],
+  "sections": []
 }
