@@ -2420,7 +2420,7 @@ html.js-reveal .reveal.visible {
   line-height: 1.7;
   color: var(--gray-500);
 }
-.footer-col h4 {
+.footer-col h4, .footer-col h3 {
   color: white;
   font-size: 13px;
   margin-bottom: 18px;
@@ -3876,7 +3876,7 @@ html.js-reveal .reveal.visible {
 .sgbt-premium-footer{background:radial-gradient(circle at 80% 0,#103e72,#071a3c 50%,#07152e);border-top:1px solid #134778}
 .sgbt-premium-footer .footer-grid{max-width:1440px;gap:35px}
 .sgbt-premium-footer .footer-brand .logo{border-radius:16px;padding:11px}
-.sgbt-premium-footer .footer-col h4{font-size:13px;letter-spacing:.12em;color:#e6f6ff}
+.sgbt-premium-footer .footer-col h4, .footer-col h3 {font-size:13px;letter-spacing:.12em;color:#e6f6ff}
 .sgbt-premium-footer .footer-col a{display:inline-block;color:#c4d3ec;font-size:14px;padding:3px 0;transition:transform .2s,color .2s}
 .sgbt-premium-footer .footer-col a:hover{color:#54f2bd;transform:translateX(3px)}
 .sgbt-premium-footer .footer-brand p{color:#c5d4ed;font-size:14px}
