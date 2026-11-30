@@ -1,6 +1,7 @@
 // Generated-output SEO quality audit. Read-only: never changes CMS content.
 import fs from 'node:fs';
 import path from 'node:path';
+import { cleanRoute } from '../src/lib/clean-routes.js';
 
 const ROOT='dist', SITE='https://seogroupsbuytools.com';
 const errors=[],warnings=[],pages=[], seenTitle=new Map(),seenDesc=new Map(),seenCanon=new Map();
@@ -23,6 +24,10 @@ const locs=matches(sitemap,/<loc>([^<]+)<\/loc>/g).map(m=>decode(m[1]));
 const sitemapSet=new Set(locs);
 if(!locs.length)flag(errors,'sitemap-empty','/');if(sitemapSet.size!==locs.length)flag(errors,'sitemap-duplicate','/');
 // Only indexable sitemap pages: redirect HTML and utility output are not content pages.
+const productRoutes=new Set(fs.readdirSync('content/products').filter(f=>f.endsWith('.json')).map(f=>{
+ const product=JSON.parse(fs.readFileSync(path.join('content/products',f),'utf8'));
+ return cleanRoute(product.route,true);
+}));
 const files=walk(ROOT).filter(file=>{
  const r='/'+path.relative(ROOT,path.dirname(file)).split(path.sep).filter(Boolean).join('/')+'/';
  return sitemapSet.has(SITE+(r==='//'?'/':r));
@@ -77,7 +82,7 @@ for(const file of files){
  for(const s of schemas){try{const obj=JSON.parse(s[1]);const data=Array.isArray(obj)?obj:[obj];for(const item of data){for(const node of (Array.isArray(item['@graph'])?item['@graph']:[item])){const t=node['@type'];types.push(...(Array.isArray(t)?t:t?[t]:[]));if(t==='Product'&&(!node.name||!node.url))bad('product-schema-core-missing')}}}catch(e){bad('invalid-jsonld',e.message)}}
  report.schemas=types;
  if(!schemas.length)bad('no-jsonld','',false);
- if((/group-buy\/$/.test(cleanRoute))&&!types.includes('Product'))bad('product-schema-missing','',false);
+ if(productRoutes.has(cleanRoute)&&!types.includes('Product'))bad('product-schema-missing','',false);
  if(types.includes('Product')&&!types.includes('BreadcrumbList'))bad('product-breadcrumb-missing','',false);
  if(title){const key=title.toLowerCase();seenTitle.set(key,[...(seenTitle.get(key)||[]),cleanRoute])}
  if(desc){const key=desc.toLowerCase();seenDesc.set(key,[...(seenDesc.get(key)||[]),cleanRoute])}
