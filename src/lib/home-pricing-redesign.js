@@ -10,33 +10,37 @@ export function redesignHomepagePricing(html,settings) {
    const base=String(settings.paymentBaseUrl||'https://pay.seogroupsbuytools.com').replace(/\/$/,'');
    const checkout=plan.checkoutUrl||base;
    if(!/^https:\/\/pay\.seogroupsbuytools\.com(?:\/|$)/.test(checkout))throw Error('Unexpected checkout domain in CMS plan '+id);
-   const featured=(plan.frontHighlights||[]).slice(0,3).map(text=>'<li><span aria-hidden="true">✓</span>'+esc(text)+'</li>').join('');
-   const tools=(plan.includedTools||[]).map(tool=>'<li>'+esc(tool)+'</li>').join('');
-   const total=(plan.includedTools||[]).length;
-   return `<article class="sgbt-pricing__card sgbt-pricing__card--${id}${popular?' sgbt-pricing__card--popular':''}" style="--pricing-index:${i}" data-plan-flip>
-     <div class="sgbt-pricing__flip-inner">
-       <div class="sgbt-pricing__face sgbt-pricing__front">
-         ${popular?`<div class="sgbt-pricing__popular-badge">${uiIcon('crown',17)} POPULAR PLAN</div>`:''}
-         <div class="sgbt-pricing__top">
-           <span class="sgbt-pricing__icon">${uiIcon(id==='ahrefs'?'crown':id==='creative'?'palette':id==='writing'?'file':id==='ultimate'?'layers':id==='growth'?'rocket':'search',28)}</span>
-           <div><div class="sgbt-pricing__name"><h3>${esc(plan.name)}</h3><span>${esc(plan.badge||'Plan')}</span></div>
-           <div class="sgbt-pricing__price"><strong>${esc(plan.price)}</strong><span>${esc(plan.period||'/month')}</span></div></div>
-         </div>
-         <p class="sgbt-pricing__description">${esc(plan.difference||'')}</p>
-         <ul class="sgbt-pricing__features">${featured}</ul>
-         <div class="sgbt-pricing__footer">
-           <button type="button" class="sgbt-pricing__flip-button" data-plan-show-tools aria-expanded="false" aria-label="View all ${total} included tools in ${esc(plan.name)}">View all ${total} tools <span aria-hidden="true">↻</span></button>
-           <a href="${esc(checkout)}" class="sgbt-pricing__choose" target="_blank" rel="noopener">Choose ${esc(plan.name)} <span aria-hidden="true">→</span></a>
-         </div>
+   const included=Array.isArray(plan.includedTools)?plan.includedTools:[];
+   const total=included.length;
+   const sourceHighlights={
+     essential:['Essential SEO and design tool access','Research, writing and creative workflows','1-Click Extension & Cloud Access'],
+     creative:['Design, video and stock assets','Creative production and asset downloads','Shared design and video access'],
+     writing:['Writing, rewriting and research','Content editing and citation workflows','Shared AI and writing access'],
+     growth:['Broad SEO, AI and design coverage','Ecommerce and learning resources','1-Click Extension & Cloud Access'],
+     ahrefs:['Ahrefs and backlink research','SEO analysis with creative workflows','Ahrefs cloud and shared access'],
+     ultimate:['Full SEO, AI and design selection','Video, ecommerce and learning tools','Full shared dashboard']
+   };
+   const highlights=(plan.frontHighlights?.length?plan.frontHighlights:sourceHighlights[id]).slice(0,3);
+   const benefits=[total+' Premium Tools Included',...highlights,plan.accessMethod||'Shared access'].filter((value,index,array)=>array.indexOf(value)===index).slice(0,5);
+   const features=benefits.map(item=>'<li><span aria-hidden="true">✓</span>'+esc(item)+'</li>').join('');
+   const tools=included.map(name=>'<li>'+esc(name)+'</li>').join('');
+   const label=({essential:'Starter SEO & design package',creative:'Creative & video package',writing:'AI writing & research package',growth:'Multi-category value bundle',ahrefs:'Specialist SEO package',ultimate:'Complete agency package'})[id];
+   return `<article class="sgbt-pricing__card sgbt-pricing__card--${id}${popular?' sgbt-pricing__card--popular':''}" style="--pricing-index:${i}">
+     ${popular?'<div class="sgbt-pricing__popular-badge">BEST VALUE</div>':''}
+     <header class="sgbt-source-plan-head">
+       <div class="sgbt-source-plan-name"><h3>${esc(plan.name)}</h3><p>${esc(label)}</p></div>
+     </header>
+     <div class="sgbt-source-plan-price"><strong>${esc(plan.price)}</strong><span>${esc(plan.period||'/month')}</span></div>
+     <p class="sgbt-pricing__description">${esc(plan.difference||'')}</p>
+     <ul class="sgbt-pricing__features">${features}</ul>
+     <details class="sgbt-source-included" data-plan-included>
+       <summary>View all ${total} included tools <span class="sgbt-source-chevron" aria-hidden="true">⌄</span></summary>
+       <div class="sgbt-source-included-body"><p>All ${total} tools in ${esc(plan.name)}</p>
+         <ul class="sgbt-plan-tool-list" aria-label="All ${total} included tools">${tools}</ul>
        </div>
-       <div class="sgbt-pricing__face sgbt-pricing__back" aria-hidden="true">
-         <div class="sgbt-pricing__back-head">
-           <div><strong>${esc(plan.name)}</strong><span>${total} included tools</span></div>
-           <button type="button" class="sgbt-pricing__back-button" data-plan-show-front aria-label="Back to ${esc(plan.name)} price and details">← Back</button>
-         </div>
-         <p class="sgbt-pricing__back-hint">Complete list of ${total} tools · Scroll to see every tool</p><ul class="sgbt-plan-tool-list" aria-label="All ${total} tools included in ${esc(plan.name)}">${tools}</ul>
-         <p class="sgbt-pricing__back-note">Check current access and usage limits before ordering.</p>
-       </div>
+     </details>
+     <div class="sgbt-pricing__footer">
+       <a href="${esc(checkout)}" class="sgbt-pricing__choose" target="_blank" rel="noopener">Select ${esc(plan.name)} <span aria-hidden="true">→</span></a>
      </div>
    </article>`;
  }).join('');
@@ -53,7 +57,7 @@ export function redesignHomepagePricing(html,settings) {
        <p>Choose a plan that fits your workflow. Review included tools and access terms before ordering.</p>
      </div>
      <div class="sgbt-pricing__grid sgbt-pricing__grid--six">${cards}</div>
-     <p class="sgbt-pricing__note">ⓘ Included-tool lists match the sister site. Actual access methods, trial eligibility and billing terms must be confirmed in our payment portal before ordering.</p>
+     <p class="sgbt-pricing__note">ⓘ Tool names reflect the source plan lists. Confirm current access and billing terms in the payment portal.</p>
      <div class="sgbt-pricing__actions"><a href="/tools/" class="sgbt-pricing__primary">Explore All Tools <span aria-hidden="true">→</span></a><a href="#pricing-comparison" class="sgbt-pricing__secondary">Compare Features <span aria-hidden="true">→</span></a></div>
    `;
  // Keep the existing detailed plan comparison, CMS content and policy note.
