@@ -113,5 +113,8 @@
         "answerHtml": "<p>No writing assistant can guarantee originality or factual accuracy. Review sources and run any required checks independently.</p>"
       }
     ]
-  }
+  },
+  "contentGroups": [],
+  "editorContent": [],
+  "sections": []
 }
