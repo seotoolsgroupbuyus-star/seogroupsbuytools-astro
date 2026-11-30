@@ -113,5 +113,8 @@
         "answerHtml": "<p>Offline downloads depend on the subscription tier, device and current account permissions.</p>"
       }
     ]
-  }
+  },
+  "contentGroups": [],
+  "editorContent": [],
+  "sections": []
 }
