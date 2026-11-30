@@ -70,6 +70,32 @@
 
   // No automatic 'On this page' menu: product pages keep their editorial sections and FAQs without duplicate navigation.
 
+  // Accessible 3D flip cards on homepage plans: no horizontal carousel or nested list markers.
+  document.querySelectorAll('[data-plan-flip]').forEach(function(card) {
+    const showTools = card.querySelector('[data-plan-show-tools]');
+    const showFront = card.querySelector('[data-plan-show-front]');
+    const front = card.querySelector('.sgbt-pricing__front');
+    const back = card.querySelector('.sgbt-pricing__back');
+    if (!showTools || !showFront || !front || !back) return;
+    function flip(open) {
+      card.classList.toggle('is-flipped', open);
+      showTools.setAttribute('aria-expanded', String(open));
+      front.setAttribute('aria-hidden', String(open));
+      back.setAttribute('aria-hidden', String(!open));
+      if ('inert' in front) front.inert = open;
+      if ('inert' in back) back.inert = !open;
+      if (open) showFront.focus({ preventScroll: true });
+      else showTools.focus({ preventScroll: true });
+    }
+    back.setAttribute('aria-hidden', 'true');
+    if ('inert' in back) back.inert = true;
+    showTools.addEventListener('click', function() { flip(true); });
+    showFront.addEventListener('click', function() { flip(false); });
+    card.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape' && card.classList.contains('is-flipped')) flip(false);
+    });
+  });
+
   // Curated catalog filtering (Homepage & /tools/)
   const catalogRoot = document.querySelector('[data-curated-catalog]');
   if (catalogRoot) {
