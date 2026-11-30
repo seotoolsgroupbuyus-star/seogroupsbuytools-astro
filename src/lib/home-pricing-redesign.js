@@ -25,16 +25,16 @@ export function redesignHomepagePricing(html,settings) {
    const features=benefits.map(item=>'<li><span aria-hidden="true">✓</span>'+esc(item)+'</li>').join('');
    const tools=included.map(name=>'<li>'+esc(name)+'</li>').join('');
    const label=({essential:'Starter SEO & design package',creative:'Creative & video package',writing:'AI writing & research package',growth:'Multi-category value bundle',ahrefs:'Specialist SEO package',ultimate:'Complete agency package'})[id];
-   return `<article class="sgbt-pricing__card sgbt-pricing__card--${id}${popular?' sgbt-pricing__card--popular':''}" style="--pricing-index:${i}">
+   return `<article class="sgbt-pricing__card sgbt-plan-polished sgbt-pricing__card--${id}${popular?' sgbt-pricing__card--popular':''}" style="--pricing-index:${i}">
      ${popular?'<div class="sgbt-pricing__popular-badge">BEST VALUE</div>':''}
-     <header class="sgbt-source-plan-head">
-       <div class="sgbt-source-plan-name"><h3>${esc(plan.name)}</h3><p>${esc(label)}</p></div>
+     <div class="sgbt-plan-accent" aria-hidden="true"></div><header class="sgbt-source-plan-head">
+       <div class="sgbt-source-plan-name"><span class="sgbt-plan-eyebrow">${esc(plan.badge||label)}</span><h3>${esc(plan.name)}</h3><p>${esc(label)}</p></div>
      </header>
      <div class="sgbt-source-plan-price"><strong>${esc(plan.price)}</strong><span>${esc(plan.period||'/month')}</span></div>
      <p class="sgbt-pricing__description">${esc(plan.difference||'')}</p>
      <ul class="sgbt-pricing__features">${features}</ul>
      <details class="sgbt-source-included" data-plan-included>
-       <summary>View all ${total} included tools <span class="sgbt-source-chevron" aria-hidden="true">⌄</span></summary>
+       <summary><span>View all ${total} included tools</span><span class="sgbt-source-chevron" aria-hidden="true">⌄</span></summary>
        <div class="sgbt-source-included-body"><p>All ${total} tools in ${esc(plan.name)}</p>
          <ul class="sgbt-plan-tool-list" aria-label="All ${total} included tools">${tools}</ul>
        </div>
