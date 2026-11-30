@@ -165,7 +165,7 @@ export function buildProductMainHtml(page, settings, catalog) {
     <section class="content-section" id="how-to-buy">
       <h2>How to Buy the ${esc(itemName)} ${esc(offerType)}</h2>
       <ol class="pdp-steps-list">
-        <li><strong>Choose single-tool or bundle access:</strong> Pick Single-Tool ${esc(itemName)} (${esc(rawPrice)}/mo, ${esc(dailyCost)}) or upgrade to Pro ($15/mo) or Agency ($49/mo) in the buy box above if you also use companion SEO, design, or research tools.</li>
+        <li><strong>Choose single-tool or bundle access:</strong> Pick Single-Tool ${esc(itemName)} (${esc(rawPrice)}/mo, ${esc(dailyCost)}) or select an eligible bundle from the plan options above. Compare the exact included-tools lists before ordering.</li>
         <li><strong>Complete order checkout:</strong> Click Buy Now to visit <a href="${payUrl}" target="_blank" rel="noopener">our billing portal</a> and complete payment using an accepted card or online method.</li>
         <li><strong>Open your access setup:</strong> Follow the cloud portal or browser extension steps described in <a href="/how-it-works/">How It Works</a> to launch ${esc(itemName)}.</li>
         <li><strong>Save your deliverables locally:</strong> Download exports, briefs, or creative files to your own device after every session.</li>
@@ -237,7 +237,7 @@ export function buildProductSidebarHtml(page, settings, catalog) {
   return `<aside class="sidebar">
     <div class="widget widget-cta">
       <h3>Compare Bundles</h3>
-      <p>All ${catalog.length} catalog tools organized across Basic ($5), Pro ($15), and Agency ($49) monthly plans.</p>
+      <p>Compare six monthly bundles starting at ${esc(settings.plans?.[0]?.price || '$5.50')}. Each bundle shows its complete included-tools list.</p>
       <a href="${payUrl}" class="btn btn-primary btn-block" target="_blank" rel="noopener">Get Started</a>
       <a href="/pricing/" class="btn btn-outline btn-block">View All Plans</a>
     </div>
