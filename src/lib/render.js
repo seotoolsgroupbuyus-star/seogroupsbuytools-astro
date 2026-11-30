@@ -127,22 +127,37 @@ function applyOperations(html,operations) {
     html=html.slice(0,op.at)+resolve(op)+html.slice(op.end);
   return html;
 }
-// Add missing social preview metadata from the published SEO title/description.
-// Existing CMS-authored tags are left untouched.
-function ensureTwitterMetadata(html) {
-  const head=html.match(/<head\b[^>]*>[\s\S]*?<\/head>/i)?.[0];
+// Keep social previews synchronized with the rendered title, description and canonical.
+function ensureSocialMetadata(html) {
+  let head=html.match(/<head\b[^>]*>[\s\S]*?<\/head>/i)?.[0];
   if (!head) return html;
-  const titleRaw=head.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1]||'';
-  const descriptionRaw=head.match(/<meta\s+name=["']description["']\s+content=["']([^"']*)["']/i)?.[1]||'';
-  const clean=s=>String(s).replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;/g,"'");
-  const missing=[];
-  for (const [key,value] of [['twitter:card','summary_large_image'],['twitter:title',clean(titleRaw)],['twitter:description',clean(descriptionRaw)]]) {
+  const decode=s=>String(s??'').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;/g,"'");
+  const title=decode(head.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1]||'');
+  const description=decode(head.match(/<meta\b[^>]*\bname=["']description["'][^>]*\bcontent=["']([^"']*)["']/i)?.[1]||'');
+  const canonical=head.match(/<link\b[^>]*\brel=["']canonical["'][^>]*\bhref=["']([^"']*)["']/i)?.[1]||'';
+  const rules=[
+    ['name','twitter:card','summary_large_image'],
+    ['name','twitter:title',title],
+    ['name','twitter:description',description],
+    ['property','og:title',title],
+    ['property','og:description',description],
+    ['property','og:url',canonical],
+  ];
+  const keyFor=(tag,kind)=>tag.match(new RegExp('\\\\b'+kind+'\\\\s*=\\\\s*["\\\\x27]([^"\\\\x27]+)["\\\\x27]','i'))?.[1]||'';
+  for (const [kind,key,value] of rules) {
     if (!value) continue;
-    const found=[...head.matchAll(/<meta\b[^>]*>/gi)].some(m=>new RegExp('\\bname=["\\x27]'+key+'["\\x27]','i').test(m[0]));
-    if (!found) missing.push('<meta name="'+key+'" content="'+attr(value)+'">');
+    const found=[...head.matchAll(/<meta\b[^>]*>/gi)]
+      .map(m=>m[0]).find(tag=>keyFor(tag,kind)===key);
+    if (found) {
+      const fixed=/\bcontent\s*=\s*(["'])[^"']*\1/i.test(found)
+        ? found.replace(/\bcontent\s*=\s*(["'])[^"']*\1/i,'content="'+attr(value)+'"')
+        : found.replace(/>$/,' content="'+attr(value)+'">');
+      head=head.replace(found,fixed);
+    } else {
+      head=head.replace('</head>','<meta '+kind+'="'+key+'" content="'+attr(value)+'"></head>');
+    }
   }
-  if (!missing.length) return html;
-  return html.replace('</head>', missing.join('')+'</head>');
+  return html.replace(/<head\b[^>]*>[\s\S]*?<\/head>/i,head);
 }
 
 export function renderPage(page,settings={}) {
@@ -287,7 +302,7 @@ export function renderPage(page,settings={}) {
   }
   if(settings.faviconUrl?.trim())
     html=html.replace(/(<link\b[^>]*rel="icon"[^>]*href=")[^"]*(")/i,(_,a,b)=>a+attr(settings.faviconUrl.trim())+b);
-  return ensureTwitterMetadata(removeReferenceCopy(renderChrome(html,settings)));
+  return ensureSocialMetadata(removeReferenceCopy(renderChrome(html,settings)));
 }
 export function removeReferenceCopy(html) {
   return html
