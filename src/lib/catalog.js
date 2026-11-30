@@ -26,6 +26,26 @@ const FLAGSHIP_ROUTES = new Set([
   '/ai-writing-tools/copy-ai/',
 ]);
 
+function decodeHtmlEntities(value) {
+  return String(value ?? '')
+    .replace(/&#(x[0-9a-f]+|[0-9]+);/gi, (_, code) => {
+      const point = code[0].toLowerCase() === 'x'
+        ? parseInt(code.slice(1), 16)
+        : parseInt(code, 10);
+      return Number.isFinite(point) && point >= 0 && point <= 0x10ffff
+        ? String.fromCodePoint(point)
+        : _;
+    })
+    .replace(/&ndash;/gi, '–')
+    .replace(/&mdash;/gi, '—')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&quot;/gi, '"')
+    .replace(/&apos;/gi, "'")
+    .replace(/&amp;/gi, '&')
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>');
+}
+
 export function cleanToolName(raw) {
   return String(raw || '')
     .replace(/\s+group\s+buy.*$/i, '')
@@ -134,7 +154,7 @@ export function loadCatalog(settingsInput) {
         image,
         fallbackImage: fallbackSvg,
         initials: getInitials(shortName),
-        description: String(hero.description || data.description || '').trim(),
+        description: decodeHtmlEntities(hero.description || data.description || '').trim(),
         checkoutUrl,
         recommendedPlanId: recPlan?.id || 'pro',
         recommendedPlanName: recPlan?.name || 'Pro',
