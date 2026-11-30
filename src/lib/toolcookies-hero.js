@@ -130,7 +130,7 @@ export function replaceHomepageHero(html) {
 
   return (
     html.slice(0, from) +
-    '<link rel="stylesheet" href="/assets/tc-hero.css">' +
+    '<link rel="stylesheet" href="/assets/tc-hero.css?v=hero-contrast-20261201">' +
     '<section class="tc-hero" id="home-hero">' +
     transformed +
     finderDataScript +
