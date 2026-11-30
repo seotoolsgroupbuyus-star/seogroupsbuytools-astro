@@ -113,5 +113,8 @@
         "answerHtml": "<p>Do not rely on shared access for a credential that must be issued to your own verified account.</p>"
       }
     ]
-  }
+  },
+  "contentGroups": [],
+  "editorContent": [],
+  "sections": []
 }
