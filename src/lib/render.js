@@ -142,7 +142,7 @@ function ensureTwitterMetadata(html) {
     if (!found) missing.push('<meta name="'+key+'" content="'+attr(value)+'">');
   }
   if (!missing.length) return html;
-  return html.replace('</head>', missing.join('\\n')+'\\n</head>');
+  return html.replace('</head>', missing.join('')+'</head>');
 }
 
 export function renderPage(page,settings={}) {
