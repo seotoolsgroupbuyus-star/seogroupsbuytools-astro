@@ -27,23 +27,31 @@ const FLAGSHIP_ROUTES = new Set([
 ]);
 
 function decodeHtmlEntities(value) {
-  return String(value ?? '')
-    .replace(/&#(x[0-9a-f]+|[0-9]+);/gi, (_, code) => {
-      const point = code[0].toLowerCase() === 'x'
-        ? parseInt(code.slice(1), 16)
-        : parseInt(code, 10);
-      return Number.isFinite(point) && point >= 0 && point <= 0x10ffff
-        ? String.fromCodePoint(point)
-        : _;
-    })
-    .replace(/&ndash;/gi, '–')
-    .replace(/&mdash;/gi, '—')
-    .replace(/&nbsp;/gi, ' ')
-    .replace(/&quot;/gi, '"')
-    .replace(/&apos;/gi, "'")
-    .replace(/&amp;/gi, '&')
-    .replace(/&lt;/gi, '<')
-    .replace(/&gt;/gi, '>');
+  let decoded = String(value ?? '');
+  // Some imported product records contain double-encoded entities such as
+  // &amp;#8211;. Decode a few passes before the card renderer escapes HTML.
+  for (let pass = 0; pass < 3; pass++) {
+    const next = decoded
+      .replace(/&#(x[0-9a-f]+|[0-9]+);/gi, (_, code) => {
+        const point = code[0].toLowerCase() === 'x'
+          ? parseInt(code.slice(1), 16)
+          : parseInt(code, 10);
+        return Number.isFinite(point) && point >= 0 && point <= 0x10ffff
+          ? String.fromCodePoint(point)
+          : _;
+      })
+      .replace(/&ndash;/gi, '–')
+      .replace(/&mdash;/gi, '—')
+      .replace(/&nbsp;/gi, ' ')
+      .replace(/&quot;/gi, '"')
+      .replace(/&apos;/gi, "'")
+      .replace(/&amp;/gi, '&')
+      .replace(/&lt;/gi, '<')
+      .replace(/&gt;/gi, '>');
+    if (next === decoded) break;
+    decoded = next;
+  }
+  return decoded;
 }
 
 export function cleanToolName(raw) {
