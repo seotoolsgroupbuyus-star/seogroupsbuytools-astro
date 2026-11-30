@@ -320,10 +320,12 @@ function buildCuratedCatalogSection(catalog, settings) {
     tools: catalog.filter(i => i.category === 'tools').length,
   };
 
+  const plans=Array.isArray(settings.plans)?settings.plans:[];
+  const options=plans.map(plan=>`<option value="${escAttr(plan.id)}">${esc(plan.name)} (${esc(plan.price)}/mo)</option>`).join('');
   const cardsHtml = catalog
     .map(item => {
-      const tierKey = item.priceNum <= 5 ? 'budget' : item.recommendedPlanId === 'agency' ? 'agency' : 'pro';
-      return `<article class="catalog-card${item.flagship ? '' : ' is-extra-catalog'}" data-catalog-card data-flagship="${item.flagship ? 'true' : 'false'}" data-category="${escAttr(item.category)}" data-plan="${escAttr(tierKey)}" data-name="${escAttr(item.name.toLowerCase() + ' ' + item.categoryLabel.toLowerCase() + ' ' + item.description.toLowerCase())}">
+      const eligible=Array.isArray(item.planEligibility)?item.planEligibility.filter(id=>plans.some(plan=>plan.id===id)):[];
+      return `<article class="catalog-card${item.flagship ? '' : ' is-extra-catalog'}" data-catalog-card data-flagship="${item.flagship ? 'true' : 'false'}" data-category="${escAttr(item.category)}" data-plan="${escAttr(eligible.join(' '))}" data-name="${escAttr(item.name.toLowerCase() + ' ' + item.categoryLabel.toLowerCase() + ' ' + item.description.toLowerCase())}">
         <a class="catalog-card__link" href="${escAttr(item.route)}">
           <div class="catalog-card__top">
             <img src="${escAttr(item.image)}" alt="${escAttr(item.name)} logo" class="catalog-card__logo" width="44" height="44" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${escAttr(item.fallbackImage)}'">
@@ -331,7 +333,7 @@ function buildCuratedCatalogSection(catalog, settings) {
           </div>
           <h3 class="catalog-card__title">${esc(item.name)}</h3>
           <p class="catalog-card__desc">${esc(item.description.slice(0, 125))}${item.description.length > 125 ? '…' : ''}</p>
-          <span class="catalog-card__foot">Included in ${esc(item.recommendedPlanName)} (${esc(item.recommendedPlanPrice)}/mo) →</span>
+          <span class="catalog-card__foot">${item.recommendedPlanName ? `Included in ${esc(item.recommendedPlanName)} (${esc(item.recommendedPlanPrice)}/mo) →` : 'Explore tool details →'}</span>
         </a>
       </article>`;
     })
@@ -350,12 +352,10 @@ function buildCuratedCatalogSection(catalog, settings) {
           <input id="catalog-search-input" type="search" class="catalog-search" placeholder="Filter by tool name or category (e.g., SEMrush, Canva, Helium 10)…" data-catalog-search>
         </div>
         <div class="catalog-plan-wrap">
-          <label class="sr-only" for="catalog-plan-filter">Filter by plan tier</label>
+          <label class="sr-only" for="catalog-plan-filter">Filter by included plan</label>
           <select id="catalog-plan-filter" class="catalog-select" data-catalog-plan>
-            <option value="all">All Plan Tiers</option>
-            <option value="budget">Starter ($3 to $5/mo)</option>
-            <option value="pro">Pro Bundle ($15/mo)</option>
-            <option value="agency">Agency Bundle ($49/mo)</option>
+            <option value="all">All Plans</option>
+            ${options}
           </select>
         </div>
       </div>
