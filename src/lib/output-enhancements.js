@@ -914,10 +914,17 @@ export function enhanceOutput(html, page, settingsInput = {}) {
 
   // Strict Product + FAQPage JSON-LD matching visible product page fields (strip non-rich-result schema bloat)
   if (page.route === '/alexa-group-buy/') {
-    html = html.replace(/<script\\s+type="application\\/ld\\+json"[^>]*>[\\s\\S]*?<\\/script>\\s*/gi,'');
-    const site=(settings.siteUrl||'https://seogroupsbuytools.com').replace(/\\/$/,'');
-    const node={'@context':'https://schema.org','@type':'WebPage',name:'Alexa Internet Shutdown and Alternatives',url:site+page.route,description:'Alexa Internet ended in 2022. Compare current website traffic and SEO research alternatives.'};
-    return html.replace('</head>','<script type="application/ld+json">'+JSON.stringify(node)+'</script></head>');
+    // Reclassify the retired service as a guide; do not emit sellable Product offers.
+    html = html.replace(/<script\s+type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>\s*/gi, '');
+    const site = (settings.siteUrl || 'https://seogroupsbuytools.com').replace(/\/$/, '');
+    const node = {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: 'Alexa Internet Shutdown and Alternatives',
+      url: site + page.route,
+      description: 'Alexa Internet ended in 2022. Compare current website traffic and SEO research alternatives.'
+    };
+    return html.replace('</head>', '<script type="application/ld+json">' + JSON.stringify(node) + '</script></head>');
   }
   if (!page.productHero) return html;
   html = html.replace(/<script\s+type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>\s*/gi, '');
