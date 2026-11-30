@@ -113,5 +113,8 @@
         "answerHtml": "<p>Confirm the current library, download allowances, supported formats and licensing terms for your intended use.</p>"
       }
     ]
-  }
+  },
+  "contentGroups": [],
+  "editorContent": [],
+  "sections": []
 }
