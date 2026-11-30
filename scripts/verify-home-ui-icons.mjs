@@ -32,7 +32,23 @@ for(const f of dataFiles){
 for(const p of classes){
  const source=fs.readFileSync(p,'utf8');
  if(localIconModules.has(p)) {
-   assert.ok(source.includes('/assets/icons/home-${name}.svg'),'Local SVG icon reference missing in '+p);
+   if(p === 'src/lib/home-tool-categories.js') {
+     assert.ok(source.includes('CATEGORY_LOGOS') && source.includes('logoCluster(item.icon)'),
+       'Homepage categories must show real local tool logos');
+     const data=JSON.parse(fs.readFileSync('content/home-tool-categories.json','utf8'));
+     const categoryIds=data.categories.map(item=>item.icon);
+     for(const category of categoryIds){
+       assert.ok(new RegExp('^\\\\s*'+category+':\\\\s*\\\\[' ,'m').test(source),
+         'Homepage category logo list missing: '+category);
+     }
+     const logoAssets=[...source.matchAll(/\\['[^']+','([^']+\\.(?:png|svg|webp))'\\]/g)].map(match=>match[1]);
+     assert.ok(logoAssets.length>=32,'Expected 4 real logos across 8 homepage categories');
+     for(const file of logoAssets){
+       assert.ok(fs.existsSync('public/assets/images/tools/'+file),'Missing category tool logo: '+file);
+     }
+   } else {
+     assert.ok(source.includes('/assets/icons/home-${name}.svg'),'Local SVG icon reference missing in '+p);
+   }
    assert.ok(!source.includes("from './home-ui-icons.js'"),'Legacy inline UI icon still imported in '+p);
  } else assert.ok(source.includes("home-ui-icons.js"),'Icon pack import missing in '+p);
  await import('../'+p);
