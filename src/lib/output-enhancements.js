@@ -830,6 +830,19 @@ export function enhanceOutput(html, page, settingsInput = {}) {
   html = html.replace(/<footer\b[\s\S]*?<\/footer>/gi, footer =>
     footer.replace(/<h4(\b[^>]*)>/gi, '<h3$1>').replace(/<\/h4>/gi, '</h3>'));
 
+  // The public tool directory is a collection page, not a sellable Product.
+  if (page.route === '/tools/' && !/<script\b[^>]*type=["']application\/ld\+json["']/i.test(html)) {
+    const collection = {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: 'All Premium Tools',
+      url: (settings.siteUrl || 'https://seogroupsbuytools.com').replace(/\/$/, '') + '/tools/',
+      description: 'Browse SEO, design, AI writing, ecommerce and marketing tools by category.',
+    };
+    html = html.replace('</head>', '<script type="application/ld+json">' +
+      JSON.stringify(collection).replace(/</g, '\\u003c') + '</script></head>');
+  }
+
   // Strict Product + FAQPage JSON-LD matching visible product page fields (strip non-rich-result schema bloat)
   if (!page.productHero) return html;
   html = html.replace(/<script\s+type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>\s*/gi, '');
