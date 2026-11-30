@@ -62,7 +62,11 @@ export function rewriteInternalUrls(html, oldRoute, site = 'https://seogroupsbuy
     try {
       const visit = value => {
         if (typeof value === 'string') {
-          if (value.startsWith(site + '/') || value.startsWith('/')) return rewriteTarget(value, oldRoute, site);
+          if (value.startsWith(site + '/')) {
+            const rewritten = rewriteTarget(value, oldRoute, site);
+            return rewritten.startsWith('/') ? site + rewritten : rewritten;
+          }
+          if (value.startsWith('/')) return rewriteTarget(value, oldRoute, site);
           return value;
         }
         if (Array.isArray(value)) return value.map(visit);
