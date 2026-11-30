@@ -113,5 +113,8 @@
         "answerHtml": "<p>Avoid uploading confidential or sensitive material to a shared account unless appropriate privacy and access controls are confirmed.</p>"
       }
     ]
-  }
+  },
+  "contentGroups": [],
+  "editorContent": [],
+  "sections": []
 }
