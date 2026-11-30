@@ -113,5 +113,8 @@
         "answerHtml": "<p>Export resolutions and options depend on the app version, device and account permissions. Test your required output before production.</p>"
       }
     ]
-  }
+  },
+  "contentGroups": [],
+  "editorContent": [],
+  "sections": []
 }
