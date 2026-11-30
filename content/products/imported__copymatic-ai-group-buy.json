@@ -113,5 +113,8 @@
         "answerHtml": "<p>Agencies should confirm workspace privacy and avoid placing confidential client information in shared prompts.</p>"
       }
     ]
-  }
+  },
+  "contentGroups": [],
+  "editorContent": [],
+  "sections": []
 }
