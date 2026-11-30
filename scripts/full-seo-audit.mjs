@@ -22,7 +22,17 @@ const sitemap=fs.existsSync(path.join(ROOT,'sitemap.xml'))?fs.readFileSync(path.
 const locs=matches(sitemap,/<loc>([^<]+)<\/loc>/g).map(m=>decode(m[1]));
 const sitemapSet=new Set(locs);
 if(!locs.length)flag(errors,'sitemap-empty','/');if(sitemapSet.size!==locs.length)flag(errors,'sitemap-duplicate','/');
-const files=walk(ROOT);
+// Only indexable sitemap pages: redirect HTML and utility output are not content pages.
+const files=walk(ROOT).filter(file=>{
+ const r='/'+path.relative(ROOT,path.dirname(file)).split(path.sep).filter(Boolean).join('/')+'/';
+ return sitemapSet.has(SITE+(r==='//'?'/':r));
+});
+for(const loc of locs){
+ if(!loc.startsWith(SITE+'/')){flag(errors,'sitemap-off-domain',loc);continue}
+ const route=new URL(loc).pathname;
+ const target=path.join(ROOT,route==='/'?'index.html':route.slice(1)+'index.html');
+ if(!fs.existsSync(target))flag(errors,'sitemap-page-missing',route);
+}
 for(const file of files){
  const route='/'+path.relative(ROOT,path.dirname(file)).split(path.sep).filter(Boolean).join('/')+'/';
  const cleanRoute=route==='//'?'/':route, html=fs.readFileSync(file,'utf8');
