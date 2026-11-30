@@ -38,10 +38,10 @@ for(const p of classes){
      const data=JSON.parse(fs.readFileSync('content/home-tool-categories.json','utf8'));
      const categoryIds=data.categories.map(item=>item.icon);
      for(const category of categoryIds){
-       assert.ok(new RegExp('^\\\\s*'+category+':\\\\s*\\\\[' ,'m').test(source),
+       assert.ok(source.includes('  '+category+': ['),
          'Homepage category logo list missing: '+category);
      }
-     const logoAssets=[...source.matchAll(/\\['[^']+','([^']+\\.(?:png|svg|webp))'\\]/g)].map(match=>match[1]);
+     const logoAssets=[...source.matchAll(/'[^']+','([^']+\.(?:png|svg|webp))'/g)].map(match=>match[1]);
      assert.ok(logoAssets.length>=32,'Expected 4 real logos across 8 homepage categories');
      for(const file of logoAssets){
        assert.ok(fs.existsSync('public/assets/images/tools/'+file),'Missing category tool logo: '+file);
