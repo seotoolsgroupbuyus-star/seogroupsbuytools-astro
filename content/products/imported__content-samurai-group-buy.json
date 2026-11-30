@@ -113,5 +113,8 @@
         "answerHtml": "<p>Verify service status, supported features, export limits, asset licensing and refund terms.</p>"
       }
     ]
-  }
+  },
+  "contentGroups": [],
+  "editorContent": [],
+  "sections": []
 }
