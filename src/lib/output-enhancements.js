@@ -238,6 +238,7 @@ function buildPricingSection(settings) {
           <h3>${esc(plan.name)}</h3>
           <div class="price"><span class="amount">${esc(plan.price)}</span><span class="period">${esc(plan.period || '/month')}</span></div>
           <p class="price-math">${esc(plan.dailyMath)} <span aria-hidden="true">·</span> ${esc(plan.perToolMath)}</p>
+          ${plan.introOffer ? `<p class="pricing-intro-offer">${esc(plan.introOffer)}</p>` : ''}
         </div>
         <p class="pricing-diff">${esc(plan.difference)}</p>
         <ul class="pricing-features">${features}${excluded}${included}</ul>
@@ -333,7 +334,7 @@ function buildCuratedCatalogSection(catalog, settings) {
           </div>
           <h3 class="catalog-card__title">${esc(item.name)}</h3>
           <p class="catalog-card__desc">${esc(item.description.slice(0, 125))}${item.description.length > 125 ? '…' : ''}</p>
-          <span class="catalog-card__foot">${item.recommendedPlanName ? `Included in ${esc(item.recommendedPlanName)} (${esc(item.recommendedPlanPrice)}/mo) →` : 'Explore tool details →'}</span>
+          <span class="catalog-card__foot">${item.recommendedPlanName && item.recommendedPlanPrice ? `Included in ${esc(item.recommendedPlanName)} (${esc(item.recommendedPlanPrice)}/mo) →` : 'Explore tool details →'}</span>
         </a>
       </article>`;
     })
@@ -569,6 +570,8 @@ function upgradeToolsDirectory(html, catalog, settings) {
       updated = updated.slice(0, gridStart) + catalogSection + updated.slice(gridStop + 10);
     }
   }
+  // Protect imported/stale card markup from exposing incomplete plan labels.
+  updated = updated.replace(/Included in\\s*(?:\\(\\s*\\/mo\\s*\\)|\\(\\s*\\))/gi, 'Explore tool details');
   return updated;
 }
 
