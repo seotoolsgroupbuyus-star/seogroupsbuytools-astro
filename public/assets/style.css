@@ -4249,3 +4249,34 @@ html.js-reveal .reveal.visible {
 }
 @media(max-width:650px){.sgbt-pricing__grid--six .sgbt-plan-polished{padding:23px 20px 19px!important}.sgbt-pricing__grid--six{gap:18px!important}}
 @media(prefers-reduced-motion:reduce){.sgbt-pricing__grid--six .sgbt-plan-polished{transition:none!important}}
+
+
+/* Category card visual tool identification: genuine local brand logos, not generic icons. */
+.sgbt-categories__card-top .sgbt-categories__logos{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;
+  width:102px;min-width:102px;align-self:flex-start;position:relative;z-index:2
+}
+.sgbt-categories__card-top .sgbt-categories__logo{
+  width:47px;height:47px;display:grid;place-items:center;overflow:hidden;
+  padding:5px;border-radius:12px;border:1px solid #dbe5f3;background:#fff;
+  box-shadow:0 2px 7px rgba(15,51,105,.09)
+}
+.sgbt-categories__card-top .sgbt-categories__logo img{
+  width:100%;height:100%;object-fit:contain;display:block;max-width:100%;
+  filter:none;opacity:1
+}
+.sgbt-categories__card:hover .sgbt-categories__logo{
+  border-color:#b7d3ef;box-shadow:0 4px 10px rgba(15,51,105,.12)
+}
+@media(max-width:760px){
+  .sgbt-categories__card-top .sgbt-categories__logos{width:80px;min-width:80px;gap:4px}
+  .sgbt-categories__card-top .sgbt-categories__logo{
+    width:38px;height:38px;padding:4px;border-radius:9px
+  }
+}
+@media(max-width:390px){
+  .sgbt-categories__card-top .sgbt-categories__logos{width:102px;min-width:102px;gap:6px}
+  .sgbt-categories__card-top .sgbt-categories__logo{
+    width:47px;height:47px;padding:5px;border-radius:12px
+  }
+}
