@@ -106,5 +106,8 @@
         "answerHtml": "<p>It is suited to streamlined content-to-video workflows, not every advanced editing or compositing task.</p>"
       }
     ]
-  }
+  },
+  "contentGroups": [],
+  "editorContent": [],
+  "sections": []
 }
