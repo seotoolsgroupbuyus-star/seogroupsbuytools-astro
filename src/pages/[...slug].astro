@@ -61,7 +61,10 @@ export async function getStaticPaths() {
       };
     });}
 const { page, settings, oldRoute } = Astro.props;
-const renderedHtml = rewriteInternalUrls(enhanceOutput(renderPage(page,settings),page,settings), oldRoute, settings.siteUrl, page.route);
+const verificationToken = 'ES5VHRh_gPXBNVNjKSQEaYZ5SC6gdWKM5wLV-XxS56s';
+const renderedHtml = rewriteInternalUrls(enhanceOutput(renderPage(page,settings),page,settings), oldRoute, settings.siteUrl, page.route)
+  .replace(/<meta\s+[^>]*name=["']google-site-verification["'][^>]*\/?>\s*/gi, '')
+  .replace('</head>', '<meta name="google-site-verification" content="' + verificationToken + '" />\n</head>');
 
 ---
 <Fragment set:html={renderedHtml} />
