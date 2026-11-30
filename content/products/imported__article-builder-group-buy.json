@@ -113,5 +113,8 @@
         "answerHtml": "<p>It may suit publishers who need a starting draft and have an editor to improve and verify the final content.</p>"
       }
     ]
-  }
+  },
+  "contentGroups": [],
+  "editorContent": [],
+  "sections": []
 }
