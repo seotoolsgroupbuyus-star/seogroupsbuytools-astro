@@ -825,6 +825,11 @@ export function enhanceOutput(html, page, settingsInput = {}) {
       html = html.replace('</body>', '<script defer src="/assets/home-motion.js"></script>\n</body>');
   }
 
+  // Footer column headings are peers under the footer section, not H4 descendants.
+  // Preserve the classes and content; accompanying CSS retains their visual style.
+  html = html.replace(/<footer\b[\s\S]*?<\/footer>/gi, footer =>
+    footer.replace(/<h4(\b[^>]*)>/gi, '<h3$1>').replace(/<\/h4>/gi, '</h3>'));
+
   // Strict Product + FAQPage JSON-LD matching visible product page fields (strip non-rich-result schema bloat)
   if (!page.productHero) return html;
   html = html.replace(/<script\s+type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>\s*/gi, '');
