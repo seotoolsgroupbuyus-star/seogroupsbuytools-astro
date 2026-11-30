@@ -4119,3 +4119,31 @@ html.js-reveal .reveal.visible {
 .sgbt-pricing__grid--six .sgbt-pricing__card--popular .sgbt-pricing__choose{background:#095bc8!important}
 @media(max-width:990px){.sgbt-pricing__grid--six{grid-template-columns:repeat(2,minmax(0,1fr));gap:19px}}
 @media(max-width:640px){.sgbt-pricing__grid--six{grid-template-columns:1fr;max-width:480px;gap:19px;margin-left:auto;margin-right:auto}.sgbt-pricing__grid--six .sgbt-pricing__card{padding:22px 19px!important}.sgbt-source-plan-price strong{font-size:38px}}
+
+/* Reference plan disclosure: show EVERY included tool, not 18 in a nested scroll. */
+.sgbt-pricing__grid--six .sgbt-pricing__card:has(.sgbt-source-included[open]){
+  height:auto!important;min-height:0!important;overflow:visible!important
+}
+.sgbt-pricing__grid--six .sgbt-source-included[open]{
+  height:auto!important;max-height:none!important;overflow:visible!important
+}
+.sgbt-pricing__grid--six .sgbt-source-included[open] .sgbt-source-included-body{
+  height:auto!important;max-height:none!important;overflow:visible!important
+}
+.sgbt-pricing__grid--six .sgbt-source-included[open] .sgbt-plan-tool-list{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:0 14px!important;columns:auto!important;column-count:auto!important;
+  height:auto!important;max-height:none!important;min-height:0!important;
+  overflow:visible!important;overflow-x:visible!important;overflow-y:visible!important;
+  padding:0!important;margin:0!important;list-style:none!important
+}
+.sgbt-pricing__grid--six .sgbt-source-included[open] .sgbt-plan-tool-list li{
+  display:block!important;min-width:0!important;overflow-wrap:anywhere;
+  break-inside:avoid;font-size:12px!important;padding:8px 3px!important;
+  line-height:1.4!important
+}
+@media(max-width:420px){
+ .sgbt-pricing__grid--six .sgbt-source-included[open] .sgbt-plan-tool-list{
+   grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:0 9px!important
+ }
+}
