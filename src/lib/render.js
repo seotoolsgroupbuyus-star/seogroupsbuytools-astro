@@ -236,9 +236,14 @@ export function renderPage(page,settings={}) {
     else html=html.replace('</body>',sections+'</body>');
   }
   if(page.seoTitle && page.seoTitle!==page.originalSeoTitle) {
-    html=html.replace(/<title>[\s\S]*?<\/title>/i,'<title>'+text(page.seoTitle)+'</title>');
-    html=seoMeta(html,'og:title',page.seoTitle,'property');
-    html=seoMeta(html,'twitter:title',page.seoTitle);
+    // Remove repeated branding when the CMS SEO title would be needlessly long.
+    // Keep the sourced page-specific wording and do not alter the H1.
+    const suffix=' | SEO Group Buy Tools';
+    const seoTitle=page.seoTitle.length>70 && page.seoTitle.endsWith(suffix)
+      ? page.seoTitle.slice(0,-suffix.length) : page.seoTitle;
+    html=html.replace(/<title>[\s\S]*?<\/title>/i,'<title>'+text(seoTitle)+'</title>');
+    html=seoMeta(html,'og:title',seoTitle,'property');
+    html=seoMeta(html,'twitter:title',seoTitle);
   }
   if(page.seoDescription && page.seoDescription!==page.originalSeoDescription) {
     html=seoMeta(html,'description',page.seoDescription);
