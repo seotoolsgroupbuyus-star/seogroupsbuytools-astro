@@ -93,5 +93,8 @@
         "answerHtml": "<p>Do not resell or redistribute source files unless the specific licence explicitly allows it.</p>"
       }
     ]
-  }
+  },
+  "contentGroups": [],
+  "editorContent": [],
+  "sections": []
 }
