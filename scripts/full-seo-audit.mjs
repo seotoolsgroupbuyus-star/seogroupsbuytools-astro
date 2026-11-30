@@ -78,9 +78,18 @@ for(const file of files){
  if(report.missingAlt)bad('images-without-alt',String(report.missingAlt),false);
  for(const img of imgs){const src=img.src||'';if(src.startsWith('/assets/')&&!fs.existsSync(path.join(ROOT,src.slice(1))))bad('missing-image-asset',src,false)}
  const schemas=matches(html,/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi);
- const types=[];
- for(const s of schemas){try{const obj=JSON.parse(s[1]);const data=Array.isArray(obj)?obj:[obj];for(const item of data){for(const node of (Array.isArray(item['@graph'])?item['@graph']:[item])){const t=node['@type'];types.push(...(Array.isArray(t)?t:t?[t]:[]));if(t==='Product'&&(!node.name||!node.url))bad('product-schema-core-missing')}}}catch(e){bad('invalid-jsonld',e.message)}}
+ const types=[],productNodes=[];
+ for(const s of schemas){try{const obj=JSON.parse(s[1]);const data=Array.isArray(obj)?obj:[obj];for(const item of data){for(const node of (Array.isArray(item['@graph'])?item['@graph']:[item])){const t=node['@type'];types.push(...(Array.isArray(t)?t:t?[t]:[]));if(t==='Product'){productNodes.push(node);if(!node.name||!node.url)bad('product-schema-core-missing')}}}}catch(e){bad('invalid-jsonld',e.message)}}
  report.schemas=types;
+ if(productRoutes.has(cleanRoute)&&productNodes.length){
+   const product=productNodes[0];
+   const norm=s=>decode(s).toLowerCase().replace(/\\b(group buy|shared access)\\b/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+   const visible=h.find(x=>x.level===1)?.text||'';
+   if(norm(product.name)!==norm(visible))bad('product-h1-schema-name-mismatch',String(product.name)+' vs '+visible,false);
+   if(!product.image?.length)bad('product-schema-image-missing','',false);
+   if(!product.offers?.price)bad('product-schema-offer-price-missing','',false);
+   if(product.url!==canonical)bad('product-schema-url-mismatch',String(product.url),false);
+ }
  if(!schemas.length)bad('no-jsonld','',false);
  if(productRoutes.has(cleanRoute)&&!types.includes('Product'))bad('product-schema-missing','',false);
  if(types.includes('Product')&&!types.includes('BreadcrumbList'))bad('product-breadcrumb-missing','',false);
