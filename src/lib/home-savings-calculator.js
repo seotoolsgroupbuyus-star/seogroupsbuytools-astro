@@ -36,7 +36,7 @@ export function buildSavingsCalculator(catalog) {
     <div class="sgbt-savings__inner">
       <div class="sgbt-savings__heading">
         <p class="sgbt-savings__eyebrow"><span aria-hidden="true"></span> SAVINGS CALCULATOR</p>
-        <h2 id="sgbt-savings-title">See How Much <em>You Can Save</em></h2>
+        <h2 id="sgbt-savings-title">How Much Can You Save with <em>Group Buy SEO Tools?</em></h2>
         <p>Compare official monthly list prices with individual shared-access prices and estimate your costs.</p>
       </div>
       <div class="sgbt-savings__grid">
