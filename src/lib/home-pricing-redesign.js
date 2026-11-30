@@ -20,8 +20,11 @@ export function redesignHomepagePricing(html,settings) {
      ahrefs:['Ahrefs and backlink research','SEO analysis with creative workflows','Ahrefs cloud and shared access'],
      ultimate:['Full SEO, AI and design selection','Video, ecommerce and learning tools','Full shared dashboard']
    };
-   const highlights=(plan.frontHighlights?.length?plan.frontHighlights:sourceHighlights[id]).slice(0,3);
-   const benefits=[total+' Premium Tools Included',...highlights,plan.accessMethod||'Shared access'].filter((value,index,array)=>array.indexOf(value)===index).slice(0,5);
+   // Show tool quantity once; CMS highlights often repeat the same count.
+   const highlights=(plan.frontHighlights?.length?plan.frontHighlights:sourceHighlights[id])
+     .filter(value=>!new RegExp('^\\s*'+total+'\\s+(?:premium\\s+)?tools?\\b','i').test(String(value)));
+   const benefits=[total+' Premium Tools Included',...highlights,plan.accessMethod||'Shared access']
+     .filter((value,index,array)=>array.indexOf(value)===index).slice(0,5);
    const features=benefits.map(item=>'<li><span aria-hidden="true">✓</span>'+esc(item)+'</li>').join('');
    const tools=included.map(name=>'<li>'+esc(name)+'</li>').join('');
    const label=({essential:'Starter SEO & design package',creative:'Creative & video package',writing:'AI writing & research package',growth:'Multi-category value bundle',ahrefs:'Specialist SEO package',ultimate:'Complete agency package'})[id];
