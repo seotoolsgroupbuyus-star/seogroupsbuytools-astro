@@ -666,7 +666,24 @@ function renderAlexaRetirementGuide(html, page) {
       <div class="product-hero-cta"><a class="btn btn-primary" href="/similarweb-group-buy/">Explore Similarweb</a> <a class="btn btn-outline" href="/semrush-group-buy/">Explore Semrush</a></div>
     </div>
   </section>`;
+  const article=`<main class="main-content content-article" role="main">
+    <section class="content-section"><h2>What Happened to Alexa Internet?</h2>
+      <p>Alexa Internet offered website traffic estimates and the historical Alexa Rank metric. Amazon ended the Alexa.com website ranking service on May 1, 2022. No new official Alexa Rank subscription is available.</p>
+      <p>Old Alexa Rank numbers are historical estimates and must not be presented as current website rankings or verified visitor totals.</p>
+    </section>
+    <section class="content-section"><h2>Current Alternatives to Alexa Rank</h2>
+      <h3>Similarweb for traffic research</h3><p><a href="/similarweb-group-buy/">Similarweb</a> provides its own website traffic and audience estimates, including competitor comparisons. Its methodology is different from Alexa Rank, so the numbers are not directly interchangeable.</p>
+      <h3>Semrush for SEO competitor research</h3><p><a href="/semrush-group-buy/">Semrush</a> supports keyword and organic visibility research. Confirm the exact reports and access limits needed for your project.</p>
+      <p>Availability of these alternatives depends on the separate current catalog listings. This discontinued Alexa page does not sell or activate either service.</p>
+    </section>
+    <section class="content-section"><h2>Alexa Rank Frequently Asked Questions</h2>
+      <h3>Is Alexa Rank still available?</h3><p>No. The official Alexa Internet website ranking service ended in 2022.</p>
+      <h3>Can I buy an official Alexa Internet account here?</h3><p>No. This page is retained only to explain the shutdown and suggest current research alternatives.</p>
+      <h3>Does Similarweb reproduce Alexa Rank?</h3><p>No. Similarweb uses its own estimates and does not provide a current official Alexa Rank.</p>
+    </section>
+  </main>`;
   html=html.replace(/<section\b[^>]*class="[^"]*\bproduct-hero\b[^"]*"[^>]*>[\s\S]*?<\/section>/i,intro)
+    .replace(/<main\b[^>]*>[\s\S]*?<\/main>/i,article)
     .replace(/<div class="mobile-buy-bar"[^>]*>[\s\S]*?<\/div>\s*<\/div>/i,'')
     .replace(/<a\b[^>]*href="https:\/\/pay\.seogroupsbuytools\.com[^"]*"[^>]*>\s*(?:Buy Now|Get Started|Select Plan|Get Alexa)[\s\S]*?<\/a>/gi,'');
   return html;
