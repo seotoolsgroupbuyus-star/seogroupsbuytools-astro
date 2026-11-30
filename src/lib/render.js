@@ -133,7 +133,7 @@ function ensureSocialMetadata(html) {
   if (!head) return html;
   const decode=s=>String(s??'').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;/g,"'");
   const title=decode(head.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1]||'');
-  const description=decode(head.match(/<meta\b[^>]*\bname=["']description["'][^>]*\bcontent=["']([^"']*)["']/i)?.[1]||'');
+  const description=decode(head.match(/<meta\b[^>]*\bname=["']description["'][^>]*\bcontent="([^"]*)"/i)?.[1]||head.match(/<meta\b[^>]*\bname=["']description["'][^>]*\bcontent='([^']*)'/i)?.[1]||'');
   const canonical=head.match(/<link\b[^>]*\brel=["']canonical["'][^>]*\bhref=["']([^"']*)["']/i)?.[1]||'';
   const rules=[
     ['name','twitter:card','summary_large_image'],
