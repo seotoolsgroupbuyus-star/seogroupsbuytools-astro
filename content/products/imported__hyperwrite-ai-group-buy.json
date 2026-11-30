@@ -113,5 +113,8 @@
         "answerHtml": "<p>Do not assume that generated citations are complete or correct. Verify every source independently.</p>"
       }
     ]
-  }
+  },
+  "contentGroups": [],
+  "editorContent": [],
+  "sections": []
 }
