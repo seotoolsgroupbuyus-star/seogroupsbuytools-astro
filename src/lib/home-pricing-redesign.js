@@ -10,19 +10,34 @@ export function redesignHomepagePricing(html,settings) {
    const base=String(settings.paymentBaseUrl||'https://pay.seogroupsbuytools.com').replace(/\/$/,'');
    const checkout=plan.checkoutUrl||base;
    if(!/^https:\/\/pay\.seogroupsbuytools\.com(?:\/|$)/.test(checkout))throw Error('Unexpected checkout domain in CMS plan '+id);
-   const featured=(plan.features||[]).map(text=>'<li><span aria-hidden="true">✓</span>'+esc(text)+'</li>').join('');
+   const featured=(plan.features||[]).slice(0,4).map(text=>'<li><span aria-hidden="true">✓</span>'+esc(text)+'</li>').join('');
    const tools=(plan.includedTools||[]).map(tool=>'<li>'+esc(tool)+'</li>').join('');
-   const features=featured + '<li class="sgbt-pricing__included-toggle"><details><summary>View all '+(plan.includedTools||[]).length+' included tools</summary><ul class="sgbt-plan-tool-list">'+tools+'</ul></details></li>';
-   return `<article class="sgbt-pricing__card sgbt-pricing__card--${id}${popular?' sgbt-pricing__card--popular':''}" style="--pricing-index:${i}">
-     ${popular?`<div class="sgbt-pricing__popular-badge">${uiIcon('crown',17)} POPULAR PLAN</div>`:''}
-     <div class="sgbt-pricing__top">
-       <span class="sgbt-pricing__icon">${uiIcon(id==='ahrefs'?'crown':id==='creative'?'palette':id==='writing'?'file':id==='ultimate'?'layers':id==='growth'?'rocket':'search',32)}</span>
-       <div><div class="sgbt-pricing__name"><h3>${esc(plan.name)}</h3><span>${esc(plan.badge||'Plan')}</span></div>
-       <div class="sgbt-pricing__price"><strong>${esc(plan.price)}</strong><span>${esc(plan.period||'/month')}</span></div></div>
+   const total=(plan.includedTools||[]).length;
+   return `<article class="sgbt-pricing__card sgbt-pricing__card--${id}${popular?' sgbt-pricing__card--popular':''}" style="--pricing-index:${i}" data-plan-flip>
+     <div class="sgbt-pricing__flip-inner">
+       <div class="sgbt-pricing__face sgbt-pricing__front">
+         ${popular?`<div class="sgbt-pricing__popular-badge">${uiIcon('crown',17)} POPULAR PLAN</div>`:''}
+         <div class="sgbt-pricing__top">
+           <span class="sgbt-pricing__icon">${uiIcon(id==='ahrefs'?'crown':id==='creative'?'palette':id==='writing'?'file':id==='ultimate'?'layers':id==='growth'?'rocket':'search',28)}</span>
+           <div><div class="sgbt-pricing__name"><h3>${esc(plan.name)}</h3><span>${esc(plan.badge||'Plan')}</span></div>
+           <div class="sgbt-pricing__price"><strong>${esc(plan.price)}</strong><span>${esc(plan.period||'/month')}</span></div></div>
+         </div>
+         <p class="sgbt-pricing__description">${esc(plan.difference||'')}</p>
+         <ul class="sgbt-pricing__features">${featured}</ul>
+         <div class="sgbt-pricing__footer">
+           <button type="button" class="sgbt-pricing__flip-button" data-plan-show-tools aria-expanded="false" aria-label="View all ${total} included tools in ${esc(plan.name)}">View all ${total} tools <span aria-hidden="true">↻</span></button>
+           <a href="${esc(checkout)}" class="sgbt-pricing__choose" target="_blank" rel="noopener">Choose ${esc(plan.name)} <span aria-hidden="true">→</span></a>
+         </div>
+       </div>
+       <div class="sgbt-pricing__face sgbt-pricing__back" aria-hidden="true">
+         <div class="sgbt-pricing__back-head">
+           <div><strong>${esc(plan.name)}</strong><span>${total} included tools</span></div>
+           <button type="button" class="sgbt-pricing__back-button" data-plan-show-front aria-label="Back to ${esc(plan.name)} price and details">← Back</button>
+         </div>
+         <ul class="sgbt-plan-tool-list">${tools}</ul>
+         <p class="sgbt-pricing__back-note">Check current access and usage limits before ordering.</p>
+       </div>
      </div>
-     <p class="sgbt-pricing__description">${esc(plan.difference||"")}</p>
-     <ul class="sgbt-pricing__features">${features}</ul>
-     <a href="${esc(checkout)}" class="sgbt-pricing__choose" target="_blank" rel="noopener">Choose ${esc(plan.name)} <span aria-hidden="true">→</span></a>
    </article>`;
  }).join('');
  const start=html.indexOf('<section class="pricing-section" id="pricing">');
