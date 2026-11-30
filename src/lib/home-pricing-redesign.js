@@ -16,7 +16,7 @@ export function redesignHomepagePricing(html,settings) {
    return `<article class="sgbt-pricing__card sgbt-pricing__card--${id}${popular?' sgbt-pricing__card--popular':''}" style="--pricing-index:${i}">
      ${popular?`<div class="sgbt-pricing__popular-badge">${uiIcon('crown',17)} POPULAR PLAN</div>`:''}
      <div class="sgbt-pricing__top">
-       <span class="sgbt-pricing__icon">${uiIcon(id==='ahrefs'?'crown':id==='creative'?'palette':id==='writing'?'pen-tool':id==='ultimate'?'layers':id==='growth'?'rocket':'search',32)}</span>
+       <span class="sgbt-pricing__icon">${uiIcon(id==='ahrefs'?'crown':id==='creative'?'palette':id==='writing'?'file':id==='ultimate'?'layers':id==='growth'?'rocket':'search',32)}</span>
        <div><div class="sgbt-pricing__name"><h3>${esc(plan.name)}</h3><span>${esc(plan.badge||'Plan')}</span></div>
        <div class="sgbt-pricing__price"><strong>${esc(plan.price)}</strong><span>${esc(plan.period||'/month')}</span></div></div>
      </div>
