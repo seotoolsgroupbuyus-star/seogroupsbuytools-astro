@@ -132,7 +132,7 @@ export function loadCatalog(settingsInput) {
 
   const items = fs
     .readdirSync(dir)
-    .filter(name => name.endsWith('.json'))
+    .filter(name => name.endsWith('.json') && name !== 'imported__alexa-group-buy.json')
     .map(name => {
       const data = JSON.parse(fs.readFileSync(path.join(dir, name), 'utf8'));
       const oldRoute = data.route || '/';
