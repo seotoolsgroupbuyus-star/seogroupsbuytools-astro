@@ -143,7 +143,7 @@ function ensureSocialMetadata(html) {
     ['property','og:description',description],
     ['property','og:url',canonical],
   ];
-  const keyFor=(tag,kind)=>tag.match(new RegExp('\\\\b'+kind+'\\\\s*=\\\\s*["\\\\x27]([^"\\\\x27]+)["\\\\x27]','i'))?.[1]||'';
+  const keyFor=(tag,kind)=>(kind==='name'?tag.match(/\bname=["']([^"']+)["']/i):tag.match(/\bproperty=["']([^"']+)["']/i))?.[1]||'';
   for (const [kind,key,value] of rules) {
     if (!value) continue;
     const found=[...head.matchAll(/<meta\b[^>]*>/gi)]
