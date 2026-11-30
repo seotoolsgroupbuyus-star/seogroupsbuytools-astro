@@ -68,39 +68,7 @@
     });
   }
 
-  // Article table of contents from section headings (skip on homepage guide)
-  const mainContent = document.querySelector('.main-content.content-article');
-  if (mainContent && !mainContent.classList.contains('content-article--plain')) {
-    const headings = mainContent.querySelectorAll('.content-section > h2');
-    if (headings.length >= 3) {
-      const toc = document.createElement('nav');
-      toc.className = 'article-toc';
-      toc.setAttribute('aria-label', 'On this page');
-
-      const title = document.createElement('div');
-      title.className = 'article-toc__title';
-      title.textContent = 'On this page';
-      toc.appendChild(title);
-
-      const ol = document.createElement('ol');
-      headings.forEach(function (h2, index) {
-        const section = h2.closest('.content-section');
-        let id = section && section.id;
-        if (!id) {
-          id = 'section-' + (index + 1);
-          if (section) section.id = id;
-        }
-        const li = document.createElement('li');
-        const a = document.createElement('a');
-        a.href = '#' + id;
-        a.textContent = h2.textContent.replace(/^\d+\s*/, '').trim();
-        li.appendChild(a);
-        ol.appendChild(li);
-      });
-      toc.appendChild(ol);
-      mainContent.insertBefore(toc, mainContent.firstChild);
-    }
-  }
+  // No automatic 'On this page' menu: product pages keep their editorial sections and FAQs without duplicate navigation.
 
   // Curated catalog filtering (Homepage & /tools/)
   const catalogRoot = document.querySelector('[data-curated-catalog]');
