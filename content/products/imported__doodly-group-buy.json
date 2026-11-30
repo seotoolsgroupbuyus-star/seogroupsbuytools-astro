@@ -113,5 +113,8 @@
         "answerHtml": "<p>Doodly is designed for whiteboard-style illustrated animation, not full 3D character animation.</p>"
       }
     ]
-  }
+  },
+  "contentGroups": [],
+  "editorContent": [],
+  "sections": []
 }
