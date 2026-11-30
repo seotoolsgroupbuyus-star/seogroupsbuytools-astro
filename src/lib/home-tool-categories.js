@@ -5,7 +5,53 @@ import path from 'node:path';
 
 const esc = value => String(value ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 
-const pictogram = name => { if(!['seo','writing','advertising','design','ecommerce','keywords','backlinks','more'].includes(name)) throw new Error('Unexpected Tool Category icon '+name); return `<span class="sgbt-categories__local-icon" style="-webkit-mask-image:url(/assets/icons/home-${name}.svg);mask-image:url(/assets/icons/home-${name}.svg)" aria-hidden="true"></span>`; };
+// Use actual locally stored product logos so each category is recognizable
+// without reading its description. The main card remains a single clickable link.
+const CATEGORY_LOGOS = {
+  seo: [
+    ['Ahrefs','ahrefs-com.png'],['Semrush','semrush-com.png'],
+    ['Moz','moz-com.png'],['Ubersuggest','neilpatel-com.png']
+  ],
+  writing: [
+    ['ChatGPT','openai-com.png'],['Claude','claude-ai-group-buy-affordable-access-to-logo.png'],
+    ['Jasper','jasper-ai.png'],['QuillBot','quillbot-com.png']
+  ],
+  advertising: [
+    ['AdSpy','adspy-com.png'],['BigSpy','bigspy-group-buy-affordable-ad-spy-tools-logo.png'],
+    ['Minea','minea-com.png'],['Pipiads','pipiads-com.png']
+  ],
+  design: [
+    ['Canva','canva-com.png'],['Freepik','freepik-wordmark.svg'],
+    ['Envato Elements','envato-elements-wordmark.svg'],['Storyblocks','storyblocks-com.png']
+  ],
+  ecommerce: [
+    ['Helium 10','helium10-com.png'],['Jungle Scout','junglescout-com.png'],
+    ['Viral Launch','viral-launch-group-buy-logo.png'],['Niche Scraper','nichescraper-com.png']
+  ],
+  keywords: [
+    ['KWFinder','kwfinder-com.png'],['Keyword Tool','keywordtool-io.png'],
+    ['AnswerThePublic','answerthepublic-com.png'],['Ubersuggest','neilpatel-com.png']
+  ],
+  backlinks: [
+    ['Ahrefs','ahrefs-com.png'],['Majestic','majestic-com.png'],
+    ['Moz','moz-com.png'],['Semrush','semrush-com.png']
+  ],
+  more: [
+    ['Semrush','semrush-com.png'],['Canva','canva-com.png'],
+    ['ChatGPT','openai-com.png'],['Helium 10','helium10-com.png']
+  ]
+};
+const logoCluster = category => {
+  const logos = CATEGORY_LOGOS[category];
+  if (!logos) throw new Error('Unknown home tool category: ' + category);
+  return '<span class="sgbt-categories__logos" aria-hidden="true">' + logos.map(([name,file]) => {
+    const url = '/assets/images/tools/' + file;
+    if (!fs.existsSync(path.resolve(process.cwd(),'public' + url))) {
+      throw new Error('Missing local homepage category logo ' + url);
+    }
+    return '<span class="sgbt-categories__logo"><img src="' + esc(url) + '" alt="" title="' + esc(name) + '" width="42" height="42" loading="lazy" decoding="async"></span>';
+  }).join('') + '</span>';
+};
 
 export function buildHomeCategories(catalog) {
   const data=JSON.parse(fs.readFileSync(path.resolve(process.cwd(),'content/home-tool-categories.json'),'utf8'));
@@ -23,7 +69,7 @@ export function buildHomeCategories(catalog) {
     } else throw new Error('Unexpected category count type: '+item.kind);
     return `<a class="sgbt-categories__card sgbt-categories__card--${esc(item.id)}" href="${esc(item.url)}" style="--category-index:${i}" aria-label="${esc(item.name)}, ${count} ${count===1?'tool':'tools'}">
         <div class="sgbt-categories__card-top">
-          <span class="sgbt-categories__icon">${pictogram(item.icon)}</span>
+          ${logoCluster(item.icon)}
           <span class="sgbt-categories__count">${count} ${count===1?'Tool':'Tools'}</span>
         </div>
         <div class="sgbt-categories__card-info">
