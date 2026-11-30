@@ -227,6 +227,8 @@ function buildPricingSection(settings) {
   const cards = plans
     .map(plan => {
       const features = (plan.features || []).map(f => `<li>✓ ${esc(f)}</li>`).join('');
+      const toolList = (plan.includedTools || []).map(tool => `<li>${esc(tool)}</li>`).join('');
+      const included = `<li><details class="plan-included-tools"><summary>View all ${(plan.includedTools||[]).length} included tools</summary><ul>${toolList}</ul></details></li>`;
       const excluded = (plan.excluded || []).map(f => `<li class="excluded">✗ ${esc(f)}</li>`).join('');
       return `
       <div class="pricing-card${plan.popular ? ' pricing-popular' : ''}">
@@ -238,23 +240,13 @@ function buildPricingSection(settings) {
           <p class="price-math">${esc(plan.dailyMath)} <span aria-hidden="true">·</span> ${esc(plan.perToolMath)}</p>
         </div>
         <p class="pricing-diff">${esc(plan.difference)}</p>
-        <ul class="pricing-features">${features}${excluded}</ul>
+        <ul class="pricing-features">${features}${excluded}${included}</ul>
         <a href="${escAttr(plan.checkoutUrl || payUrl)}" class="btn ${plan.popular ? 'btn-primary' : 'btn-outline'} btn-block" target="_blank" rel="noopener">${esc(plan.ctaLabel || 'Get Started')}</a>
       </div>`;
     })
     .join('');
 
   const rows = [
-    {
-      tier: 'Single-Tool Access',
-      price: '$3 to $10/mo',
-      daily: '$0.10 to $0.33/day',
-      count: '1 selected tool',
-      perTool: '$3 to $10/tool',
-      access: 'Browser extension / Cloud',
-      support: 'Email & WhatsApp',
-      fit: 'Users needing only 1 tool',
-    },
     ...plans.map(p => ({
       tier: `${p.name} Plan`,
       price: `${p.price}/mo`,
@@ -291,7 +283,7 @@ function buildPricingSection(settings) {
       <div class="plan-comparison-wrap">
         <div class="plan-comparison-head">
           <h3>Plan &amp; Tier Comparison</h3>
-          <p>See how single-tool access compares against Basic ($5), Pro ($15), and Agency ($49) bundles.</p>
+          <p>Compare the six shared-access plans, monthly prices and full included-tool lists.</p>
         </div>
         <div class="table-wrap">
           <table class="data-table plan-comparison-table">
@@ -311,7 +303,7 @@ function buildPricingSection(settings) {
           </table>
         </div>
       </div>
-      <p class="pricing-note">Monthly, quarterly, and annual billing available at checkout. Review <a href="/usage-limits/">usage limits</a> and <a href="/refund-policy/">refund eligibility</a> before ordering.</p>
+      <p class="pricing-note">Monthly pricing shown. Confirm billing cycle and payment terms at checkout. Review <a href="/usage-limits/">usage limits</a> and <a href="/refund-policy/">refund eligibility</a> before ordering.</p>
     </div>
   </section>`;
 }
@@ -417,8 +409,7 @@ function upgradeProductBuyBox(html, page, settings, catalog) {
   const fallbackImg = itemMeta?.fallbackImage || monogramDataUri(hero.name || page.title);
 
   const plans = Array.isArray(settings.plans) ? settings.plans : [];
-  const proPlan = plans.find(p => p.id === 'pro') || { price: '$15', dailyMath: '$0.50/day', toolCount: '20 to 25 SEO + design tools' };
-  const agencyPlan = plans.find(p => p.id === 'agency') || { price: '$49', dailyMath: '$1.63/day', toolCount: '40+ all-category tools' };
+  const eligiblePlans=plans.filter(p => (p.includedTools||[]).some(tool => tool.toLowerCase() === String(itemMeta?.name||'').toLowerCase())).sort((a,b)=>a.numericPrice-b.numericPrice);
 
   const variants = [
     {
@@ -431,26 +422,16 @@ function upgradeProductBuyBox(html, page, settings, catalog) {
       cta: btnLabel,
       url: payUrl,
     },
-    {
-      id: 'pro',
-      label: `Pro Bundle (${proPlan.price}/mo)`,
-      price: proPlan.price,
+    ...eligiblePlans.map(plan => ({
+      id: plan.id,
+      label: `${plan.name} (${plan.price}/mo)`,
+      price: plan.price,
       period: '/mo',
-      daily: proPlan.dailyMath,
-      note: `${proPlan.toolCount} including top SEO & design suites`,
-      cta: `Choose Pro (${proPlan.price}/mo)`,
+      daily: plan.dailyMath,
+      note: `${plan.toolCount} with ${esc(itemMeta?.name || hero.name)} included`,
+      cta: `Choose ${plan.name} (${plan.price}/mo)`,
       url: payUrl,
-    },
-    {
-      id: 'agency',
-      label: `Agency Bundle (${agencyPlan.price}/mo)`,
-      price: agencyPlan.price,
-      period: '/mo',
-      daily: agencyPlan.dailyMath,
-      note: `${agencyPlan.toolCount} with semi-dedicated slots`,
-      cta: `Get Agency (${agencyPlan.price}/mo)`,
-      url: payUrl,
-    },
+    })),
   ];
 
   const variantButtons = variants
