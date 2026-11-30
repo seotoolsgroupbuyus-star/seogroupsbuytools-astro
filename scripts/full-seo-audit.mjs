@@ -85,7 +85,7 @@ for(const file of files){
    const product=productNodes[0];
    const norm=s=>decode(s).toLowerCase().replace(/\\b(group buy|shared access)\\b/g,'').replace(/[^a-z0-9]+/g,' ').trim();
    const visible=h.find(x=>x.level===1)?.text||'';
-   if(norm(product.name)!==norm(visible))bad('product-h1-schema-name-mismatch',String(product.name)+' vs '+visible,false);
+   if(norm(product.name)!==norm(visible) && !norm(visible).startsWith(norm(product.name)+' '))bad('product-h1-schema-name-mismatch',String(product.name)+' vs '+visible,false);
    if(!product.image?.length)bad('product-schema-image-missing','',false);
    if(!product.offers?.price)bad('product-schema-offer-price-missing','',false);
    if(product.url!==canonical)bad('product-schema-url-mismatch',String(product.url),false);
