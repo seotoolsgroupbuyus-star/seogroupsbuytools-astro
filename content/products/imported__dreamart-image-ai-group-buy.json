@@ -113,5 +113,8 @@
         "answerHtml": "<p>AI-generated text can contain errors. Review and add important text separately in a design editor.</p>"
       }
     ]
-  }
+  },
+  "contentGroups": [],
+  "editorContent": [],
+  "sections": []
 }
