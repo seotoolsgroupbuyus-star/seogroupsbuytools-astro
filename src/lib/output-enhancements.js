@@ -653,7 +653,15 @@ function renderAccuratePricingGuide(html, settings) {
     </section>
   </main>`;
   return html.replace(/<main\b[^>]*>[\s\S]*?<\/main>/i,guide)
-    .replace(/<aside class="sidebar">[\s\S]*?<\/aside>/i,'');
+    .replace(/<aside class="sidebar">[\s\S]*?<\/aside>/i,'')
+    .replace(/Join 10,000\+ freelancers, agencies, and bloggers saving 80-96% on premium SEO tools\.[^<]*/gi,
+      'Compare our six listed plans and choose by the tools you need. Check available access, usage limits and refund terms before ordering.')
+    .replace(/Affordable access to 50\+ premium SEO, design, and marketing tools\. Save 80-96% on individual subscriptions\./gi,
+      'Browse current shared-access plans and review their included tools and usage limits.')
+    .replace(/All plans include instant access, 24\/7 support, and a money-back guarantee\./gi,
+      'Check plan inclusions, current support hours and refund eligibility before choosing.')
+    .replace(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>/gi,
+      tag=>/80.?9[06]%|uptime|ROI|guaranteed|10,000\+/i.test(tag)?'':tag);
 }
 
 function renderAlexaRetirementGuide(html, page) {
