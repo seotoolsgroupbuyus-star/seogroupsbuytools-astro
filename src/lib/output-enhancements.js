@@ -544,7 +544,7 @@ function upgradeProductBuyBox(html, page, settings, catalog) {
   return updated;
 }
 
-function upgradeToolsDirectory(html, catalog) {
+function upgradeToolsDirectory(html, catalog, settings) {
   let updated = html
     .replace(/href="\/tools\/"\s+class="logo"/g, 'href="/" class="logo"')
     .replace(/src="\/\/assets\//g, 'src="/assets/')
@@ -565,7 +565,7 @@ function upgradeToolsDirectory(html, catalog) {
   if (gridStart >= 0) {
     const gridStop = updated.indexOf('</section>', gridStart);
     if (gridStop > gridStart) {
-      const catalogSection = buildCuratedCatalogSection(catalog, {});
+      const catalogSection = buildCuratedCatalogSection(catalog, settings);
       updated = updated.slice(0, gridStart) + catalogSection + updated.slice(gridStop + 10);
     }
   }
@@ -659,7 +659,11 @@ export function enhanceOutput(html, page, settingsInput = {}) {
 
   // Upgrade /tools/ directory
   if (page.route === '/tools/') {
-    html = upgradeToolsDirectory(html, catalog);
+    html = upgradeToolsDirectory(html, catalog, settings);
+  }
+  // The catalog filter script must bypass caches on both homepage and /tools/.
+  if (page.route === '/tools/') {
+    html = html.replace(/((?:src|href)=["']\/assets\/(?:main\.js|style\.css))(?:\?[^"']*)?(["'])/g, '$1?v=catalog-real-plans-20261201$2');
   }
 
   // Upgrade .pricing-section dynamically on homepage and /pricing/
