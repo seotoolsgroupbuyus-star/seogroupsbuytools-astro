@@ -100,6 +100,18 @@
     if (returnButton) returnButton.click();
   });
 
+  // Plan inclusions behave as one exclusive accordion.
+  // The selected card grows; all other cards remain their compact normal size.
+  document.addEventListener('click', function(event) {
+    const summary = event.target.closest('.sgbt-pricing__grid--six .sgbt-source-included > summary');
+    if (!summary) return;
+    const selected = summary.parentElement;
+    if (selected.open) return;
+    document.querySelectorAll('.sgbt-pricing__grid--six .sgbt-source-included[open]').forEach(function(item) {
+      if (item !== selected) item.open = false;
+    });
+  });
+
   // Curated catalog filtering (Homepage & /tools/)
   const catalogRoot = document.querySelector('[data-curated-catalog]');
   if (catalogRoot) {
