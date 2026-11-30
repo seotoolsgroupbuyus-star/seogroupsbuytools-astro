@@ -113,5 +113,8 @@
         "answerHtml": "<p>Export resolution and file formats depend on the active plan and tool. Verify your requirements first.</p>"
       }
     ]
-  }
+  },
+  "contentGroups": [],
+  "editorContent": [],
+  "sections": []
 }
