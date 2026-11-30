@@ -98,15 +98,25 @@ export function formatDailyCost(numPrice) {
   return '$' + (numPrice / 30).toFixed(2) + '/day';
 }
 
-export function recommendedPlanForTool(category, priceNum, plans = []) {
-  const findPlan = id => plans.find(p => p.id === id) || null;
-  if (category === 'seo-tools' && priceNum <= 5 && !/ahrefs/i.test(category)) {
-    return findPlan('basic') || findPlan('pro');
-  }
-  if (category === 'spy-tools' || category === 'ecommerce-tools' || priceNum >= 8) {
-    return findPlan('pro') || findPlan('agency');
-  }
-  return findPlan('pro') || findPlan('basic');
+export function normalizedToolName(value) {
+  return cleanToolName(value).toLowerCase()
+    .replace(/[^a-z0-9]/g,'')
+    .replace(/^(chatgptplus|chatgpt4)$/,'chatgpt')
+    .replace(/^vistacreatecrello$/,'crello')
+    .replace(/^rytrme$/,'rytr')
+    .replace(/^leonardoai$/,'leonardo')
+    .replace(/^epidemicsound$/,'epidemicsound');
+}
+
+export function plansIncludingTool(toolName, plans = []) {
+  const key = normalizedToolName(toolName);
+  return plans.filter(plan =>
+    Array.isArray(plan.includedTools) && plan.includedTools.some(t => normalizedToolName(t)===key)
+  ).sort((a,b)=>(a.numericPrice||0)-(b.numericPrice||0));
+}
+
+export function recommendedPlanForTool(toolName, plans = []) {
+  return plansIncludingTool(toolName, plans)[0] || null;
 }
 
 export function loadSettings() {
@@ -139,12 +149,8 @@ export function loadCatalog(settingsInput) {
       const isLocalPng = rawImage.startsWith('/assets/');
       const fallbackSvg = monogramDataUri(shortName);
       const image = isLocalPng ? rawImage : fallbackSvg;
-      const recPlan =
-        shortName.toLowerCase().includes('ahrefs') || seg === 'design-tools' || seg === 'seo-tools'
-          ? plans.find(p => p.id === 'pro') || plans[0]
-          : seg === 'spy-tools' || seg === 'ecommerce-tools'
-            ? plans.find(p => p.id === 'agency') || plans.find(p => p.id === 'pro')
-            : plans.find(p => p.id === 'basic') || plans[0];
+      const matchedPlans = plansIncludingTool(shortName, plans);
+      const recPlan = matchedPlans[0] || null;
 
       return {
         route,
@@ -164,16 +170,11 @@ export function loadCatalog(settingsInput) {
         initials: getInitials(shortName),
         description: decodeHtmlEntities(hero.description || data.description || '').trim(),
         checkoutUrl,
-        recommendedPlanId: recPlan?.id || 'pro',
-        recommendedPlanName: recPlan?.name || 'Pro',
-        recommendedPlanPrice: recPlan?.price || '$15',
+        recommendedPlanId: recPlan?.id || '',
+        recommendedPlanName: recPlan?.name || '',
+        recommendedPlanPrice: recPlan?.price || '',
         flagship: FLAGSHIP_ROUTES.has(oldRoute),
-        planEligibility:
-          seg === 'seo-tools' && !/ahrefs/i.test(shortName) && priceNum <= 5
-            ? ['basic', 'pro', 'agency']
-            : seg === 'seo-tools' || seg === 'design-tools' || seg === 'ai-writing-tools'
-              ? ['pro', 'agency']
-              : ['agency', 'pro'],
+        planEligibility: matchedPlans.map(p=>p.id),
       };
     });
 
