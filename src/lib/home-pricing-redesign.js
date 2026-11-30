@@ -10,7 +10,7 @@ export function redesignHomepagePricing(html,settings) {
    const base=String(settings.paymentBaseUrl||'https://pay.seogroupsbuytools.com').replace(/\/$/,'');
    const checkout=plan.checkoutUrl||base;
    if(!/^https:\/\/pay\.seogroupsbuytools\.com(?:\/|$)/.test(checkout))throw Error('Unexpected checkout domain in CMS plan '+id);
-   const featured=(plan.features||[]).slice(0,4).map(text=>'<li><span aria-hidden="true">✓</span>'+esc(text)+'</li>').join('');
+   const featured=(plan.frontHighlights||[]).slice(0,3).map(text=>'<li><span aria-hidden="true">✓</span>'+esc(text)+'</li>').join('');
    const tools=(plan.includedTools||[]).map(tool=>'<li>'+esc(tool)+'</li>').join('');
    const total=(plan.includedTools||[]).length;
    return `<article class="sgbt-pricing__card sgbt-pricing__card--${id}${popular?' sgbt-pricing__card--popular':''}" style="--pricing-index:${i}" data-plan-flip>
