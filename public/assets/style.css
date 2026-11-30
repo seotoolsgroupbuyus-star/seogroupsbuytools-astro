@@ -3992,3 +3992,17 @@ html.js-reveal .reveal.visible {
 .sgbt-final__tile{display:grid;place-items:center;background:rgba(255,255,255,.96)!important;border:1px solid rgba(154,218,255,.8)!important}
 .sgbt-final__tile .sgbt-final__brand-logo{display:block;width:62%!important;height:62%!important;min-width:0;min-height:0;object-fit:contain;flex-shrink:0;filter:none;background:transparent;border:0}
 @media(max-width:560px){.sgbt-final__tile .sgbt-final__brand-logo{width:65%!important;height:65%!important}}
+
+
+/* Six source-matched monthly plans: desktop 3x2, tablet 2x3, mobile single column. */
+.sgbt-pricing__grid--six{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.sgbt-pricing__grid--six .sgbt-pricing__card{min-width:0}
+.sgbt-pricing__description{font-size:14px;line-height:1.65;margin:0 0 12px;color:inherit;opacity:.83}
+.sgbt-pricing__included-toggle{display:block!important;padding:6px 0 0}
+.sgbt-pricing__included-toggle details{width:100%}
+.sgbt-pricing__included-toggle summary,.plan-included-tools summary{cursor:pointer;font-weight:700;list-style:auto;padding:7px 0}
+.sgbt-plan-tool-list,.plan-included-tools ul{margin:12px 0 4px!important;padding:0 0 0 18px!important;max-height:240px;overflow-y:auto;overscroll-behavior:contain;columns:1;font-size:13px;line-height:1.6}
+.sgbt-plan-tool-list li,.plan-included-tools ul li{display:list-item!important;padding:3px 0!important;margin:0!important}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:990px){.sgbt-pricing__grid--six,.pricing-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:none}}
+@media(max-width:640px){.sgbt-pricing__grid--six,.pricing-grid{grid-template-columns:1fr;max-width:570px;margin-left:auto;margin-right:auto}}
