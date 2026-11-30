@@ -284,7 +284,7 @@ function buildPricingSection(settings) {
     <div class="container">
       <div class="section-header">
         <span class="section-label">Pricing &amp; Plans</span>
-        <h2>Simple, Transparent Pricing</h2>
+        <h2>Group Buy SEO Tools Pricing &amp; Plans</h2>
         <p>Clear monthly rates with per-day and per-tool math. Every new plan includes our <a href="/refund-policy/">7-day refund policy</a> and disclosed <a href="/usage-limits/">usage limits</a>.</p>
       </div>
       <div class="pricing-grid">${cards}</div>
