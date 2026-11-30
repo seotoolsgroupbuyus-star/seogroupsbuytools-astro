@@ -139,11 +139,7 @@
         const cardName = card.getAttribute('data-name') || '';
 
         const matchCat = activeCat === 'all' || cardCat === activeCat || (activeCat === 'more' && (cardCat === 'tools' || cardCat === 'ecommerce-tools'));
-        const matchPlan =
-          activePlan === 'all' ||
-          (activePlan === 'budget' && cardPlan === 'budget') ||
-          (activePlan === 'pro' && (cardPlan === 'budget' || cardPlan === 'pro')) ||
-          activePlan === 'agency';
+        const matchPlan = activePlan === 'all' || cardPlan.split(/\s+/).includes(activePlan);
         const matchQuery = !query || cardName.indexOf(query) !== -1;
         const matchFlagship = expanded || hasActiveFilter || isFlagship;
 
