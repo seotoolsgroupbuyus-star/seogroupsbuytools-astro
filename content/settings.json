@@ -255,7 +255,7 @@
   "plans": [
     {
       "id": "essential",
-      "name": "Essential SEO",
+      "name": "Lite SEO Plan",
       "sourceName": "Lite",
       "badge": "SEO Essentials",
       "popular": false,
@@ -269,7 +269,7 @@
       "support": "See current support and policy terms",
       "difference": "Essential SEO, writing and design tools for smaller projects.",
       "checkoutUrl": "https://pay.seogroupsbuytools.com",
-      "ctaLabel": "Choose Essential SEO",
+      "ctaLabel": "Choose Lite SEO Plan",
       "features": [
         "Semrush",
         "Moz Pro",
@@ -309,7 +309,7 @@
     },
     {
       "id": "creative",
-      "name": "Creative Studio",
+      "name": "Designer Tools Plan",
       "sourceName": "Designer",
       "badge": "Design & Video",
       "popular": false,
@@ -323,7 +323,7 @@
       "support": "See current support and policy terms",
       "difference": "Stock libraries, design tools, image creation and video workflows.",
       "checkoutUrl": "https://pay.seogroupsbuytools.com",
-      "ctaLabel": "Choose Creative Studio",
+      "ctaLabel": "Choose Designer Tools Plan",
       "features": [
         "Canva Pro",
         "Freepik",
@@ -375,7 +375,7 @@
     },
     {
       "id": "writing",
-      "name": "AI Writing",
+      "name": "Writer AI Plan",
       "sourceName": "Writer",
       "badge": "AI & Research",
       "popular": false,
@@ -389,7 +389,7 @@
       "support": "See current support and policy terms",
       "difference": "AI writing, research, paraphrasing and plagiarism research tools.",
       "checkoutUrl": "https://pay.seogroupsbuytools.com",
-      "ctaLabel": "Choose AI Writing",
+      "ctaLabel": "Choose Writer AI Plan",
       "features": [
         "ChatGPT Plus",
         "Claude AI",
@@ -439,7 +439,7 @@
     },
     {
       "id": "growth",
-      "name": "Growth Bundle",
+      "name": "Starter Combo Plan",
       "sourceName": "Starter",
       "badge": "All-Round Tools",
       "popular": false,
@@ -453,7 +453,7 @@
       "support": "See current support and policy terms",
       "difference": "Broad SEO, AI, creative, ecommerce and learning tool coverage.",
       "checkoutUrl": "https://pay.seogroupsbuytools.com",
-      "ctaLabel": "Choose Growth Bundle",
+      "ctaLabel": "Choose Starter Combo Plan",
       "features": [
         "Semrush",
         "Moz Pro",
@@ -571,7 +571,7 @@
     },
     {
       "id": "ahrefs",
-      "name": "Ahrefs SEO Suite",
+      "name": "Ahrefs Combo Plan",
       "sourceName": "Ahrefs Combo",
       "badge": "SEO Specialist",
       "popular": true,
@@ -585,7 +585,7 @@
       "support": "See current support and policy terms",
       "difference": "Ahrefs alongside Semrush, Moz Pro, Majestic, AI and design tools.",
       "checkoutUrl": "https://pay.seogroupsbuytools.com",
-      "ctaLabel": "Choose Ahrefs SEO Suite",
+      "ctaLabel": "Choose Ahrefs Combo Plan",
       "features": [
         "Ahrefs",
         "Semrush",
@@ -670,7 +670,7 @@
     },
     {
       "id": "ultimate",
-      "name": "Ultimate Toolkit",
+      "name": "Mega Tools Plan",
       "sourceName": "Mega",
       "badge": "Full Toolkit",
       "popular": false,
@@ -684,7 +684,7 @@
       "support": "See current support and policy terms",
       "difference": "Complete SEO, writing, design, video, ecommerce and learning selection.",
       "checkoutUrl": "https://pay.seogroupsbuytools.com",
-      "ctaLabel": "Choose Ultimate Toolkit",
+      "ctaLabel": "Choose Mega Tools Plan",
       "features": [
         "Ahrefs",
         "Semrush",
