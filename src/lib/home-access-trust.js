@@ -21,7 +21,7 @@ export function buildHomeAccessTrust(settings = {}) {
     <div class="sgbt-trust__inner">
       <header class="sgbt-trust__heading">
         <p class="sgbt-trust__eyebrow"><span aria-hidden="true"></span> ${esc(data.eyebrow)}</p>
-        <h2 id="sgbt-trust-title">Security, Access &amp; <em>Refund Transparency</em></h2>
+        <h2 id="sgbt-trust-title">Group Buy SEO Tools: <em>Access, Support &amp; Refunds</em></h2>
         <p>${esc(data.subtitle)}</p>
       </header>
       <div class="sgbt-trust__cards">${cards}</div>
