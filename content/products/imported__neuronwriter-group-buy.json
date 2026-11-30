@@ -113,5 +113,8 @@
         "answerHtml": "<p>No. Add only relevant concepts that improve the content and match the reader's search intent.</p>"
       }
     ]
-  }
+  },
+  "contentGroups": [],
+  "editorContent": [],
+  "sections": []
 }
