@@ -113,5 +113,8 @@
         "answerHtml": "<p>No outreach platform can guarantee editorial links or publisher responses. Results depend on relevance, content and recipient decisions.</p>"
       }
     ]
-  }
+  },
+  "contentGroups": [],
+  "editorContent": [],
+  "sections": []
 }
