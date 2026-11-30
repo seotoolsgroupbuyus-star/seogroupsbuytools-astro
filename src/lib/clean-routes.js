@@ -47,13 +47,13 @@ function rewriteTarget(url, oldRoute, site) {
   if (!target) return url;
   return target + parsed.search + parsed.hash;
 }
-export function rewriteInternalUrls(html, oldRoute, site = 'https://seogroupsbuytools.com') {
+export function rewriteInternalUrls(html, oldRoute, site = 'https://seogroupsbuytools.com', publishedRoute = null) {
   // Only rewrite URL-bearing attributes, never body prose or inline scripts.
   html = html.replace(/\b(href|action)=(["'])(.*?)\2/gi,
     (all,key,quote,value) => key + '=' + quote + rewriteTarget(value,oldRoute,site) + quote);
   html = html.replace(/(<meta\s+[^>]*(?:property|name)=["'](?:og:url|twitter:url)["'][^>]*\bcontent=)(["'])(.*?)\2/gi,
     (all,prefix,quote,value) => prefix + quote + rewriteTarget(value,oldRoute,site) + quote);
-  const route = cleanRoute(oldRoute);
+  const route = publishedRoute || cleanRoute(oldRoute);
   html = html.replace(/(<link\s+rel=["']canonical["']\s+href=)(["'])(.*?)\2/i,
     (all,prefix,quote) => prefix + quote + site + route + quote);
   html = html.replace(/(<meta\s+property=["']og:url["']\s+content=)(["'])(.*?)\2/i,
