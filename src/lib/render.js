@@ -149,9 +149,11 @@ function ensureSocialMetadata(html) {
     const found=[...head.matchAll(/<meta\b[^>]*>/gi)]
       .map(m=>m[0]).find(tag=>keyFor(tag,kind)===key);
     if (found) {
-      const fixed=/\bcontent\s*=\s*(["'])[^"']*\1/i.test(found)
-        ? found.replace(/\bcontent\s*=\s*(["'])[^"']*\1/i,'content="'+attr(value)+'"')
-        : found.replace(/>$/,' content="'+attr(value)+'">');
+      const fixed=/\bcontent\s*=\s*"[^"]*"/i.test(found)
+        ? found.replace(/\bcontent\s*=\s*"[^"]*"/i,'content="'+attr(value)+'"')
+        : /\bcontent\s*=\s*'[^']*'/i.test(found)
+          ? found.replace(/\bcontent\s*=\s*'[^']*'/i,'content="'+attr(value)+'"')
+          : found.replace(/>$/,' content="'+attr(value)+'">');
       head=head.replace(found,fixed);
     } else {
       head=head.replace('</head>','<meta '+kind+'="'+key+'" content="'+attr(value)+'"></head>');
