@@ -652,8 +652,8 @@ function renderAccuratePricingGuide(html, settings) {
       <h3>Is uptime or a return on investment guaranteed?</h3><p>No verified percentage or outcome guarantee is stated. Availability and business results depend on several factors.</p>
     </section>
   </main>`;
-  return html.replace(/<main\\b[^>]*>[\\s\\S]*?<\\/main>/i,guide)
-    .replace(/<aside class="sidebar">[\\s\\S]*?<\\/aside>/i,'');
+  return html.replace(/<main\b[^>]*>[\s\S]*?<\/main>/i,guide)
+    .replace(/<aside class="sidebar">[\s\S]*?<\/aside>/i,'');
 }
 
 function renderAlexaRetirementGuide(html, page) {
@@ -666,9 +666,9 @@ function renderAlexaRetirementGuide(html, page) {
       <div class="product-hero-cta"><a class="btn btn-primary" href="/similarweb-group-buy/">Explore Similarweb</a> <a class="btn btn-outline" href="/semrush-group-buy/">Explore Semrush</a></div>
     </div>
   </section>`;
-  html=html.replace(/<section\\b[^>]*class="[^"]*\\bproduct-hero\\b[^"]*"[^>]*>[\\s\\S]*?<\\/section>/i,intro)
-    .replace(/<div class="mobile-buy-bar"[^>]*>[\\s\\S]*?<\\/div>\\s*<\\/div>/i,'')
-    .replace(/<a\\b[^>]*href="https:\\/\\/pay\\.seogroupsbuytools\\.com[^"]*"[^>]*>\\s*(?:Buy Now|Get Started|Select Plan|Get Alexa)[\\s\\S]*?<\\/a>/gi,'');
+  html=html.replace(/<section\b[^>]*class="[^"]*\bproduct-hero\b[^"]*"[^>]*>[\s\S]*?<\/section>/i,intro)
+    .replace(/<div class="mobile-buy-bar"[^>]*>[\s\S]*?<\/div>\s*<\/div>/i,'')
+    .replace(/<a\b[^>]*href="https:\/\/pay\.seogroupsbuytools\.com[^"]*"[^>]*>\s*(?:Buy Now|Get Started|Select Plan|Get Alexa)[\s\S]*?<\/a>/gi,'');
   return html;
 }
 
