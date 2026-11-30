@@ -70,30 +70,34 @@
 
   // No automatic 'On this page' menu: product pages keep their editorial sections and FAQs without duplicate navigation.
 
-  // Accessible 3D flip cards on homepage plans: no horizontal carousel or nested list markers.
-  document.querySelectorAll('[data-plan-flip]').forEach(function(card) {
-    const showTools = card.querySelector('[data-plan-show-tools]');
-    const showFront = card.querySelector('[data-plan-show-front]');
+  // Event delegation works even when pricing cards are rendered after this script.
+  // A single handler prevents double-toggle and handles all six cards consistently.
+  document.addEventListener('click', function(event) {
+    const button = event.target.closest('[data-plan-show-tools], [data-plan-show-front]');
+    if (!button) return;
+    const card = button.closest('[data-plan-flip]');
+    if (!card) return;
+    event.preventDefault();
+    const open = button.hasAttribute('data-plan-show-tools');
     const front = card.querySelector('.sgbt-pricing__front');
     const back = card.querySelector('.sgbt-pricing__back');
-    if (!showTools || !showFront || !front || !back) return;
-    function flip(open) {
-      card.classList.toggle('is-flipped', open);
-      showTools.setAttribute('aria-expanded', String(open));
-      front.setAttribute('aria-hidden', String(open));
-      back.setAttribute('aria-hidden', String(!open));
-      if ('inert' in front) front.inert = open;
-      if ('inert' in back) back.inert = !open;
-      if (open) showFront.focus({ preventScroll: true });
-      else showTools.focus({ preventScroll: true });
-    }
-    back.setAttribute('aria-hidden', 'true');
-    if ('inert' in back) back.inert = true;
-    showTools.addEventListener('click', function() { flip(true); });
-    showFront.addEventListener('click', function() { flip(false); });
-    card.addEventListener('keydown', function(event) {
-      if (event.key === 'Escape' && card.classList.contains('is-flipped')) flip(false);
-    });
+    const toggle = card.querySelector('[data-plan-show-tools]');
+    const returnButton = card.querySelector('[data-plan-show-front]');
+    if (!front || !back || !toggle || !returnButton) return;
+    card.classList.toggle('is-flipped', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    front.setAttribute('aria-hidden', String(open));
+    back.setAttribute('aria-hidden', String(!open));
+    if ('inert' in front) front.inert = open;
+    if ('inert' in back) back.inert = !open;
+    (open ? returnButton : toggle).focus({ preventScroll: true });
+  });
+  document.addEventListener('keydown', function(event) {
+    if (event.key !== 'Escape') return;
+    const card = event.target.closest('[data-plan-flip].is-flipped');
+    if (!card) return;
+    const returnButton = card.querySelector('[data-plan-show-front]');
+    if (returnButton) returnButton.click();
   });
 
   // Curated catalog filtering (Homepage & /tools/)
