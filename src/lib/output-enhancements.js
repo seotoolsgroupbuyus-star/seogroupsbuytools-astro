@@ -619,6 +619,59 @@ function sanitizePolicyAndCounts(html, settings, catalogCount) {
 
 // The intent pages have their own editable articles. Original imported markup
 // remains in the CMS source for audit history but is not the published body.
+// Render pricing editorial using approved CMS prices rather than legacy ranges,
+ // unmeasured uptime, invented savings rates or promises of positive ROI.
+function renderAccuratePricingGuide(html, settings) {
+  const plans=Array.isArray(settings.plans)?settings.plans:[];
+  const items=plans.map(plan=>'<tr><th scope="row">'+esc(plan.name)+'</th><td>'+esc(plan.price)+'/month</td><td>'+esc((plan.includedTools||[]).length)+' listed tools</td><td>'+esc(plan.difference||'Review included tools')+'</td></tr>').join('');
+  const guide=`<main class="main-content content-article" role="main">
+    <section class="content-section" id="how-much-do-seo-group-buy-tools-cost">
+      <h2>How Much Do SEO Group Buy Tools Cost?</h2>
+      <p>Pricing depends on the selected shared-access plan and its included tools. The six plans below use the current prices and inclusion lists recorded in our catalog. Separate single-tool listings may have their own rates.</p>
+      <p>Shared access is different from an individual vendor subscription. Check how login works, available features, account restrictions and support terms before ordering.</p>
+    </section>
+    <section class="content-section" id="compare-current-group-buy-plans">
+      <h2>Compare Our Current Plans</h2>
+      <div class="table-wrap"><table class="data-table"><thead><tr><th>Plan</th><th>Monthly Price</th><th>Listed Tools</th><th>Best Fit</th></tr></thead><tbody>${items}</tbody></table></div>
+      <p>Tool counts describe the names listed in the catalog, not a promise that every provider feature or export is available at all times. Expand each plan card below to check the current list.</p>
+    </section>
+    <section class="content-section" id="how-to-evaluate-shared-access">
+      <h2>How to Compare Shared Access and Official Subscriptions</h2>
+      <p>Official subscriptions may include private workspaces, independent logins, team seats, higher quotas or integrations that shared access does not provide. Compare the exact features you need and their current prices on the respective vendor sites before calculating any saving.</p>
+      <p>A lower monthly subscription cost alone does not establish a savings percentage or return on investment. Actual value depends on the work completed, time saved, tool availability and which features are accessible.</p>
+    </section>
+    <section class="content-section" id="access-limits-uptime-and-refunds">
+      <h2>Availability, Usage Limits and Refund Terms</h2>
+      <p>Shared sessions can experience interruptions, concurrent-user restrictions and usage quotas. We do not publish a verified uptime percentage or guaranteed response time here. Confirm the current service status and access method before ordering.</p>
+      <p>Review the <a href="/usage-limits/">usage limits</a> and <a href="/refund-policy/">refund policy</a>. Refund eligibility depends on the published policy terms and is not an unconditional guarantee.</p>
+    </section>
+    <section class="content-section" id="pricing-questions">
+      <h2>Pricing Questions</h2>
+      <h3>Are all tools included in every plan?</h3><p>No. Each plan has its own included-tool list. Use the plan's View All option to check the names before choosing.</p>
+      <h3>Does shared access include the same features as a direct subscription?</h3><p>Not necessarily. Feature access, quotas and export options can differ. Confirm the functions required for your work.</p>
+      <h3>Is uptime or a return on investment guaranteed?</h3><p>No verified percentage or outcome guarantee is stated. Availability and business results depend on several factors.</p>
+    </section>
+  </main>`;
+  return html.replace(/<main\\b[^>]*>[\\s\\S]*?<\\/main>/i,guide)
+    .replace(/<aside class="sidebar">[\\s\\S]*?<\\/aside>/i,'');
+}
+
+function renderAlexaRetirementGuide(html, page) {
+  if (page.route !== '/alexa-group-buy/') return html;
+  const intro=`<section class="page-header-section page-header-section--tool product-hero alexa-retired-guide">
+    <div class="container"><nav class="product-hero-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/tools/">All Tools</a><span class="sep">/</span><span>Alexa Internet</span></nav>
+      <p class="pdp-kicker">Discontinued service · Informational guide</p>
+      <h1>Alexa Internet Shutdown and Alternatives</h1>
+      <p>Amazon retired Alexa Internet and the official Alexa Rank service on May 1, 2022. New official Alexa.com subscriptions and live Alexa Rank access are no longer available. This page is informational only and does not sell access to Alexa Internet.</p>
+      <div class="product-hero-cta"><a class="btn btn-primary" href="/similarweb-group-buy/">Explore Similarweb</a> <a class="btn btn-outline" href="/semrush-group-buy/">Explore Semrush</a></div>
+    </div>
+  </section>`;
+  html=html.replace(/<section\\b[^>]*class="[^"]*\\bproduct-hero\\b[^"]*"[^>]*>[\\s\\S]*?<\\/section>/i,intro)
+    .replace(/<div class="mobile-buy-bar"[^>]*>[\\s\\S]*?<\\/div>\\s*<\\/div>/i,'')
+    .replace(/<a\\b[^>]*href="https:\\/\\/pay\\.seogroupsbuytools\\.com[^"]*"[^>]*>\\s*(?:Buy Now|Get Started|Select Plan|Get Alexa)[\\s\\S]*?<\\/a>/gi,'');
+  return html;
+}
+
 function renderIntentArticle(html, page) {
   if (!Array.isArray(page.articleSections) || !page.articleSections.length) return html;
   const esc = value => String(value ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -644,6 +697,7 @@ export function enhanceOutput(html, page, settingsInput = {}) {
   // First rewrite payment anchors so verify-payment-links contract holds everywhere
   html = rewritePaymentAnchors(html, settings);
   html = renderIntentArticle(html, page);
+  if (page.route === '/pricing/') html = renderAccuratePricingGuide(html, settings);
 
   // Homepage hero + curated catalog + dynamic pricing section
   if (page.route === '/') {
@@ -779,6 +833,7 @@ export function enhanceOutput(html, page, settingsInput = {}) {
   if (page.productHero) {
     html = upgradeProductBuyBox(html, page, settings, catalog);
   }
+  if (page.route === '/alexa-group-buy/') html = renderAlexaRetirementGuide(html, page);
 
   // Repair legacy unresolved links
   if (linkSources.has(page.route) || [...linkSources].some(old => cleanRoute(old) === page.route)) {
@@ -833,6 +888,12 @@ export function enhanceOutput(html, page, settingsInput = {}) {
   }
 
   // Strict Product + FAQPage JSON-LD matching visible product page fields (strip non-rich-result schema bloat)
+  if (page.route === '/alexa-group-buy/') {
+    html = html.replace(/<script\\s+type="application\\/ld\\+json"[^>]*>[\\s\\S]*?<\\/script>\\s*/gi,'');
+    const site=(settings.siteUrl||'https://seogroupsbuytools.com').replace(/\\/$/,'');
+    const node={'@context':'https://schema.org','@type':'WebPage',name:'Alexa Internet Shutdown and Alternatives',url:site+page.route,description:'Alexa Internet ended in 2022. Compare current website traffic and SEO research alternatives.'};
+    return html.replace('</head>','<script type="application/ld+json">'+JSON.stringify(node)+'</script></head>');
+  }
   if (!page.productHero) return html;
   html = html.replace(/<script\s+type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>\s*/gi, '');
 
