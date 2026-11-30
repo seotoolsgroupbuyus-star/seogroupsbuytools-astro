@@ -677,7 +677,7 @@ export function enhanceOutput(html, page, settingsInput = {}) {
   if (page.route === '/') {
     html = redesignHomepagePricing(html,settings);
     // Force fresh styling and behavior after card flip changes on cached browsers.
-    html = html.replace(/((?:src|href)=["']\/assets\/(?:main\.js|style\.css))(?:\?[^"']*)?(["'])/g, '$1?v=plans-one-open-20261201$2');
+    html = html.replace(/((?:src|href)=["']\/assets\/(?:main\.js|style\.css))(?:\?[^"']*)?(["'])/g, '$1?v=plans-polish-v2-20261201$2');
   }
 
   // Approved homepage-only visual guide, after pricing and before the long guide.
