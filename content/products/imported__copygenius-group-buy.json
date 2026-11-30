@@ -113,5 +113,8 @@
         "answerHtml": "<p>Private brand settings and saved knowledge may not be isolated in a shared workspace. Avoid adding confidential information.</p>"
       }
     ]
-  }
+  },
+  "contentGroups": [],
+  "editorContent": [],
+  "sections": []
 }
