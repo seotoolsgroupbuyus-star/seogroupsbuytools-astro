@@ -3565,6 +3565,6 @@
   "productData": {
     "itemName": "Copy AI",
     "offerType": "Group Buy",
-    "articleHtml": "<div class=\"flex max-w-full flex-col flex-grow\">\n<div class=\"min-h-8 text-message flex w-full flex-col items-end gap-2 whitespace-normal break-words text-start [.text-message+&amp;]:mt-5\" dir=\"auto\" data-message-author-role=\"assistant\" data-message-id=\"b4608cb4-c2e7-4995-873e-faf5400870aa\" data-message-model-slug=\"gpt-4o-mini\">\n<div class=\"flex w-full flex-col gap-1 empty:hidden first:pt-[3px]\">\n<div class=\"markdown prose w-full break-words dark:prose-invert light\">\n<div class=\"flex max-w-full flex-col flex-grow\">\n<div class=\"min-h-8 text-message flex w-full flex-col items-end gap-2 whitespace-normal break-words text-start [.text-message+&amp;]:mt-5\" dir=\"auto\" data-message-author-role=\"assistant\" data-message-id=\"57a91ac8-3cc1-4a68-b427-e0ae815f5308\" data-message-model-slug=\"gpt-4o\">\n<div class=\"flex w-full flex-col gap-1 empty:hidden first:pt-[3px]\">\n<div class=\"markdown prose w-full break-words dark:prose-invert light\">\n<ul>\n<li><strong>Copy AI:</strong> Copy AI is a creative tool that uses artificial intelligence to generate compelling copy in minutes. Whether you're crafting ads, product descriptions, or social media posts, Copy AI helps you write smarter and faster. The group buy option allows you to access these innovative writing features at a reduced cost, boosting your productivity.</li>\n</ul>\n</div>\n</div>\n</div>\n</div>\n</div>\n</div>\n</div>\n</div>\n"
+    "articleHtml": ""
   }
 }
