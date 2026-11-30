@@ -113,5 +113,8 @@
         "answerHtml": "<p>Choose one clearly supported task, run a small non-sensitive sample and check output quality, export options and rights.</p>"
       }
     ]
-  }
+  },
+  "contentGroups": [],
+  "editorContent": [],
+  "sections": []
 }
