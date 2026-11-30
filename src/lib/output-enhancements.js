@@ -571,7 +571,7 @@ function upgradeToolsDirectory(html, catalog, settings) {
     }
   }
   // Protect imported/stale card markup from exposing incomplete plan labels.
-  updated = updated.replace(/Included in\\s*(?:\\(\\s*\\/mo\\s*\\)|\\(\\s*\\))/gi, 'Explore tool details');
+  updated = updated.replace(/Included in\s*(?:\(\s*\/mo\s*\)|\(\s*\))/gi, 'Explore tool details');
   return updated;
 }
 
