@@ -169,8 +169,43 @@ export function buildProductMainHtml(page, settings, catalog) {
   // Custom CMS articles must also receive the generated Related Tools cards.
   // Keep the article body unchanged; append only the shared related-tools section.
   if (typeof data.articleHtml === 'string' && data.articleHtml.trim()) {
+    let article = data.articleHtml;
+    if (page.route === '/ahrefs-group-buy/') {
+      // Place each locally authored illustration directly after its matching
+      // Ahrefs feature description; no changes to existing paragraph wording.
+      const examples = [
+        ['Site Explorer', 'ahrefs-backlinks-illustration.svg',
+          'Illustrative backlink dashboard showing referring domains and backlink trends with sample data',
+          'Site Explorer: backlink profiles and referring domains'],
+        ['Keywords Explorer', 'ahrefs-keywords-illustration.svg',
+          'Illustrative keyword research interface with sample keyword difficulty and search volume values',
+          'Keywords Explorer: keyword difficulty and search demand'],
+        ['Site Audit', 'ahrefs-audit-illustration.svg',
+          'Illustrative technical SEO site audit showing example issues and crawl health metrics',
+          'Site Audit: technical website health and crawl issues'],
+      ];
+      const escReg = text => text.replace(/[.*+?^\x24{}()|[\]\\]/g, '\\    return '<main class="main-content content-article pdp-article pdp-article--custom" role="main">' +
+      data.articleHtml + relatedHtml + '</main>';');
+      let inserted = 0;
+      for (const [heading, file, alt, caption] of examples) {
+        const matcher = new RegExp('(<h3[^>]*>' + escReg(heading) + '<\\/h3>\\s*<p>[\\s\\S]*?<\\/p>)', 'i');
+        const figure = '<figure class="pdp-feature-illustration">'
+          + '<img src="/assets/images/products/' + file + '" alt="' + escAttr(alt) + '"'
+          + ' width="1200" height="675" loading="lazy" decoding="async">'
+          + '<figcaption>' + esc(caption) + ' <small>Conceptual illustration; sample data, not a real account screenshot.</small></figcaption>'
+          + '</figure>';
+        if (matcher.test(article)) { article = article.replace(matcher, '$1' + figure); inserted++; }
+      }
+      if (inserted !== 3) throw new Error('Expected all three Ahrefs illustrations to match existing headings');
+      article += '<style>.pdp-feature-illustration{max-width:100%;margin:1.4rem 0 2rem;border:1px solid #e2e8f0;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 12px 28px rgba(19,34,68,.10)}'
+        + '.pdp-feature-illustration img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}'
+        + '.pdp-feature-illustration figcaption{background:#fff5ef;padding:12px 17px;color:#253a5e;font-size:.94rem;line-height:1.5}'
+        + '.pdp-feature-illustration small{display:block;color:#64748b;font-size:.78rem;margin-top:3px}'
+        + '@media(max-width:640px){.pdp-feature-illustration{border-radius:10px;margin:1rem 0 1.4rem}}'
+        + '</style>';
+    }
     return '<main class="main-content content-article pdp-article pdp-article--custom" role="main">' +
-      data.articleHtml + relatedHtml + '</main>';
+      article + relatedHtml + '</main>';
   }
 
   return `<main class="main-content content-article pdp-article" role="main">
