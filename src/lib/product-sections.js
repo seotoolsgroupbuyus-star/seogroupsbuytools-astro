@@ -1,4 +1,5 @@
 import { cleanToolName, formatDailyCost, parseNumericPrice } from './catalog.js';
+import { readFileSync } from 'node:fs';
 
 const esc = s =>
   String(s ?? '')
@@ -166,6 +167,20 @@ export function buildProductMainHtml(page, settings, catalog) {
       </section>`
     : '';
 
+  // Embed the three verified local SVG assets at build time. This keeps images
+  // visible even when the CDN serves an older static-assets deployment.
+  const embeddedAhrefsImage = file => {
+    const valid = new Set([
+      'ahrefs-backlinks-illustration.svg',
+      'ahrefs-keywords-illustration.svg',
+      'ahrefs-audit-illustration.svg',
+    ]);
+    if (!valid.has(file)) throw new Error('Unknown Ahrefs illustration: ' + file);
+    const svg = readFileSync('public/assets/images/products/' + file, 'utf8');
+    if (!svg.includes('<svg') || !svg.includes('</svg>')) throw new Error('Invalid Ahrefs SVG file: ' + file);
+    return 'data:image/svg+xml;base64,' + Buffer.from(svg, 'utf8').toString('base64');
+  };
+
   // Custom CMS articles must also receive the generated Related Tools cards.
   // Keep the article body unchanged; append only the shared related-tools section.
   if (typeof data.articleHtml === 'string' && data.articleHtml.trim()) {
@@ -188,7 +203,7 @@ export function buildProductMainHtml(page, settings, catalog) {
       for (const [heading, file, alt, caption] of examples) {
         const matcher = new RegExp('(<h3[^>]*>' + heading + '</h3>\\s*<p>[\\s\\S]*?</p>)', 'i');
         const figure = '<figure class="pdp-feature-illustration">'
-          + '<img src="/assets/images/products/' + file + '" alt="' + escAttr(alt) + '"'
+          + '<img src="' + embeddedAhrefsImage(file) + '" alt="' + escAttr(alt) + '"'
           + ' width="1200" height="675" loading="lazy" decoding="async">'
           + '<figcaption>' + esc(caption) + ' <small>Conceptual illustration; sample data, not a real account screenshot.</small></figcaption>'
           + '</figure>';
