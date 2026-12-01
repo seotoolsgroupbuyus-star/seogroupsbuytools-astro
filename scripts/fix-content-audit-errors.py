@@ -42,6 +42,13 @@ def run():
   if not hero:continue
   source=obj.get('html','')
   if not source:continue
+  # Replace generic imported month tables in the hero with the existing
+  # product-specific overview; the full published plan remains in its own panel.
+  tagline=str(hero.get('description') or '')
+  if re.search(r'1 Month\\s*(?:–|&(?:amp;)?#8211;)\\s*\\$5\\s*3 Months',tagline,re.I) or re.search(r'1 Month\\s*(?:–|&(?:amp;)?#8211;)\\s*\\$5\\s*3 Months',source,re.I):
+   existing=[p for p in (obj.get('productData') or {}).get('overview',[]) if isinstance(p,str) and len(p)>80]
+   if existing and (re.search(r'1 Month\\s*(?:–|&(?:amp;)?#8211;)\\s*\\$5',tagline,re.I) or not tagline.strip()):
+    hero['description']=existing[0].split('. ')[0].strip().rstrip('.')+'.'
   before=source
   m=re.search(r'<section\b[^>]*class="[^"]*\bproduct-hero\b[^"]*"[^>]*>',source,re.I)
   if m:
@@ -49,7 +56,15 @@ def run():
    if closing!=-1:
     end=closing+len('</section>')
     source=source[:m.start()]+normalize_hero(source[m.start():end],hero)+source[end:]
-  # This copied claim was repeated across many different products and has no evidence.
+  # Imported breadcrumbs were often copied from Semrush regardless of tool.
+  mtrail=re.search(r'<nav class="product-hero-breadcrumb"[^>]*>[\\s\\S]*?</nav>',source,re.I)
+  if mtrail:
+   product_name=escape(hero.get('name',''))
+   source=source[:mtrail.start()]+re.sub(r'(<span>)[^<]*(</span>)(?=</nav>)',lambda m:m.group(1)+product_name+m.group(2),mtrail.group(0))+source[mtrail.end():]
+  # Reconcile a 24-hour refund promise in old generic imported copy with
+  # the site's published refund policy, without altering quoted official prices.
+  source=re.sub(r'You can get a refund within 24 hours\\.', 'See the published refund policy for eligibility.',source,flags=re.I)
+    # This copied claim was repeated across many different products and has no evidence.
   source=source.replace('Join 10,000+ freelancers, agencies, and bloggers saving 80-96% on premium SEO tools. Instant access, 24/7 support, money-back guarantee.',
         'Compare the available tools and plans. Review usage limits and refund terms before choosing shared access.')
   source=re.sub(r'Save 80%\+ vs official price','Compare current access prices',source,flags=re.I)
