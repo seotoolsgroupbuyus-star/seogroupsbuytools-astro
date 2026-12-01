@@ -269,6 +269,54 @@ const informational = {
  "/usage-limits/": [
   "Group Buy SEO Tool Usage Limits | SEO Group Buy Tools",
   "Understand tool usage limits, shared access policies and restrictions before choosing a plan."
+ ],
+ "/for-agencies/": [
+  "Group Buy SEO Tools for Agencies (2026) | SEO Group Buy Tools",
+  "Explore shared SEO research tools for agency keyword research, backlink checks and multiple client projects."
+ ],
+ "/for-freelancers/": [
+  "Best Group Buy SEO Tools for Freelancers (2026) | SEO Group Buy Tools",
+  "Compare affordable SEO group buy access for freelance keyword research, audits and competitor analysis."
+ ],
+ "/for-bloggers/": [
+  "Best Group Buy SEO Tools for Bloggers (2026) | SEO Group Buy Tools",
+  "Explore keyword research, content planning and shared SEO tools for blog optimization."
+ ],
+ "/for-beginners/": [
+  "Group Buy SEO Tools for Beginners (2026) | SEO Group Buy Tools",
+  "Learn how group buy SEO tools work, which beginner research features matter and how to compare plans."
+ ],
+ "/keyword-research/": [
+  "Keyword Research With Group Buy SEO Tools (2026) | SEO Group Buy Tools",
+  "Explore keyword ideas, search demand, competitor keywords and SEO research workflow options."
+ ],
+ "/competitor-analysis/": [
+  "Competitor Analysis With Group Buy Tools (2026) | SEO Group Buy Tools",
+  "Compare SEO competitors using shared keyword, backlink and website research tools."
+ ],
+ "/content-optimization/": [
+  "SEO Content Optimization Tools & Workflow | SEO Group Buy Tools",
+  "Explore SEO content briefs, topic research and writing optimization using premium research tools."
+ ],
+ "/technical-seo-audit/": [
+  "Technical SEO Audit Tools & Website Checks | SEO Group Buy Tools",
+  "Learn how site auditing tools assess crawl issues, technical errors and website optimization."
+ ],
+ "/backlink-analysis/": [
+  "Backlink Analysis With Group Buy SEO Tools | SEO Group Buy Tools",
+  "Discover shared tools for competitor backlinks, referring domains and link profile research."
+ ],
+ "/ecommerce-product-research/": [
+  "Ecommerce Product Research Tools | SEO Group Buy Tools",
+  "Explore marketplace products, Amazon seller research and ecommerce keyword tools."
+ ],
+ "/ppc-ad-spy-research/": [
+  "PPC & Ad Spy Research Tools | SEO Group Buy Tools",
+  "Research competitor advertising, ad creatives and market trends using shared marketing tools."
+ ],
+ "/choose-provider/": [
+  "How to Choose a Group Buy SEO Provider (2026) | SEO Group Buy Tools",
+  "Compare tool availability, access limits, pricing and support before choosing a group buy provider."
  ]
 };
 const categories = {
