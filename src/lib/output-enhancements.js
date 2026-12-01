@@ -388,7 +388,13 @@ function upgradeProductBuyBox(html, page, settings, catalog) {
   if (stop < 0) return html;
 
   const original = html.slice(from, stop + 10);
-  const breadcrumb = original.match(/<nav class="product-hero-breadcrumb"[\s\S]*?<\/nav>/i)?.[0] || '';
+  // Rebuild breadcrumbs from current catalog, not copied template HTML (which
+  // incorrectly says SEMrush on several imported products).
+  const itemForTrail = catalog.find(c => c.route === page.route);
+  const breadcrumb = '<nav class="product-hero-breadcrumb" aria-label="Breadcrumb">'
+    + '<a href="/">Home</a><span class="sep">/</span>'
+    + (itemForTrail?.categoryHub ? '<a href="' + escAttr(itemForTrail.categoryHub) + '">' + esc(itemForTrail.categoryLabel) + '</a><span class="sep">/</span>' : '')
+    + '<span>' + esc(hero.name || page.title) + '</span></nav>';
   const sourceH1 = original.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1] || esc(hero.name || page.title);
   // Keep the visible product H1 focused on the product. The site-brand suffix
   // remains in SEO metadata where it belongs, not as part of the page heading.
