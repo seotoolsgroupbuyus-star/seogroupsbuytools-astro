@@ -8,12 +8,13 @@ if (!fs.existsSync(root)) {
   console.error('Missing build directory: ' + root + '. Run npm run build first.');
   process.exitCode = 1;
 } else {
+  // Count only indexable route documents. The standalone /404.html file is not a content page.
   const files = [];
   function walk(dir) {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
       const file = path.join(dir, entry.name);
       if (entry.isDirectory()) walk(file);
-      else if (entry.isFile() && entry.name.endsWith('.html')) files.push(file);
+      else if (entry.isFile() && entry.name === 'index.html') files.push(file);
     }
   }
   walk(root);
