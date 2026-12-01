@@ -186,7 +186,7 @@ export function buildProductMainHtml(page, settings, catalog) {
       ];
       let inserted = 0;
       for (const [heading, file, alt, caption] of examples) {
-        const matcher = new RegExp('(<h3[^>]*>' + escReg(heading) + '<\\/h3>\\s*<p>[\\s\\S]*?<\\/p>)', 'i');
+        const matcher = new RegExp('(<h3[^>]*>' + heading + '</h3>\\s*<p>[\\s\\S]*?</p>)', 'i');
         const figure = '<figure class="pdp-feature-illustration">'
           + '<img src="/assets/images/products/' + file + '" alt="' + escAttr(alt) + '"'
           + ' width="1200" height="675" loading="lazy" decoding="async">'
