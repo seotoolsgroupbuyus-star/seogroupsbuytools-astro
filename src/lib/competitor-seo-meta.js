@@ -90,7 +90,7 @@ export function applyCompetitorSeoMetadata(html,page,settings) {
  let meta=null;
  if(route==='/'){
   // Based on SEOShope homepage + ToolzBuy homepage keyword patterns.
-  const title='Group Buy SEO Tools – Save More | '+brand;
+  const title='Group Buy SEO Tools – Save More Today | '+brand;
   const desc='Explore Ahrefs, Semrush, Canva and more group buy tools. Compare shared access plans, instant access options, tool availability and support information.';
   meta=[title,desc];
  } else if(Object.entries(pageIntent).some(([key])=>cleanRoute(key,false)===route)) {
