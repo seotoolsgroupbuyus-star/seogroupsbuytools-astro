@@ -2,6 +2,7 @@
 import renderPage from '../lib/render.js';
 import { cleanRoute, rewriteInternalUrls } from '../lib/clean-routes.js';
 import { enhanceOutput } from '../lib/output-enhancements.js';
+import { applyCompetitorSeoMetadata } from '../lib/competitor-seo-meta.js';
 import renderBlog from '../lib/blog.js';
 import { getTrustPages } from '../lib/trust-pages.js';
 export async function getStaticPaths() {
@@ -62,10 +63,11 @@ export async function getStaticPaths() {
     });}
 const { page, settings, oldRoute } = Astro.props;
 const verificationToken = 'ES5VHRh_gPXBNVNjKSQEaYZ5SC6gdWKM5wLV-XxS56s';
-const renderedHtml = rewriteInternalUrls(enhanceOutput(renderPage(page,settings),page,settings), oldRoute, settings.siteUrl, page.route)
+let renderedHtml = rewriteInternalUrls(enhanceOutput(renderPage(page,settings),page,settings), oldRoute, settings.siteUrl, page.route)
   .replace(/<meta\s+[^>]*name=["']google-site-verification["'][^>]*\/?>\s*/gi, '')
   .replace('</head>', '<meta name="google-site-verification" content="' + verificationToken + '" />\n</head>')
   .replace(/(href=["'][^"']*\/(?:style|tc-hero|home-motion)\.css)(?:\?[^"']*)?(["'])/g, '$1?v=toolzbuy-navy-coral-20261201$2');
+renderedHtml = applyCompetitorSeoMetadata(renderedHtml,page,settings);
 
 ---
 <Fragment set:html={renderedHtml} />
