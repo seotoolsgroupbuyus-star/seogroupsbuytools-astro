@@ -1,0 +1,39 @@
+name: Fix audited CMS content errors
+on:
+  push:
+    paths:
+      - 'scripts/fix-content-audit-errors.py'
+      - '.github/workflows/fix-content-audit-errors.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix-content:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Repair non-thin product source content
+        run: python3 scripts/fix-content-audit-errors.py
+      - name: Verify source metadata remains present
+        run: |
+          python3 - <<'PY'
+          import json,pathlib
+          records=list(pathlib.Path('content/products').glob('*.json'))
+          assert len(records)==186, len(records)
+          for p in records:
+              d=json.loads(p.read_text())
+              assert d['route'] and d['html'] and d['productHero']['name']
+          print('Verified',len(records),'product source records')
+          PY
+      - name: Commit audited content fixes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content/products
+          if ! git diff --cached --quiet; then
+            git commit -m "Reconcile product names, visible rates, logos and unsupported sales claims"
+            git pull --rebase origin main
+            git push
+          fi
