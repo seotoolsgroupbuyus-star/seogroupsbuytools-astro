@@ -56,5 +56,9 @@ if (!fs.existsSync(root)) {
   fs.writeFileSync('reports/text-html-ratio.json', JSON.stringify(summary, null, 2) + '\n');
   console.log('Text/HTML ratio audit: ' + rows.length + ' HTML pages; under 10%: ' +
     summary.lowRatioUnder10Percent + '; under 15%: ' + summary.lowRatioUnder15Percent);
+  console.log('Lowest text/HTML ratios:');
+  for (const page of rows.slice(0, 10)) {
+    console.log('  ' + page.textHtmlRatioPercent + '% ' + page.route + ' (' + page.htmlBytes + ' HTML bytes)');
+  }
   console.log('Read-only report: reports/text-html-ratio.json');
 }
