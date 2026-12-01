@@ -189,6 +189,9 @@ const productAngles = {
   "rank-key-top-seo": "SEO keyword and rank research",
   "tools": "SEO, AI and marketing tools shared access",
   "wordtracker": "Keyword research and search insights",
+  "keywords-everywhere": "Keyword search metrics and related search ideas",
+  "spyhero": "Shared advertising research tool access",
+  "stealthwriterai": "AI text rewriting and content editing",
 };
 const informational = {
  "/compare/semrush-vs-ahrefs/": [
@@ -341,8 +344,8 @@ export function applyCompetitorSeoMetadata(html,page,settings) {
   else if(catKey){
     const [name,key,angle]=categories[catKey];
     const count=loadCatalog(settings).filter(item=>item.category===key).length;
-    title='Best '+name+' Group Buy – '+count+'+ Premium Tools | '+brand;
-    description='Browse '+count+' '+name.toLowerCase()+' covering '+angle+'. Compare affordable access and available plans.';
+    title='Best '+name+' Group Buy'+(count>0?' – '+count+'+ Premium Tools':'')+' | '+brand;
+    description='Browse '+(count>0?count+' ':'')+name.toLowerCase()+' covering '+angle+'. Compare affordable access and available plans.';
   } else return html; // Preserve unrelated / source-unmatched pages.
  }
  return rewriteTags(html,title,description);
