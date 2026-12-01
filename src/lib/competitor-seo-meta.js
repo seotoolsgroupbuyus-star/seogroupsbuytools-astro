@@ -90,11 +90,11 @@ export function applyCompetitorSeoMetadata(html,page,settings) {
  let meta=null;
  if(route==='/'){
   // Based on SEOShope homepage + ToolzBuy homepage keyword patterns.
-  const title='Group Buy SEO Tools – Save on Premium Tools | '+brand;
+  const title='Group Buy SEO Tools – Save More | '+brand;
   const desc='Explore Ahrefs, Semrush, Canva and more group buy tools. Compare shared access plans, instant access options, tool availability and support information.';
   meta=[title,desc];
- } else if(pageIntent[route]) {
-  meta=pageIntent[route];
+ } else if(Object.entries(pageIntent).some(([key])=>cleanRoute(key,false)===route)) {
+  meta=Object.entries(pageIntent).find(([key])=>cleanRoute(key,false)===route)[1];
  } else if(categories[route]) {
   const [name,key,angle]=categories[route];
   const count=loadCatalog(settings).filter(item=>item.category===key).length;
