@@ -188,7 +188,7 @@ export function buildProductMainHtml(page, settings, catalog) {
     if (page.route === '/ahrefs-group-buy/') {
       // Spread illustrations throughout the complete article, not three adjacent feature blocks.
       // Choose section headings in the early, middle and late portions, favouring matching subjects.
-      const headings = [...article.matchAll(/<h[23][^>]*>([\\s\\S]*?)<\\/h[23]>/gi)]
+      const headings = [...article.matchAll(/<h[23][^>]*>([\s\S]*?)<\/h[23]>/gi)]
         .map(m => ({ index: m.index, end: m.index + m[0].length,
           text: stripHtmlTags(m[1]) }));
       const pick = (ratio, min, max, preferred) => {
@@ -219,7 +219,7 @@ export function buildProductMainHtml(page, settings, catalog) {
       const insertions = [];
       for (const [section, file, alt, caption] of examples) {
         const afterHeading = article.slice(section.end);
-        const followingBlock = afterHeading.match(/^\\s*(?:<p>[\\s\\S]*?<\\/p>|<ol[\\s\\S]*?<\\/ol>|<ul[\\s\\S]*?<\\/ul>)/i);
+        const followingBlock = afterHeading.match(/^\s*(?:<p>[\s\S]*?<\/p>|<ol[\s\S]*?<\/ol>|<ul[\s\S]*?<\/ul>)/i);
         const index = section.end + (followingBlock ? followingBlock[0].length : 0);
         const figure = '<figure class="pdp-feature-illustration">'
           + '<img src="' + embeddedAhrefsImage(file) + '" alt="' + escAttr(alt) + '"'
