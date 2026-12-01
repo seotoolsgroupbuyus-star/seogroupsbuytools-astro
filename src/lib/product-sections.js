@@ -186,33 +186,55 @@ export function buildProductMainHtml(page, settings, catalog) {
   if (typeof data.articleHtml === 'string' && data.articleHtml.trim()) {
     let article = data.articleHtml;
     if (page.route === '/ahrefs-group-buy/') {
-      // Place each locally authored illustration directly after its matching
-      // Ahrefs feature description; no changes to existing paragraph wording.
+      // Spread illustrations throughout the complete article, not three adjacent feature blocks.
+      // Choose section headings in the early, middle and late portions, favouring matching subjects.
+      const headings = [...article.matchAll(/<h[23][^>]*>([\\s\\S]*?)<\\/h[23]>/gi)]
+        .map(m => ({ index: m.index, end: m.index + m[0].length,
+          text: stripHtmlTags(m[1]) }));
+      const pick = (ratio, min, max, preferred) => {
+        const candidates = headings.filter(h => h.index / article.length >= min && h.index / article.length <= max);
+        const filtered = candidates.filter(h => preferred.test(h.text));
+        const pool = filtered.length ? filtered : candidates;
+        if (!pool.length) return null;
+        return pool.reduce((best, h) =>
+          Math.abs(h.index / article.length - ratio) < Math.abs(best.index / article.length - ratio) ? h : best);
+      };
       const examples = [
-        ['Site Explorer', 'ahrefs-backlinks-illustration.svg',
-          'Illustrative backlink dashboard showing referring domains and backlink trends with sample data',
-          'Site Explorer: backlink profiles and referring domains'],
-        ['Keywords Explorer', 'ahrefs-keywords-illustration.svg',
-          'Illustrative keyword research interface with sample keyword difficulty and search volume values',
-          'Keywords Explorer: keyword difficulty and search demand'],
-        ['Site Audit', 'ahrefs-audit-illustration.svg',
-          'Illustrative technical SEO site audit showing example issues and crawl health metrics',
-          'Site Audit: technical website health and crawl issues'],
+        [pick(.15, 0, .32, /site explorer|backlink|referring/i),
+          'ahrefs-backlinks-illustration.svg',
+          'Conceptual Ahrefs backlink research illustration',
+          'Backlink research and referring domains'],
+        [pick(.48, .34, .63, /keyword|research|content|search/i),
+          'ahrefs-keywords-illustration.svg',
+          'Conceptual Ahrefs keyword and research workflow illustration',
+          'Keyword research and practical analysis'],
+        [pick(.74, .64, .87, /audit|technical|limit|comparison|how|use/i),
+          'ahrefs-audit-illustration.svg',
+          'Conceptual Ahrefs technical research and review illustration',
+          'Technical review and using Ahrefs results'],
       ];
-      let inserted = 0;
-      for (const [heading, file, alt, caption] of examples) {
-        const matcher = new RegExp('(<h3[^>]*>' + heading + '</h3>\\s*<p>[\\s\\S]*?</p>)', 'i');
+      if (examples.some(([section]) => !section)) {
+        throw new Error('Unable to find spread-out Ahrefs article sections for images');
+      }
+      const insertions = [];
+      for (const [section, file, alt, caption] of examples) {
+        const afterHeading = article.slice(section.end);
+        const followingBlock = afterHeading.match(/^\\s*(?:<p>[\\s\\S]*?<\\/p>|<ol[\\s\\S]*?<\\/ol>|<ul[\\s\\S]*?<\\/ul>)/i);
+        const index = section.end + (followingBlock ? followingBlock[0].length : 0);
         const figure = '<figure class="pdp-feature-illustration">'
           + '<img src="' + embeddedAhrefsImage(file) + '" alt="' + escAttr(alt) + '"'
           + ' width="1200" height="675" loading="lazy" decoding="async">'
-          + '<figcaption>' + esc(caption) + ' <small>Conceptual illustration; sample data, not a real account screenshot.</small></figcaption>'
+          + '<figcaption>' + esc(caption) + ' <small>Conceptual illustration, not a real account screenshot.</small></figcaption>'
           + '</figure>';
-        if (matcher.test(article)) { article = article.replace(matcher, '$1' + figure); inserted++; }
+        insertions.push({ index, figure });
       }
-      if (inserted !== 3) throw new Error('Expected all three Ahrefs illustrations to match existing headings');
-      article += '<style>.pdp-feature-illustration{max-width:100%;margin:1.4rem 0 2rem;border:1px solid #e2e8f0;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 12px 28px rgba(19,34,68,.10)}'
+      insertions.sort((a, b) => b.index - a.index);
+      for (const item of insertions) {
+        article = article.slice(0, item.index) + item.figure + article.slice(item.index);
+      }
+      article += '<style>.pdp-feature-illustration{max-width:100%;margin:1.6rem 0 2.2rem;border:1px solid #e2e8f0;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 12px 28px rgba(19,34,68,.10)}'
         + '.pdp-feature-illustration img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}'
-        + '.pdp-feature-illustration figcaption{background:#fff5ef;padding:12px 17px;color:#253a5e;font-size:.94rem;line-height:1.5}'
+        + '.pdp-feature-illustration figcaption{background:#f7fbfe;padding:12px 17px;color:#253a5e;font-size:.94rem;line-height:1.5}'
         + '.pdp-feature-illustration small{display:block;color:#64748b;font-size:.78rem;margin-top:3px}'
         + '@media(max-width:640px){.pdp-feature-illustration{border-radius:10px;margin:1rem 0 1.4rem}}'
         + '</style>';
