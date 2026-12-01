@@ -62,6 +62,32 @@ export function buildProductMainHtml(page, settings, catalog) {
     )
     .join('');
 
+  // Three original, locally hosted Ahrefs feature illustrations (sample data).
+  // These are conceptual diagrams, never presented as real account screenshots.
+  const ahrefsVisuals = page.route === '/ahrefs-group-buy/' ? `
+    <div class="pdp-ahrefs-visuals" aria-label="Ahrefs feature illustrations">
+      <figure class="pdp-feature-illustration">
+        <img src="/assets/images/products/ahrefs-backlinks-illustration.svg" alt="Illustrative backlink research dashboard showing referring domains and backlink growth using sample data" width="1200" height="675" loading="lazy" decoding="async">
+        <figcaption><strong>Site Explorer and Backlink Analysis</strong> — Conceptual example of referring-domain research with sample metrics.</figcaption>
+      </figure>
+      <figure class="pdp-feature-illustration">
+        <img src="/assets/images/products/ahrefs-keywords-illustration.svg" alt="Illustrative Keywords Explorer dashboard with keyword difficulty, search volume and sample keyword ideas" width="1200" height="675" loading="lazy" decoding="async">
+        <figcaption><strong>Keywords Explorer and Keyword Research</strong> — Example keyword metrics and research workflow.</figcaption>
+      </figure>
+      <figure class="pdp-feature-illustration">
+        <img src="/assets/images/products/ahrefs-audit-illustration.svg" alt="Illustrative Site Audit interface displaying health score, crawl coverage and technical issues with sample data" width="1200" height="675" loading="lazy" decoding="async">
+        <figcaption><strong>Site Audit and Technical SEO</strong> — Example crawl-health checks and issue prioritization.</figcaption>
+      </figure>
+    </div>
+    <style>
+      .pdp-ahrefs-visuals{display:grid;grid-template-columns:1fr;gap:2.3rem;margin:2rem 0}
+      .pdp-feature-illustration{margin:0;background:#fff;border:1px solid #e2e8f0;border-radius:17px;overflow:hidden;box-shadow:0 13px 32px rgba(24,35,70,.09)}
+      .pdp-feature-illustration img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#f5f8fc}
+      .pdp-feature-illustration figcaption{padding:13px 18px;color:#41516c;font-size:.93rem;line-height:1.55;background:#fffaf7}
+      .pdp-feature-illustration figcaption strong{color:#24395e}
+      @media(max-width:640px){.pdp-ahrefs-visuals{gap:1.2rem;margin:1.2rem 0}.pdp-feature-illustration{border-radius:11px}.pdp-feature-illustration figcaption{padding:10px 12px;font-size:.85rem}}
+    </style>` : '';
+
   // Adjust heading inside workflow cards: H2 -> H3 (Overview subsections) -> cards inside, so keep card headings H4 under H3!
   const flagshipHtml = data.flagshipLimits
     ? `<div class="pdp-subblock">
@@ -154,6 +180,7 @@ export function buildProductMainHtml(page, settings, catalog) {
       <div class="pdp-subblock">
         <h3>Core ${esc(itemName)} Workflows</h3>
         <div class="pdp-workflow-grid">${workflowsHtml}</div>
+        ${ahrefsVisuals}
       </div>
       ${flagshipHtml}
       <div class="pdp-subblock pdp-limits-callout">
