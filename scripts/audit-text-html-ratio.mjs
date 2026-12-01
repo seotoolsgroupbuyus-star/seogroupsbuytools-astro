@@ -20,21 +20,21 @@ if (!fs.existsSync(root)) {
   const rows = [];
   for (const file of files) {
     const html = fs.readFileSync(file, 'utf8');
-    const body = html.match(/<body\\b[^>]*>([\\s\\S]*?)<\\/body>/i)?.[1] || html;
+    const body = html.match(/<body\b[^>]*>([\s\S]*?)<\/body>/i)?.[1] || html;
     const withoutNonVisible = body
-      .replace(/<script\\b[^>]*>[\\s\\S]*?<\\/script>/gi, ' ')
-      .replace(/<style\\b[^>]*>[\\s\\S]*?<\\/style>/gi, ' ')
-      .replace(/<template\\b[^>]*>[\\s\\S]*?<\\/template>/gi, ' ')
-      .replace(/<!--([\\s\\S]*?)-->/g, ' ');
+      .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ')
+      .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ')
+      .replace(/<template\b[^>]*>[\s\S]*?<\/template>/gi, ' ')
+      .replace(/<!--([\s\S]*?)-->/g, ' ');
     const visibleText = withoutNonVisible.replace(/<[^>]*>/g, ' ')
-      .replace(/&(?:nbsp|amp|lt|gt|quot|apos|#\\d+|#x[\\da-f]+);/gi, ' ')
-      .replace(/\\s+/g, ' ').trim();
+      .replace(/&(?:nbsp|amp|lt|gt|quot|apos|#\d+|#x[\da-f]+);/gi, ' ')
+      .replace(/\s+/g, ' ').trim();
     const bytes = Buffer.byteLength(html);
     const chars = visibleText.length;
     const route = '/' + path.relative(root, path.dirname(file)).split(path.sep).filter(Boolean).join('/') + '/';
-    const scripts = [...html.matchAll(/<script\\b[^>]*>[\\s\\S]*?<\\/script>/gi)]
+    const scripts = [...html.matchAll(/<script\b[^>]*>[\s\S]*?<\/script>/gi)]
       .reduce((sum, match) => sum + Buffer.byteLength(match[0]), 0);
-    const styles = [...html.matchAll(/<style\\b[^>]*>[\\s\\S]*?<\\/style>/gi)]
+    const styles = [...html.matchAll(/<style\b[^>]*>[\s\S]*?<\/style>/gi)]
       .reduce((sum, match) => sum + Buffer.byteLength(match[0]), 0);
     rows.push({ route: route === '//' ? '/' : route, htmlBytes: bytes,
       visibleTextChars: chars, textHtmlRatioPercent: +(100 * chars / Math.max(bytes, 1)).toFixed(2),
@@ -53,7 +53,7 @@ if (!fs.existsSync(root)) {
     allPages: rows
   };
   fs.mkdirSync('reports', { recursive: true });
-  fs.writeFileSync('reports/text-html-ratio.json', JSON.stringify(summary, null, 2) + '\\n');
+  fs.writeFileSync('reports/text-html-ratio.json', JSON.stringify(summary, null, 2) + '\n');
   console.log('Text/HTML ratio audit: ' + rows.length + ' HTML pages; under 10%: ' +
     summary.lowRatioUnder10Percent + '; under 15%: ' + summary.lowRatioUnder15Percent);
   console.log('Read-only report: reports/text-html-ratio.json');
