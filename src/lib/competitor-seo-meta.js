@@ -149,32 +149,18 @@ function writeMeta(html,title,description) {
  return html;
 }
 export function applyCompetitorSeoMetadata(html,page,settings) {
- const route=cleanRoute(page.route||'/',Boolean(page.productHero));
- let meta=null;
- if(route==='/'){
-  // Based on SEOShope homepage + ToolzBuy homepage keyword patterns.
-  const title='Group Buy SEO Tools – Save More Today | '+brand;
-  const desc='Explore Ahrefs, Semrush, Canva and more group buy tools. Compare shared access plans, instant access options, tool availability and support information.';
-  meta=[title,desc];
- } else if(Object.entries(pageIntent).some(([key])=>cleanRoute(key,false)===route)) {
-  meta=Object.entries(pageIntent).find(([key])=>cleanRoute(key,false)===route)[1];
- } else if(categories[route]) {
-  const [name,key,angle]=categories[route];
-  const count=loadCatalog(settings).filter(item=>item.category===key).length;
-  meta=['Best '+name+' Group Buy – '+count+'+ Premium Tools | '+brand,
-        'Explore '+count+' '+name.toLowerCase()+' for '+angle.toLowerCase()+'. Compare the available group buy access and plans.'];
- } else if(page.productHero) {
-  const item=loadCatalog(settings).find(i=>i.route===route);
-  const short=(item?.name||page.productHero.name||'').replace(/\s+group buy.*$/i,'').trim();
-  const slug=route.split('/').filter(Boolean).pop()?.replace(/-group-buy$/,'')||'';
-  const key=productAngles[slug] ? slug : Object.keys(productAngles).find(k=>k===slug.replace(/^(.+)-group-buy$/,'$1'));
-  if(key && short) {
-   const price=item?.price||page.productHero.price||'';
-   const priceValid=/^\$\d+(?:\.\d{1,2})?$/.test(price);
-   const title=short+' Group Buy – '+(priceValid?'From '+price+'/mo':'Shared Access')+' (2026) | '+brand;
-   const desc=short+' group buy '+(priceValid?'from '+price+'/month':'shared access')+'. Explore '+productAngles[key].charAt(0).toLowerCase()+productAngles[key].slice(1)+'. Check current access and plan details.';
-   meta=[title,desc];
-  }
- }
- return meta?writeMeta(html,meta[0],meta[1]):html;
+ // Explicit user scope: only product detail pages receive new SEO metadata.
+ // Homepage, categories, comparison, trust and other pages remain untouched.
+ if (!page.productHero || page.route === '/404/') return html;
+ const route=cleanRoute(page.route||'/',true);
+ const item=loadCatalog(settings).find(i=>i.route===route);
+ const short=(item?.name||page.productHero.name||'').replace(/\\s+group buy.*$/i,'').trim();
+ const slug=route.split('/').filter(Boolean).pop()?.replace(/-group-buy$/,'')||'';
+ const key=Object.prototype.hasOwnProperty.call(productAngles,slug)?slug:null;
+ if (!key || !short) return html; // No verified competitor-specific material: preserve current meta.
+ const price=item?.price||page.productHero.price||'';
+ const priceValid=/^\\$\\d+(?:\\.\\d{1,2})?$/.test(price);
+ const title=short+' Group Buy – '+(priceValid?'From '+price+'/mo':'Shared Access')+' (2026) | '+brand;
+ const desc=short+' group buy '+(priceValid?'from '+price+'/month':'shared access')+'. Explore '+productAngles[key].charAt(0).toLowerCase()+productAngles[key].slice(1)+'. Check current access and plan details.';
+ return writeMeta(html,title,desc);
 }
