@@ -23,7 +23,7 @@ def normalize_hero(fragment,hero):
  fragment=re.sub(r'<p\b[^>]*class="[^"]*product-hero-tagline[^"]*"[^>]*>[\s\S]*?</p>',lambda m:'<p class="product-hero-tagline">'+summary+'</p>',fragment,count=1,flags=re.I)
  # Product rate only; do not modify competitor's stated official subscription price.
  if re.match(r'^\$\d+(?:\.\d{1,2})?$',price):
-  fragment=re.sub(r'(<span\\b[^>]*class="[^"]*product-hero-price[^"]*"[^>]*>)\\s*\\$[\\d.]+',lambda m:m.group(1)+price,fragment,count=1,flags=re.I)
+  fragment=re.sub(r'(<span\b[^>]*class="[^"]*product-hero-price[^"]*"[^>]*>)\s*\$[\d.]+',lambda m:m.group(1)+price,fragment,count=1,flags=re.I)
  if image:
   def update_img(m):
    tag=m.group(0)
