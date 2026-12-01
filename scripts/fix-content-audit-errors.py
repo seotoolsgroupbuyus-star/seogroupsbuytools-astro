@@ -47,8 +47,9 @@ def run():
   tagline=str(hero.get('description') or '')
   if re.search(r'1 Month\s*(?:–|&(?:amp;)?#8211;)\s*\$5\s*3 Months',tagline,re.I) or re.search(r'1 Month\s*(?:–|&(?:amp;)?#8211;)\s*\$5\s*3 Months',source,re.I):
    existing=[p for p in (obj.get('productData') or {}).get('overview',[]) if isinstance(p,str) and len(p)>80]
-   if existing and (re.search(r'1 Month\s*(?:–|&(?:amp;)?#8211;)\s*\$5',tagline,re.I) or not tagline.strip()):
-    hero['description']=existing[0].split('. ')[0].strip().rstrip('.')+'.'
+   candidate=(existing[0] if existing else str(obj.get('description') or obj.get('seoDescription') or '').strip())
+   if candidate and (re.search(r'1 Month\s*(?:–|&(?:amp;)?#8211;)\s*\$5',tagline,re.I) or not tagline.strip()):
+    hero['description']=candidate.split('. ')[0].strip().rstrip('.')+'.'
   before=source
   m=re.search(r'<section\b[^>]*class="[^"]*\bproduct-hero\b[^"]*"[^>]*>',source,re.I)
   if m:
