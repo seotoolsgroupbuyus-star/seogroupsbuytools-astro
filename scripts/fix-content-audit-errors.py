@@ -64,7 +64,7 @@ def run():
   # Reconcile a 24-hour refund promise in old generic imported copy with
   # the site's published refund policy, without altering quoted official prices.
   source=re.sub(r'You can get a refund within 24 hours\\.', 'See the published refund policy for eligibility.',source,flags=re.I)
-    # This copied claim was repeated across many different products and has no evidence.
+  # This copied claim was repeated across many different products and has no evidence.
   source=source.replace('Join 10,000+ freelancers, agencies, and bloggers saving 80-96% on premium SEO tools. Instant access, 24/7 support, money-back guarantee.',
         'Compare the available tools and plans. Review usage limits and refund terms before choosing shared access.')
   source=re.sub(r'Save 80%\+ vs official price','Compare current access prices',source,flags=re.I)
