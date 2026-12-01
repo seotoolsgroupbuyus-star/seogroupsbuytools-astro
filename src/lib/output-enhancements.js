@@ -392,8 +392,10 @@ function upgradeProductBuyBox(html, page, settings, catalog) {
   const sourceH1 = original.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1] || esc(hero.name || page.title);
   // Keep the visible product H1 focused on the product. The site-brand suffix
   // remains in SEO metadata where it belongs, not as part of the page heading.
-  const h1Inner = sourceH1.replace(/\s*[|–—-]\s*(?:SEO\s+)?Group\s+Buy\s+Tools\s*$/i, '').trim();
-  const tagline = original.match(/<p class="product-hero-tagline"[^>]*>([\s\S]*?)<\/p>/i)?.[1] || esc(hero.description || '');
+  // CMS hero fields are authoritative. Several imported HTML snapshots still
+  // contain headings for an entirely different tool (Copy.ai / Stencil).
+  const h1Inner = esc(String(hero.name || sourceH1.replace(/<[^>]+>/g, '')).replace(/\s*[|–—-]\s*(?:SEO\s+)?Group\s+Buy\s+Tools\s*$/i, '').trim());
+  const tagline = esc(hero.description || original.match(/<p class="product-hero-tagline"[^>]*>([\s\S]*?)<\/p>/i)?.[1] || '');
   const ctaHtml = original.match(/<div class="product-hero-cta">([\s\S]*?)<\/div>/i)?.[1] || '';
   const firstBtn = ctaHtml.match(/<a\b[^>]*>([\s\S]*?)<\/a>/i);
   const btnLabel = hero.buttonLabel || firstBtn?.[1]?.replace(/<[^>]+>/g, '').trim() || 'Buy Now';
@@ -855,6 +857,18 @@ export function enhanceOutput(html, page, settingsInput = {}) {
       );
       html = html.slice(0, footerStart) + polishedFooter + html.slice(footerEnd + 9);
     }
+  }
+
+  // The common legacy sales footer was copied across many product pages and
+  // contained unsupported customer counts, uptime/savings promises.
+  // Use factual policy links instead; keep the main article and tool descriptions.
+  if (page.productHero) {
+    html = html.replace(
+      /Join 10,000\+ freelancers, agencies, and bloggers saving 80-96% on premium SEO tools\. Instant access, 24\/7 support, money-back guarantee\./gi,
+      'Compare the available shared-access tools and plans. Read the usage limits and refund policy before purchase.'
+    );
+    html = html.replace(/Save 80%\+ vs official price/gi, 'Compare current access prices');
+    html = html.replace(/90%\+ Uptime Guaranteed/gi, 'Shared-access availability varies');
   }
 
   // Upgrade Product / Tool pages into 2-column buy-box layout
