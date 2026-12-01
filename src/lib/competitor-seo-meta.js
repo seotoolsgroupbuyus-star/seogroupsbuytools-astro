@@ -37,7 +37,7 @@ const productAngles = {
   'crello': 'Graphic design and social media visuals',
   'placeit': 'Mockups, logo creation and design templates',
   'merch-informer': 'Amazon Merch niches, keywords and trademark research',
-  'buzzsumo': 'Content performance and competitor research'
+  'buzzsumo': 'Content performance and competitor research',
   'writecream': 'AI writing and content generation',
   'adobe-express': 'Creative templates, visual design and brand tools',
   'picmonkey': 'Photo editing and creative graphics',
