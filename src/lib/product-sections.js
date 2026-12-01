@@ -184,8 +184,6 @@ export function buildProductMainHtml(page, settings, catalog) {
           'Illustrative technical SEO site audit showing example issues and crawl health metrics',
           'Site Audit: technical website health and crawl issues'],
       ];
-      const escReg = text => text.replace(/[.*+?^\x24{}()|[\]\\]/g, '\\    return '<main class="main-content content-article pdp-article pdp-article--custom" role="main">' +
-      data.articleHtml + relatedHtml + '</main>';');
       let inserted = 0;
       for (const [heading, file, alt, caption] of examples) {
         const matcher = new RegExp('(<h3[^>]*>' + escReg(heading) + '<\\/h3>\\s*<p>[\\s\\S]*?<\\/p>)', 'i');
