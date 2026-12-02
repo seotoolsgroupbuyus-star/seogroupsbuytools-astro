@@ -978,7 +978,7 @@
       },
       {
         "question": "Could it compare competitor keywords?",
-        "answerHtml": "<p>Older descriptions mention competitor research. Current availability is not verified by the archive.</p>"
+        "answerHtml": "<p>Older descriptions mention competitor research. Current availability has not been verified.</p>"
       },
       {
         "question": "Did it offer location filters?",
@@ -986,7 +986,7 @@
       },
       {
         "question": "Is Keyword Eye currently active?",
-        "answerHtml": "<p>The supplied archive does not establish a working current service. Confirm a live account before buying.</p>"
+        "answerHtml": "<p>A currently functioning Keyword Eye service has not been verified. Confirm a live account before buying.</p>"
       },
       {
         "question": "Are historical keyword volumes still accurate?",
