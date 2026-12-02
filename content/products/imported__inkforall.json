@@ -994,7 +994,7 @@
       },
       {
         "question": "Is the current INK For All service verified?",
-        "answerHtml": "<p>The attached archive does not establish current account availability or which modules are enabled.</p>"
+        "answerHtml": "<p>The current account availability and enabled modules are not confirmed.</p>"
       },
       {
         "question": "How much is INK For All Group Buy?",
