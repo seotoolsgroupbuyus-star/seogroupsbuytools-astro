@@ -214,7 +214,7 @@
   #home-hero.tc-hero .hero__title .w{opacity:1;transform:none}
 }
 
-/* ToolzBuy navy hero + coral CTA; no text, spacing or structure changes. */
+/* Navy hero and coral call-to-action styling. */
 #home-hero.tc-hero{background:linear-gradient(135deg,#1A284D,#243352)!important;color:#FFFFFF!important}
 #home-hero.tc-hero .hero__title,
 #home-hero.tc-hero .hero__title .w{color:#FFFFFF!important}
