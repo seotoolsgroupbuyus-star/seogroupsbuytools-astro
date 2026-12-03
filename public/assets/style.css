@@ -4281,7 +4281,7 @@ html.js-reveal .reveal.visible {
   }
 }
 
-/* ToolzBuy palette: explicit global tokens; preserve content, layout, and tool logos. */
+/* Global design palette tokens. */
 :root{
  --primary:#F86A50;--primary-dark:#D94D35;--primary-light:#FFF5F3;
  --accent:#FF7F66;--accent-dark:#D94D35;--accent-light:#FFE4DE;
